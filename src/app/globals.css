@@ -1,0 +1,643 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/*  Listening Room Press — base canvas                                 */
+/* ------------------------------------------------------------------ */
+
+:root {
+  --player-h: 88px;
+  --topbar-h: 72px;
+  --shell-pad: 1rem;
+  --nav-h: 68px;
+
+  --paper: #f4f0eb;
+  --paper-deep: #e7dfd2;
+  --ink: #241a1b;
+  --ink-soft: #4a3738;
+  --clay: #92745b;
+  --rose: #cb7087;
+  --rose-deep: #ac5a72;
+  --lime: #edf7bd;
+  --leaf: #4f6039;
+
+  /* Channel triplets consumed by Tailwind's legacy role aliases.
+     Keeping them as `r g b` lets every utility (including opacity
+     modifiers like text-cream/45) retint from one scope. */
+  --hc-cream: 36 26 27;
+  --hc-ink: 244 240 235;
+  --hc-ink-950: 231 223 210;
+  --hc-ink-900: 244 240 235;
+  --hc-ink-800: 238 231 220;
+  --hc-ink-700: 229 220 203;
+  --hc-ink-600: 217 204 182;
+  --hc-ink-500: 197 179 153;
+  --hc-coral: 172 90 114;
+  --hc-pink: 176 98 124;
+  --hc-violet: 146 116 91;
+  --hc-aqua: 76 111 99;
+  --hc-gold: 185 130 65;
+  --hc-rose: 203 112 135;
+  --hc-clay: 146 116 91;
+  --hc-leaf: 79 96 57;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Dark surfaces — invert the print palette                           */
+/*  Apply `on-dark` to any panel painted with a dark background so    */
+/*  foreground text, borders and accents become legible instead of    */
+/*  disappearing into the ink.                                         */
+/* ------------------------------------------------------------------ */
+
+.on-dark,
+.room-dark {
+  --hc-cream: 246 242 235;
+  --hc-ink: 25 17 18;
+  --hc-ink-950: 25 17 18;
+  --hc-ink-900: 30 21 22;
+  --hc-ink-800: 38 28 29;
+  --hc-ink-700: 62 44 45;
+  --hc-ink-600: 98 73 74;
+  --hc-ink-500: 146 116 91;
+  --hc-coral: 226 145 166;
+  --hc-pink: 226 145 166;
+  --hc-violet: 200 174 145;
+  --hc-aqua: 164 204 188;
+  --hc-gold: 231 184 105;
+  --hc-rose: 226 145 166;
+  --hc-clay: 200 174 145;
+  --hc-leaf: 201 220 138;
+  color-scheme: dark;
+}
+
+/* Generated sleeve art keeps its own light/dark logic. Resetting the
+   channels here stops a dark parent from flipping artwork microtype. */
+.on-dark .cover-art,
+.room-dark .cover-art {
+  --hc-cream: 36 26 27;
+  --hc-ink: 244 240 235;
+  --hc-ink-950: 231 223 210;
+  --hc-ink-900: 244 240 235;
+  --hc-ink-800: 238 231 220;
+  --hc-ink-700: 229 220 203;
+  --hc-ink-600: 217 204 182;
+  --hc-ink-500: 197 179 153;
+}
+
+/* Tertiary labels stay information, not decoration. Lift the alpha floor
+   inside dark scopes so 20–35% type no longer dissolves into the surface. */
+.on-dark .text-cream\/20,
+.on-dark .text-cream\/25,
+.on-dark .text-cream\/30,
+.on-dark .text-cream\/35,
+.room-dark .text-cream\/20,
+.room-dark .text-cream\/25,
+.room-dark .text-cream\/30,
+.room-dark .text-cream\/35,
+.room-dark .text-paper\/20,
+.room-dark .text-paper\/25,
+.room-dark .text-paper\/30,
+.room-dark .text-paper\/35 {
+  color: rgb(var(--hc-cream) / 0.55);
+}
+
+* {
+  border-color: rgba(36, 26, 27, 0.12);
+}
+
+html {
+  color-scheme: light;
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+  background-color: var(--paper);
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-biorhyme), Georgia, serif;
+  font-weight: 400;
+  font-feature-settings: "kern" 1, "liga" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  /* a faint printed fibre across the whole sheet */
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(203, 112, 135, 0.06), transparent 42%),
+    radial-gradient(circle at 88% 4%, rgba(146, 116, 91, 0.07), transparent 38%),
+    radial-gradient(circle at 50% 100%, rgba(237, 247, 189, 0.22), transparent 55%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--rose-deep);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-biorhyme), Georgia, serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+/* Scrollbars ------------------------------------------------------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(36, 26, 27, 0.24) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(36, 26, 27, 0.2);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(36, 26, 27, 0.36);
+  background-clip: content-box;
+}
+
+@layer components {
+  /* Texture ------------------------------------------------------- */
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+  }
+
+  .rule-grid {
+    background-image:
+      linear-gradient(to right, rgba(36, 26, 27, 0.055) 1px, transparent 1px);
+    background-size: 25% 100%;
+  }
+
+  /* Surfaces ------------------------------------------------------ */
+  .glass,
+  .glass-panel,
+  .surface {
+    background: rgba(251, 249, 245, 0.82);
+    border: 1px solid rgba(36, 26, 27, 0.12);
+  }
+
+  .surface-raised {
+    background: #fbf9f5;
+    border: 1px solid rgba(36, 26, 27, 0.16);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.7) inset,
+      6px 6px 0 -2px rgba(36, 26, 27, 0.12);
+  }
+
+  .hairline {
+    border-color: rgba(36, 26, 27, 0.12);
+  }
+
+  .hide-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .drag-scroll {
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+  }
+  .drag-scroll > * {
+    scroll-snap-align: start;
+  }
+
+  /* Type ---------------------------------------------------------- */
+  .eyebrow {
+    font-family: var(--font-biorhyme), Georgia, serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .folio {
+    font-family: var(--font-peralta), Georgia, serif;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .display {
+    font-family: var(--font-peralta), Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .lede {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: rgba(36, 26, 27, 0.72);
+  }
+
+  .text-gradient {
+    color: var(--ink);
+  }
+
+  .text-stroke {
+    -webkit-text-stroke: 1px rgba(36, 26, 27, 0.45);
+    color: transparent;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Rules & stamps ------------------------------------------------ */
+  .rule {
+    height: 1px;
+    background: rgba(36, 26, 27, 0.18);
+  }
+
+  .rule-thick {
+    height: 3px;
+    background: var(--ink);
+  }
+
+  .stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border: 1.5px solid currentColor;
+    padding: 0.25rem 0.5rem;
+    border-radius: 3px;
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transform: rotate(-2deg);
+  }
+
+  /* Interaction --------------------------------------------------- */
+  .press {
+    transition:
+      transform 0.16s cubic-bezier(0.4, 0, 0.2, 1),
+      box-shadow 0.16s cubic-bezier(0.4, 0, 0.2, 1),
+      background-color 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease;
+  }
+  .press:active {
+    transform: translate(2px, 2px);
+    box-shadow: none !important;
+  }
+
+  .lift {
+    transition:
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.35s ease;
+  }
+  .lift:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 8px 8px 0 -1px rgba(36, 26, 27, 0.16);
+  }
+
+  .sleeve-shadow {
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.45) inset,
+      9px 9px 0 -1px rgba(36, 26, 27, 0.16);
+  }
+
+  .mask-fade-r {
+    -webkit-mask-image: linear-gradient(to right, black 88%, transparent 100%);
+    mask-image: linear-gradient(to right, black 88%, transparent 100%);
+  }
+
+  .row-hover .row-actions {
+    opacity: 0;
+    transform: translateX(4px);
+  }
+  .row-hover:hover .row-actions,
+  .row-hover:focus-within .row-actions {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* Scroll reveal (progressive: visible by default, animated when JS
+     marks it as pending — no blank page without JavaScript). --------- */
+  .reveal {
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal[data-state="pending"] {
+    opacity: 0;
+    transform: translateY(var(--reveal-y, 18px));
+  }
+
+  /* Perforated ticket edge ---------------------------------------- */
+  .ticket {
+    --notch: 9px;
+    -webkit-mask-image:
+      radial-gradient(circle at 0 50%, transparent var(--notch), #000 calc(var(--notch) + 0.5px)),
+      radial-gradient(circle at 100% 50%, transparent var(--notch), #000 calc(var(--notch) + 0.5px));
+    -webkit-mask-composite: source-in;
+    mask-image:
+      radial-gradient(circle at 0 50%, transparent var(--notch), #000 calc(var(--notch) + 0.5px)),
+      radial-gradient(circle at 100% 50%, transparent var(--notch), #000 calc(var(--notch) + 0.5px));
+    mask-composite: intersect;
+  }
+
+  /* Marquee ------------------------------------------------------- */
+  .marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 42s linear infinite;
+  }
+  .marquee:hover {
+    animation-play-state: paused;
+  }
+
+  /* The listening booth: dark scope used by VibeRooms -------------- */
+  .room-dark {
+    --paper: #241a1b;
+    --paper-deep: #191112;
+    --ink: #f4f0eb;
+    --ink-soft: #d6c8b3;
+    --clay: #c4a98d;
+    --rose: #cb7087;
+    --rose-deep: #e08ba0;
+    --lime: #edf7bd;
+    --leaf: #c9dc8a;
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+  .room-dark .surface,
+  .room-dark .glass,
+  .room-dark .glass-panel {
+    background: rgba(255, 255, 255, 0.045);
+    border-color: rgba(244, 240, 235, 0.14);
+  }
+  .room-dark .surface-raised {
+    background: #302223;
+    border-color: rgba(244, 240, 235, 0.16);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.07) inset, 6px 6px 0 -2px rgba(0, 0, 0, 0.35);
+  }
+  .room-dark .hairline {
+    border-color: rgba(244, 240, 235, 0.14);
+  }
+  .room-dark ::selection {
+    background: var(--lime);
+    color: #241a1b;
+  }
+}
+
+/* Range inputs ----------------------------------------------------- */
+input[type="range"].slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 16px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].slider::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--slider-fill, #ac5a72) 0%,
+    var(--slider-fill, #ac5a72) var(--value, 0%),
+    rgba(36, 26, 27, 0.2) var(--value, 0%),
+    rgba(36, 26, 27, 0.2) 100%
+  );
+}
+input[type="range"].slider::-moz-range-track {
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(36, 26, 27, 0.2);
+}
+input[type="range"].slider::-moz-range-progress {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--slider-fill, #ac5a72);
+}
+input[type="range"].slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  margin-top: -4px;
+  border-radius: 999px;
+  background: var(--ink, #241a1b);
+  border: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+input[type="range"].slider::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border: none;
+  border-radius: 999px;
+  background: #241a1b;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+input[type="range"].slider:hover::-webkit-slider-thumb,
+input[type="range"].slider:focus-visible::-webkit-slider-thumb {
+  opacity: 1;
+}
+input[type="range"].slider:hover::-moz-range-thumb,
+input[type="range"].slider:focus-visible::-moz-range-thumb {
+  opacity: 1;
+}
+
+.room-dark input[type="range"].slider::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to right,
+    var(--slider-fill, #cb7087) 0%,
+    var(--slider-fill, #cb7087) var(--value, 0%),
+    rgba(244, 240, 235, 0.22) var(--value, 0%),
+    rgba(244, 240, 235, 0.22) 100%
+  );
+}
+
+/* Equalizer -------------------------------------------------------- */
+.eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+.eq span {
+  display: block;
+  width: 2px;
+  border-radius: 99px;
+  background: currentColor;
+  transform-origin: bottom;
+  animation: eq 0.9s ease-in-out infinite;
+}
+.eq span:nth-child(2) {
+  animation-delay: 0.18s;
+}
+.eq span:nth-child(3) {
+  animation-delay: 0.36s;
+}
+.eq span:nth-child(4) {
+  animation-delay: 0.54s;
+}
+.eq.is-paused span {
+  animation-play-state: paused;
+  transform: scaleY(0.4);
+}
+
+@keyframes eq {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes hero-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--tilt, 0deg));
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(calc(var(--tilt, 0deg) + 0.8deg));
+  }
+}
+
+.drift {
+  animation: hero-drift 9s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal[data-state="pending"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  VibeRooms — the backstage pass                                     */
+/* ------------------------------------------------------------------ */
+
+/* Scalloped ticket edge: two radial masks carve notches out of the
+   top and bottom so a panel reads as a torn admission stub. */
+.ticket {
+  -webkit-mask-image:
+    radial-gradient(circle at 7px 0, transparent 5px, #000 5.5px),
+    radial-gradient(circle at 7px 100%, transparent 5px, #000 5.5px);
+  -webkit-mask-size: 18px 100%, 18px 100%;
+  -webkit-mask-repeat: repeat-x;
+  mask-image:
+    radial-gradient(circle at 7px 0, transparent 5px, #000 5.5px),
+    radial-gradient(circle at 7px 100%, transparent 5px, #000 5.5px);
+  mask-size: 18px 100%, 18px 100%;
+  mask-repeat: repeat-x;
+}
+
+/* A dashed tear line between a ticket's main body and its stub. */
+.ticket-tear {
+  border-left: 1.5px dashed rgba(36, 26, 27, 0.24);
+}
+
+.club-tape {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(36, 26, 27, 0.1) 0 1px,
+    transparent 1px 13px
+  );
+}
+
+.club-night {
+  background-color: #191112;
+  background-image:
+    radial-gradient(90% 120% at 90% -10%, rgba(203, 112, 135, 0.24), transparent 55%),
+    radial-gradient(70% 100% at 0% 110%, rgba(146, 116, 91, 0.22), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(244, 240, 235, 0.035) 0 1px, transparent 1px 4px);
+}
+
+.club-rail {
+  scrollbar-width: none;
+}
+.club-rail::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes stamp-in {
+  0% {
+    transform: scale(1.55) rotate(-9deg);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(0.96) rotate(-1deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-2deg);
+    opacity: 1;
+  }
+}
+
+.animate-stamp-in {
+  animation: stamp-in 0.42s cubic-bezier(0.22, 1.3, 0.4, 1) both;
+}
+
+@keyframes meter-fill {
+  from {
+    width: 0%;
+  }
+}
+
+.animate-meter {
+  animation: meter-fill 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ticket-slide {
+  from {
+    opacity: 0;
+    transform: translateY(14px) rotate(-1deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+}
+
+.animate-ticket {
+  animation: ticket-slide 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}

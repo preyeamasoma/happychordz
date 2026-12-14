@@ -1,0 +1,285 @@
+// Happychordz — phase-two data model.
+// The front-end does not call this yet; the demo catalogue lives in src/lib/data.ts.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum UserPlan {
+  LISTENER
+  PLUS
+  ARTIST
+}
+
+enum AlbumType {
+  SINGLE
+  EP
+  ALBUM
+  MIXTAPE
+}
+
+enum RoomRole {
+  HOST
+  LISTENER
+}
+
+model User {
+  id          String   @id @default(cuid())
+  email       String   @unique
+  handle      String   @unique
+  displayName String
+  avatarUrl   String?
+  city        String?
+  country     String?
+  plan        UserPlan @default(LISTENER)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  profile        Profile?
+  likes          Like[]
+  follows        Follow[]           @relation("Follower")
+  playlists      Playlist[]
+  savedPlaylists SavedPlaylist[]
+  history        ListeningHistory[]
+  roomMembers    RoomMember[]
+  messages       RoomMessage[]
+  roomsHosted    VibeRoom[]         @relation("RoomHost")
+
+  @@index([createdAt])
+}
+
+model Profile {
+  userId          String   @id
+  bio             String?
+  favouriteGenres String[]
+  listenerNumber  Int      @unique
+  joinedAt        DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Artist {
+  id               String   @id @default(cuid())
+  slug             String   @unique
+  name             String
+  handle           String   @unique
+  bio              String
+  tagline          String
+  origin           String
+  verified         Boolean  @default(false)
+  monthlyListeners BigInt   @default(0)
+  followerCount    BigInt   @default(0)
+  accent           String
+  theme            Json
+  genres           String[]
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  albums    Album[]
+  tracks    Track[]
+  followers Follow[]
+  rooms     VibeRoom[]
+
+  @@index([name])
+}
+
+model Album {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  title       String
+  artistId    String
+  type        AlbumType @default(EP)
+  releaseDate DateTime
+  description String
+  artSeed     String
+  catalogueNo String?
+  theme       Json
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  artist Artist  @relation(fields: [artistId], references: [id], onDelete: Cascade)
+  tracks Track[]
+
+  @@index([artistId, releaseDate])
+}
+
+model Track {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  albumId     String
+  artistId    String
+  trackNumber Int
+  duration    Int // seconds
+  audioUrl    String
+  artSeed     String?
+  theme       Json?
+  plays       BigInt   @default(0)
+  explicit    Boolean  @default(false)
+  tags        String[]
+  moods       Mood[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  album         Album              @relation(fields: [albumId], references: [id], onDelete: Cascade)
+  artist        Artist             @relation(fields: [artistId], references: [id], onDelete: Cascade)
+  playlistItems PlaylistTrack[]
+  likes         Like[]
+  history       ListeningHistory[]
+
+  @@index([artistId])
+  @@index([albumId, trackNumber])
+}
+
+model Mood {
+  id          String  @id @default(cuid())
+  slug        String  @unique
+  name        String
+  description String
+  energy      Int
+  accent      String
+  tracks      Track[]
+}
+
+model Playlist {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  description String
+  curator     String
+  coverSeed   String
+  theme       Json
+  moodSlug    String?
+  isEditorial Boolean  @default(true)
+  ownerId     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  owner  User?           @relation(fields: [ownerId], references: [id], onDelete: SetNull)
+  tracks PlaylistTrack[]
+  saved  SavedPlaylist[]
+
+  @@index([moodSlug])
+}
+
+model PlaylistTrack {
+  playlistId String
+  trackId    String
+  position   Int
+  addedAt    DateTime @default(now())
+
+  playlist Playlist @relation(fields: [playlistId], references: [id], onDelete: Cascade)
+  track    Track    @relation(fields: [trackId], references: [id], onDelete: Cascade)
+
+  @@id([playlistId, trackId])
+  @@index([playlistId, position])
+}
+
+model Like {
+  userId    String
+  trackId   String
+  createdAt DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  track Track @relation(fields: [trackId], references: [id], onDelete: Cascade)
+
+  @@id([userId, trackId])
+  @@index([userId, createdAt])
+}
+
+model Follow {
+  userId    String
+  artistId  String
+  createdAt DateTime @default(now())
+
+  user   User   @relation("Follower", fields: [userId], references: [id], onDelete: Cascade)
+  artist Artist @relation(fields: [artistId], references: [id], onDelete: Cascade)
+
+  @@id([userId, artistId])
+  @@index([userId, createdAt])
+}
+
+model SavedPlaylist {
+  userId     String
+  playlistId String
+  createdAt  DateTime @default(now())
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  playlist Playlist @relation(fields: [playlistId], references: [id], onDelete: Cascade)
+
+  @@id([userId, playlistId])
+  @@index([userId, createdAt])
+}
+
+model ListeningHistory {
+  id            String   @id @default(cuid())
+  userId        String
+  trackId       String
+  secondsPlayed Int      @default(0)
+  completed     Boolean  @default(false)
+  playedAt      DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  track Track @relation(fields: [trackId], references: [id], onDelete: Cascade)
+
+  @@index([userId, playedAt])
+  @@index([trackId, playedAt])
+}
+
+model VibeRoom {
+  id            String    @id @default(cuid())
+  slug          String    @unique
+  title         String
+  description   String
+  scene         String
+  hostId        String
+  artistId      String?
+  isLive        Boolean   @default(false)
+  listenerCount Int       @default(0)
+  artSeed       String
+  theme         Json
+  startedAt     DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  host     User          @relation("RoomHost", fields: [hostId], references: [id], onDelete: Cascade)
+  artist   Artist?       @relation(fields: [artistId], references: [id], onDelete: SetNull)
+  members  RoomMember[]
+  messages RoomMessage[]
+
+  @@index([isLive, listenerCount])
+  @@index([artistId])
+}
+
+model RoomMember {
+  roomId   String
+  userId   String
+  role     RoomRole @default(LISTENER)
+  joinedAt DateTime @default(now())
+
+  room VibeRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([roomId, userId])
+  @@index([userId])
+}
+
+model RoomMessage {
+  id        String   @id @default(cuid())
+  roomId    String
+  userId    String
+  body      String
+  createdAt DateTime @default(now())
+
+  room VibeRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([roomId, createdAt])
+}

@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# next
+.next/
+out/
+build/
+next-env.d.ts
+
+# production
+dist/
+
+# local env
+.env
+.env*.local
+!.env.example
+
+# test / tooling
+coverage/
+*.tsbuildinfo
+
+# misc
+.DS_Store
+Thumbs.db
+*.log
+.vercel
