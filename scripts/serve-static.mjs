@@ -17,6 +17,15 @@ const firstIsPort = firstArg !== undefined && !Number.isNaN(Number(firstArg));
 const root = resolve(firstIsPort ? "out" : firstArg ?? "out");
 const port = Number(firstIsPort ? firstArg : secondArg ?? 3010);
 
+/**
+ * Mirror the GitHub Pages project-site prefix locally:
+ *
+ *   $env:NEXT_PUBLIC_BASE_PATH="/happychordz"
+ *   $env:STATIC_BASE_PATH="/happychordz"
+ *   npm run build:static; npm run preview:static
+ */
+const basePath = (process.env.STATIC_BASE_PATH ?? "").replace(/\/+$/, "");
+
 const contentTypes = {
   ".html": "text/html; charset=utf-8",
   ".txt": "text/plain; charset=utf-8",
@@ -42,7 +51,12 @@ const isInsideRoot = (file) =>
 createServer(async (request, response) => {
   try {
     const url = new URL(request.url ?? "/", "http://localhost");
-    const pathname = decodeURIComponent(url.pathname);
+    let pathname = decodeURIComponent(url.pathname);
+
+    if (basePath && (pathname === basePath || pathname.startsWith(`${basePath}/`))) {
+      pathname = pathname.slice(basePath.length) || "/";
+    }
+
     let file = normalize(join(root, pathname));
 
     if (!isInsideRoot(file)) {
@@ -88,5 +102,5 @@ createServer(async (request, response) => {
     response.end("Server error");
   }
 }).listen(port, () => {
-  console.log(`Static site served from ${root} on http://localhost:${port}`);
+  console.log(`Static site served from ${root} on http://localhost:${port}${basePath}/`);
 });

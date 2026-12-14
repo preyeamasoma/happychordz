@@ -46,20 +46,26 @@ export type AudioKey =
  * Original, locally generated instrumental beds (see scripts/generate-audio.mjs).
  * Every duration in the catalogue is derived from these files so the timers,
  * table durations and real audio can never disagree.
+ *
+ * `basePath` prefixes routes and `_next` assets but not hand-written public
+ * URLs, so the audio files carry the deploy prefix themselves.
  */
+const assetBase = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/+$/, "");
+const audioSrc = (file: string) => `${assetBase}/audio/${file}.mp3`;
+
 export const AUDIO: Record<AudioKey, { src: string; duration: number }> = {
-  afterglow: { src: "/audio/lagos-afterglow.mp3", duration: 214 },
-  velvet: { src: "/audio/velvet-static.mp3", duration: 196 },
-  bloom: { src: "/audio/slow-bloom.mp3", duration: 228 },
-  honey: { src: "/audio/honeywired.mp3", duration: 203 },
-  rain: { src: "/audio/neon-rain.mp3", duration: 241 },
-  concrete: { src: "/audio/concrete-choir.mp3", duration: 187 },
-  grapefruit: { src: "/audio/grapefruit-sky.mp3", duration: 219 },
-  paper: { src: "/audio/paper-moons.mp3", duration: 193 },
-  coconut: { src: "/audio/coconut-radio.mp3", duration: 205 },
-  nightbus: { src: "/audio/night-bus.mp3", duration: 176 },
-  satellite: { src: "/audio/satellite-lover.mp3", duration: 231 },
-  bluehour: { src: "/audio/blue-hour.mp3", duration: 208 },
+  afterglow: { src: audioSrc("lagos-afterglow"), duration: 214 },
+  velvet: { src: audioSrc("velvet-static"), duration: 196 },
+  bloom: { src: audioSrc("slow-bloom"), duration: 228 },
+  honey: { src: audioSrc("honeywired"), duration: 203 },
+  rain: { src: audioSrc("neon-rain"), duration: 241 },
+  concrete: { src: audioSrc("concrete-choir"), duration: 187 },
+  grapefruit: { src: audioSrc("grapefruit-sky"), duration: 219 },
+  paper: { src: audioSrc("paper-moons"), duration: 193 },
+  coconut: { src: audioSrc("coconut-radio"), duration: 205 },
+  nightbus: { src: audioSrc("night-bus"), duration: 176 },
+  satellite: { src: audioSrc("satellite-lover"), duration: 231 },
+  bluehour: { src: audioSrc("blue-hour"), duration: 208 },
 };
 
 export type MoodId =

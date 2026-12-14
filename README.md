@@ -40,6 +40,27 @@ Upload the contents of `out/` to Netlify, Cloudflare Pages, GitHub Pages, S3 + C
 
 Static hosting keeps all client-side features (library/player persistence, room playback via `BroadcastChannel`, social demo state in `localStorage`). Cross-device realtime sync, authentication and licensed streaming still require the Supabase/music-provider setup described below.
 
+### GitHub Pages
+
+This repository deploys itself. `.github/workflows/pages.yml` builds the static export on every push to `main` and publishes `out/` to:
+
+```
+https://preyeamasoma.github.io/happychordz/
+```
+
+Because a project site lives under `/<repo>/`, the workflow builds with `NEXT_PUBLIC_BASE_PATH=/happychordz`. That value becomes `basePath` in `next.config.ts` and also prefixes the public audio files in `src/lib/data.ts` — the home of the player. Without it, routes would resolve but the audio requests would 404.
+
+To preview the prefixed build locally:
+
+```powershell
+$env:NEXT_PUBLIC_BASE_PATH="/happychordz"
+$env:STATIC_BASE_PATH="/happychordz"
+npm run build:static
+npm run preview:static   # http://localhost:3010/happychordz/
+```
+
+Leave both variables unset for the root-served build (`npm run build:static` → `http://localhost:3010/`). Refresh on any nested URL, the custom 404 page and the flattened RSC payloads all work on Pages.
+
 ---
 
 ## What is here
