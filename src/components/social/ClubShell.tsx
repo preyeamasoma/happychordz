@@ -73,7 +73,7 @@ export function ClubShell({ children }: { children: React.ReactNode }) {
                 VibeRooms
                 <span className="text-rose">.</span>
               </span>
-              <span className="mt-1 block text-[7.5px] font-extrabold uppercase tracking-[0.22em] text-espresso/45">
+              <span className="mt-1 block text-[12px] font-extrabold uppercase tracking-[0.22em] text-secondary">
                 Backstage pass · Est. Lagos
               </span>
             </span>
@@ -85,14 +85,14 @@ export function ClubShell({ children }: { children: React.ReactNode }) {
               className="press hidden h-9 items-center gap-2 border border-espresso/20 bg-paper-50 px-2.5 sm:flex"
               aria-label={`${xp.toLocaleString()} VibePoints. Level ${level}, ${levelTitle}`}
             >
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-espresso text-[9px] font-extrabold text-paper">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-espresso text-[12px] font-extrabold text-paper">
                 {level}
               </span>
-              <span className="hidden text-[9px] font-bold uppercase tracking-[0.1em] text-espresso/60 md:inline">
+              <span className="hidden text-[12px] font-bold uppercase tracking-[0.1em] text-secondary md:inline">
                 {levelTitle}
               </span>
               <XpMeter value={progress} className="w-16" />
-              <span className="folio text-[11px] text-espresso">{formatCount(xp)} XP</span>
+              <span className="folio text-[12px] text-espresso">{formatCount(xp)} XP</span>
             </Link>
             <Link
               href="/social/messages"
@@ -108,7 +108,7 @@ export function ClubShell({ children }: { children: React.ReactNode }) {
             >
               <Bell className="h-4 w-4" />
               {unread ? (
-                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full border border-paper bg-rose px-1 text-[8px] font-extrabold text-paper">
+                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full border border-paper bg-rose px-1 text-[12px] font-extrabold text-paper">
                   {unread}
                 </span>
               ) : null}
@@ -138,19 +138,19 @@ export function ClubShell({ children }: { children: React.ReactNode }) {
               href={item.href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "press group flex h-9 shrink-0 items-center gap-1.5 border px-2.5 text-[10px] font-extrabold uppercase tracking-[0.06em]",
+                "press group flex h-9 shrink-0 items-center gap-1.5 border px-2.5 text-[12px] font-extrabold uppercase tracking-[0.06em]",
                 active
                   ? "border-espresso bg-espresso text-paper shadow-stamp"
-                  : "border-espresso/15 bg-paper-50 text-espresso/55 hover:border-espresso/40 hover:text-espresso",
+                  : "border-espresso/15 bg-paper-50 text-secondary hover:border-espresso/40 hover:text-espresso",
               )}
             >
-              <span className={cn("folio text-[9px]", active ? "text-lime" : "text-rose/70")}>{item.index}</span>
+              <span className={cn("folio text-[12px]", active ? "text-lime" : "text-secondary")}>{item.index}</span>
               <Icon className="h-3 w-3" />
               {item.label}
             </Link>
           );
         })}
-        <span className="ml-auto hidden shrink-0 items-center gap-1.5 pl-2 text-[8px] font-extrabold uppercase tracking-[0.16em] text-espresso/30 lg:flex">
+        <span className="ml-auto hidden shrink-0 items-center gap-1.5 pl-2 text-[12px] font-extrabold uppercase tracking-[0.16em] text-secondary lg:flex">
           Members only · since 2024
         </span>
       </nav>

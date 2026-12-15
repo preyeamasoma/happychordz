@@ -52,7 +52,7 @@ export function PersonView({ personId }: { personId: string }) {
 
   return (
     <div className="space-y-8">
-      <Link href="/social/vibematch" className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-espresso/45 hover:text-rose">
+      <Link href="/social/vibematch" className="inline-flex items-center gap-1.5 text-[12px] font-extrabold uppercase tracking-[0.14em] text-secondary hover:text-rose">
         <ArrowLeft className="h-3.5 w-3.5" /> Back to the board
       </Link>
 
@@ -71,28 +71,28 @@ export function PersonView({ personId }: { personId: string }) {
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <Stamp className="border-lime text-lime">{person.online ? "In the club" : "Away"}</Stamp>
-              <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-paper/50">
+              <span className="text-[12px] font-bold uppercase tracking-[0.14em] text-paper/75">
                 Level {person.level} · member since {person.joined}
               </span>
             </div>
             <h1 className="display mt-2 text-[clamp(38px,6vw,66px)] leading-[0.9] text-paper">
               {person.name}
             </h1>
-            <p className="mt-1 flex flex-wrap items-center gap-2 text-[10.5px] text-paper/55">
+            <p className="mt-1 flex flex-wrap items-center gap-2 text-[12px] text-paper/75">
               <span>@{person.handle}</span>
               <span className="h-1 w-1 rounded-full bg-paper/30" />
               <span className="inline-flex items-center gap-1"><MapPin className="h-3 w-3" /> {person.city}</span>
               <span className="h-1 w-1 rounded-full bg-paper/30" />
               <span className="inline-flex items-center gap-1 text-lime"><Headphones className="h-3 w-3" /> {person.status}</span>
             </p>
-            <p className="mt-3 max-w-[560px] text-[12.5px] leading-relaxed text-paper/65">{person.bio}</p>
+            <p className="mt-3 max-w-[560px] text-[12.5px] leading-relaxed text-paper/75">{person.bio}</p>
             <div className="mt-4 flex flex-wrap gap-1.5">
               {person.genres.map((item) => (
-                <span key={item} className="border border-paper/20 px-2 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.1em] text-paper/70">
+                <span key={item} className="border border-paper/20 px-2 py-0.5 text-[12px] font-bold uppercase tracking-[0.1em] text-paper/70">
                   {item}
                 </span>
               ))}
-              <span className="border border-lime/40 bg-lime/10 px-2 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.1em] text-lime">
+              <span className="border border-lime/40 bg-lime/10 px-2 py-0.5 text-[12px] font-bold uppercase tracking-[0.1em] text-lime">
                 {mood?.name}
               </span>
             </div>
@@ -101,7 +101,7 @@ export function PersonView({ personId }: { personId: string }) {
                 type="button"
                 onClick={() => togglePersonFollow(person.id)}
                 className={cn(
-                  "press inline-flex h-9 items-center gap-1.5 border px-3 text-[11px] font-bold",
+                  "press inline-flex h-9 items-center gap-1.5 border px-3 text-[12px] font-bold",
                   following
                     ? "border-paper/30 bg-paper text-espresso"
                     : "border-paper/40 text-paper hover:bg-paper/10",
@@ -112,13 +112,13 @@ export function PersonView({ personId }: { personId: string }) {
               </button>
               <Link
                 href={thread ? `/social/messages?thread=${thread}` : "/social/messages"}
-                className="press inline-flex h-9 items-center gap-1.5 border border-paper/30 px-3 text-[11px] font-bold text-paper/80 hover:border-paper/60 hover:text-paper"
+                className="press inline-flex h-9 items-center gap-1.5 border border-paper/30 px-3 text-[12px] font-bold text-paper/80 hover:border-paper/60 hover:text-paper"
               >
                 <MessageSquare className="h-3.5 w-3.5" /> Message
               </Link>
               <Link
                 href="/social/moments"
-                className="press inline-flex h-9 items-center gap-1.5 border border-paper/30 px-3 text-[11px] font-bold text-paper/80 hover:border-paper/60 hover:text-paper"
+                className="press inline-flex h-9 items-center gap-1.5 border border-paper/30 px-3 text-[12px] font-bold text-paper/80 hover:border-paper/60 hover:text-paper"
               >
                 <Sparkles className="h-3.5 w-3.5" /> Moments
               </Link>
@@ -138,7 +138,7 @@ export function PersonView({ personId }: { personId: string }) {
             { label: "VibePoints", value: person.xp.toLocaleString() },
           ].map((stat) => (
             <div key={stat.label}>
-              <p className="text-[7.5px] font-extrabold uppercase tracking-[0.16em] text-paper/45">{stat.label}</p>
+              <p className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-paper/75">{stat.label}</p>
               <p className="folio mt-1 text-[23px] leading-none text-paper">{stat.value}</p>
             </div>
           ))}
@@ -150,7 +150,7 @@ export function PersonView({ personId }: { personId: string }) {
         <div>
           <ClubSection index="02" eyebrow="Shared ground" title="Why you match" />
           <div className="mt-3 border border-espresso/15 bg-paper-50 p-4">
-            <p className="text-[12px] leading-relaxed text-espresso/60">
+            <p className="text-[12px] leading-relaxed text-secondary">
               {match.sharedArtists.length
                 ? `You both keep ${match.sharedArtists.map((artist) => artist.name).join(", ")} in rotation.`
                 : "No artist overlap yet — but the genres line up."}{" "}
@@ -164,16 +164,16 @@ export function PersonView({ personId }: { personId: string }) {
             <TicketDivider className="my-3" />
             <div className="flex flex-wrap gap-1.5">
               {sharedArtists.map((artist) => (
-                <Link key={artist.id} href={`/artists/${artist.id}`} className="border border-rose/30 bg-rose/[0.07] px-2 py-1 text-[9px] font-bold text-rose hover:border-rose/60">
+                <Link key={artist.id} href={`/artists/${artist.id}`} className="border border-rose/30 bg-rose/[0.07] px-2 py-1 text-[12px] font-bold text-rose hover:border-rose/60">
                   {artist.name}
                 </Link>
               ))}
-              {!sharedArtists.length ? <span className="text-[10px] text-espresso/40">Different shelves, same shop.</span> : null}
+              {!sharedArtists.length ? <span className="text-[12px] text-secondary">Different shelves, same shop.</span> : null}
             </div>
           </div>
 
           <div className="mt-4">
-            <p className="text-[8px] font-extrabold uppercase tracking-[0.16em] text-espresso/40">
+            <p className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-secondary">
               Records you both keep · {match.sharedTracks.length}
             </p>
             {match.sharedTracks.length ? (
@@ -181,7 +181,7 @@ export function PersonView({ personId }: { personId: string }) {
                 <TrackList list={match.sharedTracks} header={false} showAlbum={false} />
               </div>
             ) : (
-              <div className="mt-2 border border-dashed border-espresso/25 px-3 py-5 text-[11px] text-espresso/45">
+              <div className="mt-2 border border-dashed border-espresso/25 px-3 py-5 text-[12px] text-secondary">
                 No shared records yet. Their taste is below — go take something.
               </div>
             )}
@@ -202,12 +202,12 @@ export function PersonView({ personId }: { personId: string }) {
                   <div className="relative aspect-square overflow-hidden border border-espresso/20">
                     <CoverArt theme={album?.theme ?? fallbackTheme} title={track.title} seed={track.id} />
                   </div>
-                  <p className="mt-1.5 truncate text-[10.5px] font-bold text-espresso">{track.title}</p>
-                  <p className="truncate text-[8.5px] text-espresso/45">{artist?.name}</p>
+                  <p className="mt-1.5 truncate text-[12px] font-bold text-espresso">{track.title}</p>
+                  <p className="truncate text-[12px] text-secondary">{artist?.name}</p>
                   <button
                     type="button"
                     onClick={() => saveDiscovery(track.id, person.id)}
-                    className="mt-1.5 inline-flex items-center gap-1 text-[8px] font-extrabold uppercase tracking-[0.1em] text-rose hover:text-espresso"
+                    className="mt-1.5 inline-flex items-center gap-1 text-[12px] font-extrabold uppercase tracking-[0.1em] text-rose hover:text-espresso"
                   >
                     {isSaved(track.id) ? "Saved" : "Save discovery"}
                   </button>
@@ -225,7 +225,7 @@ export function PersonView({ personId }: { personId: string }) {
             index="03"
             eyebrow="Music Moments"
             title={`${person.name.split(" ")[0]}'s moments`}
-            action={<Link href="/social/moments" className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-espresso/50 hover:text-rose">All moments <ArrowUpRight className="h-3.5 w-3.5" /></Link>}
+            action={<Link href="/social/moments" className="inline-flex items-center gap-1 text-[12px] font-extrabold uppercase tracking-[0.12em] text-secondary hover:text-rose">All moments <ArrowUpRight className="h-3.5 w-3.5" /></Link>}
           />
           <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {theirMoments.map((moment) => {
@@ -236,8 +236,8 @@ export function PersonView({ personId }: { personId: string }) {
                   <div className="flex items-center gap-2">
                     <PersonBadge name={person.name} tone={person.tone} size="h-7 w-7" />
                     <div className="min-w-0">
-                      <p className="text-[10px] font-bold text-espresso">{person.name}</p>
-                      <p className="text-[8px] uppercase tracking-[0.1em] text-espresso/40">{hoursLabel(moment.hoursAgo)}</p>
+                      <p className="text-[12px] font-bold text-espresso">{person.name}</p>
+                      <p className="text-[12px] uppercase tracking-[0.1em] text-secondary">{hoursLabel(moment.hoursAgo)}</p>
                     </div>
                     <Badge tone="neutral" className="ml-auto">{Math.max(1, 24 - moment.hoursAgo)}h left</Badge>
                   </div>
@@ -246,17 +246,17 @@ export function PersonView({ personId }: { personId: string }) {
                       <CoverArt theme={album?.theme ?? fallbackTheme} title={track?.title ?? ""} seed={moment.id} />
                     </div>
                     <div className="min-w-0">
-                      <p className="truncate text-[10.5px] font-bold text-espresso">{track?.title}</p>
-                      <p className="line-clamp-2 text-[9.5px] leading-snug text-espresso/55">{moment.caption}</p>
+                      <p className="truncate text-[12px] font-bold text-espresso">{track?.title}</p>
+                      <p className="line-clamp-2 text-[12px] leading-snug text-secondary">{moment.caption}</p>
                     </div>
                   </div>
-                  <button type="button" onClick={() => setRevealed(!revealed)} className="mt-2 text-[8.5px] font-extrabold uppercase tracking-[0.1em] text-rose">
+                  <button type="button" onClick={() => setRevealed(!revealed)} className="mt-2 text-[12px] font-extrabold uppercase tracking-[0.1em] text-rose">
                     {revealed ? "Hide reactions" : `React · ${Object.values(moment.reactions).reduce((a, b) => a + b, 0)}`}
                   </button>
                   {revealed ? (
                     <div className="mt-1.5 flex flex-wrap gap-1">
                       {Object.entries(moment.reactions).map(([emoji, count]) => (
-                        <span key={emoji} className="border border-espresso/15 px-1.5 py-0.5 text-[9px] text-espresso/60">
+                        <span key={emoji} className="border border-espresso/15 px-1.5 py-0.5 text-[12px] text-secondary">
                           {emoji} {count}
                         </span>
                       ))}

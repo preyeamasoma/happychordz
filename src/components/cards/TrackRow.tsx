@@ -58,8 +58,8 @@ export function TrackRow({
         ) : (
           <span
             className={cn(
-              "text-[11px] tabular-nums transition-opacity",
-              isCurrent ? "text-leaf/80" : "text-cream/30",
+              "text-[12px] tabular-nums transition-opacity",
+              isCurrent ? "text-leaf" : "text-secondary",
               "group-hover:opacity-0",
             )}
           >
@@ -100,7 +100,7 @@ export function TrackRow({
         >
           {track.title}
         </button>
-        <div className="mt-0.5 flex items-center gap-1.5 text-xs text-cream/45">
+        <div className="mt-0.5 flex items-center gap-1.5 text-xs text-secondary">
           <Link
             href={`/artists/${track.artistId}`}
             className="truncate transition-colors hover:text-cream/80"
@@ -108,7 +108,7 @@ export function TrackRow({
             {artist?.name}
           </Link>
           {track.explicit ? (
-            <span className="rounded-[3px] bg-cream/15 px-1 py-px text-[8px] font-bold text-cream/60">
+            <span className="rounded-[3px] bg-cream/15 px-1 py-px text-[12px] font-bold leading-none text-secondary">
               E
             </span>
           ) : null}
@@ -119,7 +119,7 @@ export function TrackRow({
         <div className="hidden w-[22%] min-w-0 shrink-0 md:block">
           <Link
             href={`/albums/${track.albumId}`}
-            className="block truncate text-xs text-cream/40 transition-colors hover:text-cream/75"
+            className="block truncate text-xs text-secondary transition-colors hover:text-cream/75"
           >
             {album?.title}
           </Link>
@@ -128,21 +128,21 @@ export function TrackRow({
 
       {showGenre ? (
         <div className="hidden w-[104px] shrink-0 lg:block">
-          <span className="text-[10px] font-medium uppercase tracking-[0.1em] text-cream/35">
+          <span className="text-[12px] font-medium uppercase tracking-[0.1em] text-secondary">
             {track.genre}
           </span>
         </div>
       ) : null}
 
       {showPlays ? (
-        <div className="hidden w-16 shrink-0 text-right text-xs tabular-nums text-cream/35 lg:block">
+        <div className="hidden w-16 shrink-0 text-right text-xs tabular-nums text-secondary lg:block">
           {formatCount(track.plays)}
         </div>
       ) : null}
 
       <LikeButton trackId={track.id} title={`${track.title} · ${artist?.name}`} />
 
-      <span className="w-9 shrink-0 text-right text-[11px] tabular-nums text-cream/35">
+      <span className="w-9 shrink-0 text-right text-[12px] tabular-nums text-secondary">
         {formatTime(track.durationSec)}
       </span>
 
@@ -158,7 +158,7 @@ export function TrackRow({
         }}
         aria-label={`Add ${track.title} to queue`}
         title="Add to queue"
-        className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full text-cream/30 transition-colors hover:bg-cream/[0.06] hover:text-cream sm:inline-flex"
+        className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full text-secondary transition-colors hover:bg-cream/[0.06] hover:text-cream sm:inline-flex"
       >
         <ListPlus className="h-4 w-4" />
       </button>
@@ -184,7 +184,7 @@ export function TrackList({
   return (
     <div className={cn("w-full", className)}>
       {header ? (
-        <div className="mb-1 flex items-center gap-2.5 border-b border-cream/[0.07] px-2 pb-2.5 text-[10px] font-medium uppercase tracking-[0.16em] text-cream/30 sm:gap-3">
+        <div className="mb-1 flex items-center gap-2.5 border-b border-cream/[0.07] px-2 pb-2.5 text-[12px] font-medium uppercase tracking-[0.16em] text-secondary sm:gap-3">
           <span className="w-6 shrink-0 text-center">#</span>
           <span className="w-11 shrink-0" aria-hidden="true" />
           <span className="min-w-0 flex-1">Title</span>

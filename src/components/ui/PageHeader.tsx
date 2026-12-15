@@ -30,13 +30,13 @@ export function PageHeader({
             style={{ backgroundColor: accent }}
             aria-hidden="true"
           />
-          <span className="eyebrow text-cream/40">{eyebrow}</span>
+          <span className="eyebrow text-secondary">{eyebrow}</span>
         </div>
         <h1 className="max-w-[820px] font-display text-[clamp(36px,5.2vw,62px)] font-bold leading-[0.94] tracking-tightest text-cream">
           {title}
         </h1>
         {description ? (
-          <p className="mt-4 max-w-[560px] text-[13.5px] leading-relaxed text-cream/50 sm:text-sm">
+          <p className="mt-4 max-w-[560px] text-[13.5px] leading-relaxed text-secondary sm:text-sm">
             {description}
           </p>
         ) : null}

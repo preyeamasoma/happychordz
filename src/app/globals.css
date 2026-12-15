@@ -23,9 +23,12 @@
   --leaf: #4f6039;
 
   /* Channel triplets consumed by Tailwind's legacy role aliases.
-     Keeping them as `r g b` lets every utility (including opacity
-     modifiers like text-cream/45) retint from one scope. */
+     Keeping them as `r g b` lets every utility retint from one scope.
+     `primary`/`secondary` are the only foreground tones component code
+     should use for muted copy. */
   --hc-cream: 36 26 27;
+  --hc-primary: 36 26 27;
+  --hc-secondary: 94 86 84;
   --hc-ink: 244 240 235;
   --hc-ink-950: 231 223 210;
   --hc-ink-900: 244 240 235;
@@ -33,13 +36,15 @@
   --hc-ink-700: 229 220 203;
   --hc-ink-600: 217 204 182;
   --hc-ink-500: 197 179 153;
-  --hc-coral: 172 90 114;
-  --hc-pink: 176 98 124;
-  --hc-violet: 146 116 91;
+  /* Accent inks are tuned for text on paper (4.5:1+); dark panels swap them
+     for lighter tints in the `.on-dark` / `.room-dark` block below. */
+  --hc-coral: 150 62 84;
+  --hc-pink: 158 66 96;
+  --hc-violet: 123 95 72;
   --hc-aqua: 76 111 99;
-  --hc-gold: 185 130 65;
-  --hc-rose: 203 112 135;
-  --hc-clay: 146 116 91;
+  --hc-gold: 143 94 20;
+  --hc-rose: 169 72 99;
+  --hc-clay: 123 95 72;
   --hc-leaf: 79 96 57;
 }
 
@@ -53,6 +58,8 @@
 .on-dark,
 .room-dark {
   --hc-cream: 246 242 235;
+  --hc-primary: 246 242 235;
+  --hc-secondary: 190 184 178;
   --hc-ink: 25 17 18;
   --hc-ink-950: 25 17 18;
   --hc-ink-900: 30 21 22;
@@ -76,6 +83,8 @@
 .on-dark .cover-art,
 .room-dark .cover-art {
   --hc-cream: 36 26 27;
+  --hc-primary: 36 26 27;
+  --hc-secondary: 94 86 84;
   --hc-ink: 244 240 235;
   --hc-ink-950: 231 223 210;
   --hc-ink-900: 244 240 235;
@@ -85,22 +94,9 @@
   --hc-ink-500: 197 179 153;
 }
 
-/* Tertiary labels stay information, not decoration. Lift the alpha floor
-   inside dark scopes so 20–35% type no longer dissolves into the surface. */
-.on-dark .text-cream\/20,
-.on-dark .text-cream\/25,
-.on-dark .text-cream\/30,
-.on-dark .text-cream\/35,
-.room-dark .text-cream\/20,
-.room-dark .text-cream\/25,
-.room-dark .text-cream\/30,
-.room-dark .text-cream\/35,
-.room-dark .text-paper\/20,
-.room-dark .text-paper\/25,
-.room-dark .text-paper\/30,
-.room-dark .text-paper\/35 {
-  color: rgb(var(--hc-cream) / 0.55);
-}
+/* Faint tertiary labels are gone: every muted label now resolves through
+   the `secondary` token (≈65% foreground), which clears 4.5:1 on paper
+   and on the dark panels. */
 
 * {
   border-color: rgba(36, 26, 27, 0.12);
@@ -225,7 +221,7 @@ h4 {
   /* Type ---------------------------------------------------------- */
   .eyebrow {
     font-family: var(--font-biorhyme), Georgia, serif;
-    font-size: 0.65rem;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -281,7 +277,7 @@ h4 {
     border: 1.5px solid currentColor;
     padding: 0.25rem 0.5rem;
     border-radius: 3px;
-    font-size: 0.6rem;
+    font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -401,6 +397,17 @@ h4 {
   .room-dark ::selection {
     background: var(--lime);
     color: #241a1b;
+  }
+}
+
+/* Sleeve catalogue microtype only appears once a sleeve is large enough
+   for 12px+ type (360px wide → 3.4cqw is still ≥12px). */
+.cover-meta {
+  display: none;
+}
+@container (min-width: 360px) {
+  .cover-art .cover-meta {
+    display: flex;
   }
 }
 

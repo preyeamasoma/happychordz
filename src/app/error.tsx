@@ -17,7 +17,7 @@ export default function Error({
         <h1 className="mt-3 font-display text-3xl font-bold tracking-tightest text-cream">
           That track skipped.
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-cream/50">
+        <p className="mt-3 text-sm leading-relaxed text-secondary">
           Something went wrong while loading this part of the catalogue. Try the room again.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2.5">

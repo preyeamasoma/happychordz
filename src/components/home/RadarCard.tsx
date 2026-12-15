@@ -8,15 +8,16 @@ import { Equalizer } from "@/components/ui/primitives";
 import {
   artistTracks,
   getArtist,
-  undergroundTracks,
   formatCount,
 } from "@/lib/data";
 
 export function RadarCard() {
   const ovur = getArtist("ovur")!;
-  const topTracks = artistTracks("ovur");
+  // One artist, one set list: the card copy, the visible tracks and the
+  // "Play set" button all come from OVUR's own catalogue.
+  const radarList = artistTracks("ovur").slice(0, 3);
+  const topTracks = radarList;
   const { playCollection, current, isPlaying } = usePlayer();
-  const radarList = undergroundTracks.slice(0, 3);
   const isRadarPlaying =
     Boolean(current) && radarList.some((track) => track.id === current?.id) && isPlaying;
 
@@ -48,9 +49,9 @@ export function RadarCard() {
             </span>
             Underground radar
           </p>
-          <p className="mt-1.5 text-[11px] text-cream/35">Nairobi · week 32</p>
+          <p className="mt-1.5 text-[12px] text-secondary">Nairobi · week 32</p>
         </div>
-        <span className="rounded-full border border-lime/25 bg-lime/10 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-leaf">
+        <span className="rounded-full border border-lime/25 bg-lime/10 px-2.5 py-1 text-[12px] font-semibold uppercase tracking-[0.14em] text-leaf">
           Rising
         </span>
       </div>
@@ -69,10 +70,10 @@ export function RadarCard() {
           <h3 className="font-display text-xl font-semibold tracking-[-0.03em] text-cream">
             {ovur.name}
           </h3>
-          <p className="mt-1 text-[11.5px] leading-snug text-cream/45">
+          <p className="mt-1 text-[12px] leading-snug text-secondary">
             {ovur.tagline}
           </p>
-          <p className="mt-2 flex items-center gap-1.5 text-[10px] uppercase tracking-[0.14em] text-leaf/80">
+          <p className="mt-2 flex items-center gap-1.5 text-[12px] uppercase tracking-[0.14em] text-leaf">
             <Equalizer paused={!isRadarPlaying} className="scale-90" />
             312 listening now
           </p>
@@ -88,7 +89,7 @@ export function RadarCard() {
               href={`/artists/${track.artistId}`}
               className="group flex items-center gap-3 rounded-lg px-1.5 py-1.5 transition-colors hover:bg-cream/[0.04]"
             >
-              <span className="w-4 text-[10px] tabular-nums text-cream/25">
+              <span className="w-4 text-[12px] tabular-nums text-secondary">
                 {(index + 1).toString().padStart(2, "0")}
               </span>
               <span className="h-8 w-8 shrink-0 overflow-hidden rounded-md">
@@ -102,11 +103,11 @@ export function RadarCard() {
                 <span className="block truncate text-[12px] font-medium text-cream/85">
                   {track.title}
                 </span>
-                <span className="block truncate text-[10px] text-cream/35">
+                <span className="block truncate text-[12px] text-secondary">
                   {artist?.name} · {formatCount(track.plays)} plays
                 </span>
               </span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-cream/20 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-leaf" />
+              <ArrowUpRight className="h-3.5 w-3.5 text-secondary transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-leaf" />
             </Link>
           );
         })}
@@ -115,7 +116,7 @@ export function RadarCard() {
       <div className="relative mt-auto flex items-center justify-between gap-3 border-t border-cream/[0.07] pt-4">
         <Link
           href={`/artists/${ovur.id}`}
-          className="group inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-cream/45 transition-colors hover:text-leaf"
+          className="group inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.16em] text-secondary transition-colors hover:text-leaf"
         >
           Enter the radar
           <ArrowUpRight className="h-3 w-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -123,9 +124,9 @@ export function RadarCard() {
         <button
           type="button"
           onClick={() => playCollection(topTracks)}
-          className="flex h-9 items-center gap-1.5 rounded-full bg-lime px-3.5 text-[11px] font-semibold text-ink-950 transition-colors hover:bg-[#d5ff8d]"
+          className="press flex h-10 items-center gap-1.5 rounded-full border border-espresso bg-lime px-4 text-[12px] font-bold text-espresso shadow-stamp transition-colors hover:bg-[#e0f29b]"
         >
-          <Play className="h-3 w-3" fill="currentColor" strokeWidth={0} />
+          <Play className="h-3.5 w-3.5" fill="currentColor" strokeWidth={0} />
           Play set
         </button>
       </div>

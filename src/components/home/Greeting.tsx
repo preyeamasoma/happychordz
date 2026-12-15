@@ -25,7 +25,7 @@ export function Greeting() {
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <div className="flex flex-wrap items-center gap-2 text-cream/35">
+        <div className="flex flex-wrap items-center gap-2 text-secondary">
           <span className="eyebrow">Now · {date}</span>
           <span className="h-3 w-px bg-cream/15" aria-hidden="true" />
           <span className="eyebrow">Lagos</span>
@@ -43,7 +43,7 @@ export function Greeting() {
           <Sparkles className="h-3.5 w-3.5" />
         </span>
         <span className="text-left">
-          <span className="block text-[11px] font-medium text-cream/40">Not sure what to play?</span>
+          <span className="block text-[12px] font-medium text-secondary">Not sure what to play?</span>
           <span className="block text-[12px] font-semibold text-cream/85 transition-colors group-hover:text-violet">
             Let MoodMatch decide
           </span>

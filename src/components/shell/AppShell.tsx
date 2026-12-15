@@ -50,7 +50,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               type="button"
               onClick={() => setMenuOpen(false)}
               aria-label="Close navigation"
-              className="press absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-[5px] border border-espresso/20 text-espresso/60 hover:text-espresso"
+              className="press absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-[5px] border border-espresso/20 text-secondary hover:text-espresso"
             >
               <X className="h-4 w-4" />
             </button>

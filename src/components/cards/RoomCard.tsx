@@ -39,45 +39,45 @@ export function RoomCard({
             {room.isLive ? "Live" : "Replay"}
           </span>
           {room.visibility === "private" ? (
-            <span className="inline-flex items-center gap-1 rounded-[3px] border border-paper/40 bg-black/35 px-1.5 py-1 text-[8px] font-extrabold uppercase tracking-[0.14em] text-paper/85 backdrop-blur-sm">
+            <span className="inline-flex items-center gap-1 rounded-[3px] border border-paper/40 bg-black/35 px-1.5 py-1 text-[12px] font-extrabold uppercase tracking-[0.14em] text-paper/85 backdrop-blur-sm">
               <Lock className="h-2.5 w-2.5" />
               Invite
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1 rounded-[3px] border border-paper/30 bg-black/30 px-1.5 py-1 text-[8px] font-extrabold uppercase tracking-[0.14em] text-paper/70 backdrop-blur-sm">
+            <span className="inline-flex items-center gap-1 rounded-[3px] border border-paper/30 bg-black/30 px-1.5 py-1 text-[12px] font-extrabold uppercase tracking-[0.14em] text-paper/70 backdrop-blur-sm">
               <Radio className="h-2.5 w-2.5" />
               Public
             </span>
           )}
         </div>
 
-        <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-[3px] border border-paper/30 bg-black/40 px-2 py-1 text-[9px] font-bold tabular-nums text-paper/85 backdrop-blur-sm">
+        <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-[3px] border border-paper/30 bg-black/40 px-2 py-1 text-[12px] font-bold tabular-nums text-paper/85 backdrop-blur-sm">
           <Headphones className="h-3 w-3" />
           {formatCount(room.listeners)}
         </span>
 
         {typeof index === "number" ? (
-          <span className="folio absolute bottom-2 left-3 text-[10px] text-paper/60">
+          <span className="folio absolute bottom-2 left-3 text-[12px] text-paper/75">
             Room {String(index + 1).padStart(2, "0")}
           </span>
         ) : null}
 
-        <span className="absolute bottom-2 right-3 flex items-center gap-2 text-[10px] text-paper/75">
-          <Avatar name={host?.name ?? "Host"} tone={host?.accent ?? "#B98241"} className="h-5 w-5 border-paper/40 text-[7px]" />
+        <span className="absolute bottom-2 right-3 flex items-center gap-2 text-[12px] text-paper/75">
+          <Avatar name={host?.name ?? "Host"} tone={host?.accent ?? "#B98241"} className="h-5 w-5 border-paper/40 text-[12px]" />
           {host?.name}
         </span>
       </div>
 
       <div className="flex flex-1 flex-col p-4">
         <div className="flex items-center justify-between gap-3">
-          <span className="eyebrow text-[8px] text-clay">{room.genre.replace("-", " ")}</span>
-          <span className="folio text-[9px] text-espresso/25">{room.vibe}</span>
+          <span className="eyebrow text-[12px] text-clay">{room.genre.replace("-", " ")}</span>
+          <span className="folio text-[12px] text-secondary">{room.vibe}</span>
         </div>
 
         <h3 className="mt-1.5 text-[17px] font-extrabold leading-[1.12] tracking-[-0.025em] text-espresso transition-colors group-hover:text-rose">
           {room.name}
         </h3>
-        <p className="mt-1.5 line-clamp-2 text-[11.5px] leading-relaxed text-espresso/50">
+        <p className="mt-1.5 line-clamp-2 text-[12px] leading-relaxed text-secondary">
           {room.topic}
         </p>
 
@@ -86,18 +86,18 @@ export function RoomCard({
             <Equalizer paused={!room.isLive} className="h-2.5" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[10.5px] font-bold text-espresso/80">
+            <p className="truncate text-[12px] font-bold text-espresso/80">
               {track?.title ?? "Between tracks"}
             </p>
-            <p className="truncate text-[9px] text-espresso/35">{artist?.name}</p>
+            <p className="truncate text-[12px] text-secondary">{artist?.name}</p>
           </div>
         </div>
 
         <div className="mt-3 flex items-center justify-between border-t border-espresso/10 pt-2.5">
-          <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-espresso/30">
+          <span className="text-[12px] font-bold uppercase tracking-[0.12em] text-secondary">
             {room.startedAt ? "On air since " + room.startedAt.slice(11, 16) : "Open"}
           </span>
-          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-espresso/60 transition-colors group-hover:text-rose">
+          <span className="inline-flex items-center gap-1 text-[12px] font-bold text-secondary transition-colors group-hover:text-rose">
             Enter booth
             <ArrowUpRight className="h-3 w-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </span>

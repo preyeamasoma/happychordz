@@ -92,14 +92,14 @@ export function UndergroundView() {
                 </span>
                 Weekly radar
               </Stamp>
-              <span className="folio text-[10px] text-paper/50">Week 50 · 2026</span>
+              <span className="folio text-[12px] text-paper/75">Week 50 · 2026</span>
             </div>
             <h1 className="display mt-3 text-[clamp(44px,7.6vw,92px)] leading-[0.84] text-paper">
               The
               <br />
               <span className="text-lime">Underground.</span>
             </h1>
-            <p className="mt-4 max-w-[520px] text-[13px] leading-relaxed text-paper/65">
+            <p className="mt-4 max-w-[520px] text-[13px] leading-relaxed text-paper/75">
               Small audiences, large feelings. A corner of the club reserved for artists who have
               not been discovered yet — and the listeners who find them first.
             </p>
@@ -129,13 +129,13 @@ export function UndergroundView() {
                   <CoverArt theme={featuredAlbum?.theme ?? fallbackTheme} title={featuredTrack.title} seed={featuredTrack.id} meta />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[8px] font-extrabold uppercase tracking-[0.16em] text-lime">This week&apos;s radar pick</p>
+                  <p className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-lime">This week&apos;s radar pick</p>
                   <p className="mt-1 truncate text-[17px] font-extrabold leading-tight text-paper">{featuredTrack.title}</p>
-                  <p className="truncate text-[10px] text-paper/55">{featuredArtist?.name}</p>
-                  <p className="mt-1.5 line-clamp-2 text-[9.5px] leading-snug text-paper/60">{featured.note}</p>
+                  <p className="truncate text-[12px] text-paper/75">{featuredArtist?.name}</p>
+                  <p className="mt-1.5 line-clamp-2 text-[12px] leading-snug text-paper/75">{featured.note}</p>
                   <div className="mt-2 flex items-center gap-2">
                     <PlayToggle track={featuredTrack} list={artistTracks(featuredArtist?.id ?? "")} size="sm" variant="cream" />
-                    <span className="folio text-[10px] text-paper/50">{featured.total} boosts</span>
+                    <span className="folio text-[12px] text-paper/75">{featured.total} boosts</span>
                   </div>
                 </div>
               </div>
@@ -151,7 +151,7 @@ export function UndergroundView() {
             { label: "Avg. audience", value: "412k" },
           ].map((stat) => (
             <div key={stat.label}>
-              <p className="text-[7.5px] font-extrabold uppercase tracking-[0.16em] text-paper/45">{stat.label}</p>
+              <p className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-paper/75">{stat.label}</p>
               <p className="folio mt-1 text-[23px] leading-none text-paper">{stat.value}</p>
             </div>
           ))}
@@ -161,19 +161,19 @@ export function UndergroundView() {
       {/* Submission form ------------------------------------------ */}
       {openForm ? (
         <section className="ticket animate-ticket border-2 border-espresso/30 bg-lime p-4 sm:p-5">
-          <p className="flex items-center gap-2 text-[9px] font-extrabold uppercase tracking-[0.16em] text-leaf">
+          <p className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.16em] text-leaf">
             <Send className="h-3.5 w-3.5" /> Submit a hidden gem
           </p>
-          <p className="mt-1 text-[11px] text-espresso/60">
+          <p className="mt-1 text-[12px] text-secondary">
             One record, one reason. The club votes; the top pick lands on next week&apos;s radar.
           </p>
           <div className="mt-3 grid gap-3 md:grid-cols-[0.8fr_1.2fr_auto] md:items-end">
             <label className="block">
-              <span className="text-[8px] font-extrabold uppercase tracking-[0.14em] text-espresso/50">The record</span>
+              <span className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-secondary">The record</span>
               <select
                 value={trackId}
                 onChange={(event) => setTrackId(event.target.value)}
-                className="mt-1 h-10 w-full border border-espresso/30 bg-paper px-2.5 text-[11.5px] font-bold text-espresso outline-none focus:border-espresso"
+                className="mt-1 h-10 w-full border border-espresso/30 bg-paper px-2.5 text-[12px] font-bold text-espresso outline-none focus:border-espresso"
               >
                 {undergroundTracks.map((track) => (
                   <option key={track.id} value={track.id}>
@@ -183,15 +183,15 @@ export function UndergroundView() {
               </select>
             </label>
             <label className="block">
-              <span className="text-[8px] font-extrabold uppercase tracking-[0.14em] text-espresso/50">Why it deserves the club</span>
+              <span className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-secondary">Why it deserves the club</span>
               <input
                 value={note}
                 onChange={(event) => setNote(event.target.value)}
                 placeholder="Recorded in a stairwell. You can hear the room breathing."
-                className="mt-1 h-10 w-full border border-espresso/30 bg-paper px-2.5 text-[11.5px] text-espresso outline-none placeholder:text-espresso/30 focus:border-espresso"
+                className="mt-1 h-10 w-full border border-espresso/30 bg-paper px-2.5 text-[12px] text-espresso outline-none placeholder:text-secondary focus:border-espresso"
               />
             </label>
-            <button type="button" onClick={submit} disabled={!note.trim()} className="press inline-flex h-10 items-center justify-center gap-1.5 bg-espresso px-4 text-[11px] font-bold text-paper disabled:opacity-40">
+            <button type="button" onClick={submit} disabled={!note.trim()} className="press inline-flex h-10 items-center justify-center gap-1.5 bg-espresso px-4 text-[12px] font-bold text-paper disabled:opacity-40">
               Submit <ArrowUpRight className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -227,11 +227,11 @@ export function UndergroundView() {
                     </Link>
                     {artist.verified ? <BadgeCheck className="h-3 w-3 shrink-0 text-clay" /> : null}
                   </div>
-                  <p className="mt-0.5 flex items-center gap-1 text-[9px] font-bold uppercase tracking-[0.08em] text-leaf">
+                  <p className="mt-0.5 flex items-center gap-1 text-[12px] font-bold uppercase tracking-[0.08em] text-leaf">
                     <TrendingUp className="h-2.5 w-2.5" /> {act.growth}
                   </p>
-                  <p className="mt-1.5 line-clamp-2 text-[10px] leading-relaxed text-espresso/55">{act.note}</p>
-                  <p className="mt-2 text-[8.5px] font-bold uppercase tracking-[0.08em] text-espresso/35">
+                  <p className="mt-1.5 line-clamp-2 text-[12px] leading-relaxed text-secondary">{act.note}</p>
+                  <p className="mt-2 text-[12px] font-bold uppercase tracking-[0.08em] text-secondary">
                     {formatCount(artist.monthlyListeners)} monthly
                   </p>
                   <div className="mt-2.5 flex items-center gap-1.5">
@@ -253,7 +253,7 @@ export function UndergroundView() {
           title="What the club found this week"
           description="Boosts are one per member. No repeat voting, no paid placement."
           action={
-            <span className="text-[9px] font-extrabold uppercase tracking-[0.14em] text-espresso/35">
+            <span className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-secondary">
               {picks.length} gems
             </span>
           }
@@ -276,11 +276,11 @@ export function UndergroundView() {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <p className="text-[12.5px] font-extrabold text-espresso">{track.title}</p>
-                    <span className="text-[9.5px] text-espresso/40">{artist?.name}</span>
+                    <span className="text-[12px] text-secondary">{artist?.name}</span>
                     {pick.submittedBy === "you" ? <Badge tone="lime">yours</Badge> : null}
                   </div>
-                  <p className="mt-0.5 line-clamp-1 text-[10.5px] text-espresso/55">{pick.note}</p>
-                  <p className="mt-1 flex items-center gap-1.5 text-[8.5px] uppercase tracking-[0.1em] text-espresso/35">
+                  <p className="mt-0.5 line-clamp-1 text-[12px] text-secondary">{pick.note}</p>
+                  <p className="mt-1 flex items-center gap-1.5 text-[12px] uppercase tracking-[0.1em] text-secondary">
                     {submitter ? (
                       <>
                         <PersonBadge name={submitter.name} tone={submitter.tone} size="h-4 w-4" />
@@ -294,14 +294,14 @@ export function UndergroundView() {
                 <div className="flex w-full items-center gap-2 sm:w-[180px] sm:shrink-0">
                   <div className="min-w-0 flex-1">
                     <ScoreBar value={(pick.total / maxVotes) * 100} tone={voted ? "leaf" : "rose"} />
-                    <p className="mt-1 text-[8.5px] font-bold uppercase tracking-[0.1em] text-espresso/40">{pick.total} boosts</p>
+                    <p className="mt-1 text-[12px] font-bold uppercase tracking-[0.1em] text-secondary">{pick.total} boosts</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => voteUnderground(pick.id)}
                     aria-pressed={voted}
                     className={cn(
-                      "press inline-flex h-8 shrink-0 items-center gap-1 border px-2 text-[9.5px] font-extrabold uppercase tracking-[0.08em]",
+                      "press inline-flex h-8 shrink-0 items-center gap-1 border px-2 text-[12px] font-extrabold uppercase tracking-[0.08em]",
                       voted ? "border-leaf bg-leaf text-paper" : "border-espresso/25 text-espresso hover:border-espresso/60",
                     )}
                   >
@@ -313,7 +313,7 @@ export function UndergroundView() {
                     aria-label={saved ? "Remove saved discovery" : "Save discovery"}
                     className={cn(
                       "press flex h-8 w-8 shrink-0 items-center justify-center border",
-                      saved ? "border-espresso bg-espresso text-paper" : "border-espresso/20 text-espresso/45 hover:border-espresso/50",
+                      saved ? "border-espresso bg-espresso text-paper" : "border-espresso/20 text-secondary hover:border-espresso/50",
                     )}
                   >
                     <Disc3 className="h-3.5 w-3.5" />
@@ -337,7 +337,7 @@ export function UndergroundView() {
             <div key={item.title} className="border border-espresso/15 bg-paper-50 p-4">
               <Icon className="h-4 w-4 text-rose" />
               <p className="mt-2.5 text-[12px] font-bold text-espresso">{item.title}</p>
-              <p className="mt-1 text-[10.5px] leading-relaxed text-espresso/55">{item.copy}</p>
+              <p className="mt-1 text-[12px] leading-relaxed text-secondary">{item.copy}</p>
             </div>
           );
         })}

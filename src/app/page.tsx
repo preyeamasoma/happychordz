@@ -48,6 +48,7 @@ export default function HomePage() {
                   track={track}
                   position={index + 1}
                   list={trendingTracks}
+                  showAlbum={false}
                   showGenre
                   showPlays
                 />
@@ -55,7 +56,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/explore?view=charts"
-              className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-cream/35 transition-colors hover:text-cream"
+              className="mt-3 inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-secondary transition-colors hover:text-cream"
             >
               Full chart
               <ArrowUpRight className="h-3 w-3" />
@@ -165,7 +166,7 @@ export default function HomePage() {
                       />
                       {genre.name}
                     </span>
-                    <span className="flex items-center gap-2 text-[10px] tabular-nums text-cream/25">
+                    <span className="flex items-center gap-2 text-[12px] tabular-nums text-secondary">
                       {genre.count}
                       <ArrowUpRight className="h-3 w-3 opacity-0 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
                     </span>
@@ -189,7 +190,7 @@ export default function HomePage() {
           />
           <div className="pointer-events-none absolute inset-0 grain opacity-[0.12] mix-blend-overlay" />
           <div className="relative">
-            <p className="eyebrow flex items-center justify-center gap-2 text-cream/35">
+            <p className="eyebrow flex items-center justify-center gap-2 text-secondary">
               <Sparkles className="h-3 w-3 text-violet" />
               Premium music discovery
             </p>
@@ -198,7 +199,7 @@ export default function HomePage() {
               <br />
               <span className="text-gradient">Live the moment.</span>
             </h2>
-            <p className="mx-auto mt-5 max-w-md text-[13.5px] leading-relaxed text-cream/45">
+            <p className="mx-auto mt-5 max-w-md text-[13.5px] leading-relaxed text-secondary">
               A social-first listening experience built for people who care what a record looks
               like as much as how it sounds.
             </p>
@@ -215,7 +216,7 @@ export default function HomePage() {
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </div>
-            <p className="mt-10 text-[9px] uppercase tracking-[0.24em] text-cream/20">
+            <p className="mt-10 text-[12px] uppercase tracking-[0.24em] text-secondary">
               Demo catalogue · original generative artwork · original audio
             </p>
           </div>

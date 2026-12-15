@@ -63,7 +63,7 @@ export default async function PlaylistDetailPage({
     <div>
       <Link
         href="/playlists"
-        className="mb-7 inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-cream/35 transition-colors hover:text-cream"
+        className="mb-7 inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.16em] text-secondary transition-colors hover:text-cream"
       >
         <ArrowLeft className="h-3 w-3" />
         All playlists
@@ -84,25 +84,25 @@ export default async function PlaylistDetailPage({
                 <CoverArt theme={playlist.theme} title={playlist.title} seed={playlist.id} />
               </div>
               <div className="absolute inset-0 ring-1 ring-inset ring-cream/10" />
-              <span className="absolute left-4 top-4 rounded-full border border-cream/20 bg-ink-950/45 px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.18em] text-cream/75 backdrop-blur-md">
+              <span className="absolute left-4 top-4 rounded-full border border-cream/20 bg-ink-950/45 px-2.5 py-1 text-[12px] font-semibold uppercase tracking-[0.18em] text-cream/75 backdrop-blur-md">
                 {playlist.tag}
               </span>
             </div>
           </div>
 
           <div className="flex min-w-0 flex-col justify-end">
-            <p className="eyebrow flex items-center gap-2 text-cream/45">
+            <p className="eyebrow flex items-center gap-2 text-secondary">
               <ListMusic className="h-3.5 w-3.5" />
               Playlist · {playlist.tag}
             </p>
             <h1 className="mt-3 font-display text-[clamp(38px,6vw,72px)] font-bold leading-[0.9] tracking-tightest text-cream">
               {playlist.title}
             </h1>
-            <p className="mt-4 max-w-[560px] text-[13.5px] leading-relaxed text-cream/55">
+            <p className="mt-4 max-w-[560px] text-[13.5px] leading-relaxed text-secondary">
               {playlist.subtitle}
             </p>
 
-            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-cream/45">
+            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-secondary">
               <span className="flex items-center gap-1.5">
                 {curator ? (
                   <>
@@ -141,7 +141,7 @@ export default async function PlaylistDetailPage({
               />
               <SavePlaylistButton playlistId={playlist.id} variant="cream" />
               {/* A playlist cannot be shared until the listener has one to share. */}
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-cream/10 px-3 py-2 text-[10px] uppercase tracking-[0.14em] text-cream/30">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-cream/10 px-3 py-2 text-[12px] uppercase tracking-[0.14em] text-secondary">
                 <Headphones className="h-3 w-3" />
                 Best with headphones
               </span>
@@ -155,7 +155,7 @@ export default async function PlaylistDetailPage({
           <div className="rounded-panel border border-cream/[0.07] bg-cream/[0.015] p-1.5 sm:p-2">
             <TrackList list={list} showAlbum />
           </div>
-          <p className="mt-4 flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] text-cream/25">
+          <p className="mt-4 flex items-center gap-1.5 text-[12px] uppercase tracking-[0.16em] text-secondary">
             <Sparkles className="h-3 w-3" />
             {list.length} tracks · sequenced by {playlist.curator}
           </p>
@@ -163,15 +163,15 @@ export default async function PlaylistDetailPage({
 
         <aside className="space-y-4">
           <div className="rounded-panel border border-cream/[0.07] bg-cream/[0.02] p-4">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cream/30">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-secondary">
               Sleeve notes
             </p>
-            <p className="mt-2 text-[12.5px] leading-relaxed text-cream/55">{playlist.subtitle}</p>
+            <p className="mt-2 text-[12.5px] leading-relaxed text-secondary">{playlist.subtitle}</p>
             <div className="mt-4 flex flex-wrap gap-1.5">
               {["Sequenced", playlist.mood ?? "mixed", playlist.tag].map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full border border-cream/10 bg-cream/[0.03] px-2.5 py-1 text-[10px] capitalize text-cream/50"
+                  className="rounded-full border border-cream/10 bg-cream/[0.03] px-2.5 py-1 text-[12px] capitalize text-secondary"
                 >
                   {tag}
                 </span>
@@ -181,10 +181,10 @@ export default async function PlaylistDetailPage({
 
           {mood.length ? (
             <div className="rounded-panel border border-cream/[0.07] bg-cream/[0.02] p-4">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cream/30">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-secondary">
                 Same frequency
               </p>
-              <p className="mt-1 text-[11.5px] text-cream/35">Tracks sharing this mix&apos;s mood.</p>
+              <p className="mt-1 text-[12px] text-secondary">Tracks sharing this mix&apos;s mood.</p>
               <div className="mt-3 space-y-1">
                 {mood.map((track) => (
                   <Link
@@ -200,8 +200,8 @@ export default async function PlaylistDetailPage({
                       />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-[11.5px] text-cream/70">{track.title}</p>
-                      <p className="truncate text-[10px] text-cream/35">
+                      <p className="truncate text-[12px] text-cream/70">{track.title}</p>
+                      <p className="truncate text-[12px] text-secondary">
                         {getArtist(track.artistId)?.name}
                       </p>
                     </div>
@@ -212,24 +212,24 @@ export default async function PlaylistDetailPage({
           ) : null}
 
           <div className="rounded-panel border border-cream/[0.07] bg-cream/[0.02] p-4">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cream/30">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-secondary">
               Credits
             </p>
-            <dl className="mt-2 space-y-1.5 text-[11.5px]">
+            <dl className="mt-2 space-y-1.5 text-[12px]">
               <div className="flex justify-between gap-3">
-                <dt className="text-cream/35">Curated by</dt>
+                <dt className="text-secondary">Curated by</dt>
                 <dd className="text-right text-cream/65">{playlist.curator}</dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-cream/35">Tracks</dt>
+                <dt className="text-secondary">Tracks</dt>
                 <dd className="tabular-nums text-cream/65">{list.length}</dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-cream/35">Runtime</dt>
+                <dt className="text-secondary">Runtime</dt>
                 <dd className="text-cream/65">{totalRuntime(list)}</dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-cream/35">Artwork</dt>
+                <dt className="text-secondary">Artwork</dt>
                 <dd className="text-cream/65">Generative sleeve</dd>
               </div>
             </dl>
@@ -253,13 +253,13 @@ export default async function PlaylistDetailPage({
       </section>
 
       <div className="mt-10 flex items-center justify-between rounded-2xl border border-cream/[0.07] bg-cream/[0.02] px-4 py-3">
-        <p className="text-[11px] text-cream/35">
+        <p className="text-[12px] text-secondary">
           Ends with {list[list.length - 1]?.title ?? "silence"} ·{" "}
           {list[list.length - 1]?.year ?? ""}
         </p>
         <Link
           href={`/albums/${list[list.length - 1]?.albumId ?? ""}`}
-          className="group inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-cream/40 transition-colors hover:text-cream"
+          className="group inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-secondary transition-colors hover:text-cream"
         >
           Open the sleeve
           <ArrowUpRight className="h-3 w-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

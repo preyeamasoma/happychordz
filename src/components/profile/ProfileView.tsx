@@ -32,7 +32,7 @@ import {
   type Track,
 } from "@/lib/data";
 import { rankedMatches } from "@/lib/social/data";
-import { cn } from "@/lib/utils";
+import { cn, pluralize } from "@/lib/utils";
 
 const WAITLIST_KEY = "happychordz.waitlist.v1";
 
@@ -142,7 +142,7 @@ export function ProfileView() {
             <div className="relative flex h-[112px] w-[112px] items-center justify-center rounded-full border border-cream/20 bg-gradient-to-br from-pink via-violet to-aqua font-display text-4xl font-bold text-ink-950 shadow-lift sm:h-[136px] sm:w-[136px] sm:text-5xl">
               AO
             </div>
-            <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full border border-cream/20 bg-ink-950/85 px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.16em] text-gold backdrop-blur-md">
+            <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full border border-cream/20 bg-ink-950/85 px-2.5 py-1 text-[12px] font-semibold uppercase tracking-[0.16em] text-gold backdrop-blur-md">
               listener no. 0042
             </span>
           </div>
@@ -159,15 +159,15 @@ export function ProfileView() {
             <h1 className="mt-3 flex flex-wrap items-center gap-2 font-display text-[clamp(34px,5.4vw,58px)] font-bold leading-[0.94] tracking-tightest text-cream">
               Ada Okafor
             </h1>
-            <p className="mt-1.5 text-[12px] text-cream/40">@adaonrepeat · Lagos, NG</p>
-            <p className="mt-3 max-w-[520px] text-[13px] leading-relaxed text-cream/55">
+            <p className="mt-1.5 text-[12px] text-secondary">@adaonrepeat · Lagos, NG</p>
+            <p className="mt-3 max-w-[520px] text-[13px] leading-relaxed text-secondary">
               Professional over-listener. I make the auxiliary cable my personality. Currently
               deep in {genreMix[0]?.genre ?? "everything at once"}, with a soft spot for songs that
               take their time.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-2">
               <ShareButton path="/profile" label="Share profile" />
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-cream/10 px-3 py-2 text-[10px] uppercase tracking-[0.13em] text-cream/35">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-cream/10 px-3 py-2 text-[12px] uppercase tracking-[0.13em] text-secondary">
                 <CalendarDays className="h-3 w-3" />
                 Listening since 2024
               </span>
@@ -191,7 +191,7 @@ export function ProfileView() {
                   <p className="mt-1.5 font-display text-lg font-semibold tabular-nums text-cream">
                     {stat.value}
                   </p>
-                  <p className="text-[8.5px] uppercase tracking-[0.13em] text-cream/35">
+                  <p className="text-[12px] uppercase tracking-[0.13em] text-secondary">
                     {stat.label}
                   </p>
                 </div>
@@ -205,12 +205,12 @@ export function ProfileView() {
       <section className="grid gap-3 lg:grid-cols-[1.25fr_0.75fr]">
         <div className="ticket border border-espresso/20 bg-paper-50 p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="flex items-center gap-2 text-[8px] font-extrabold uppercase tracking-[0.18em] text-rose">
+            <p className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.18em] text-rose">
               <Sparkles className="h-3 w-3" /> VibeRooms · backstage pass
             </p>
             <Link
               href="/social"
-              className="inline-flex items-center gap-1 text-[8.5px] font-extrabold uppercase tracking-[0.12em] text-espresso/40 hover:text-espresso"
+              className="inline-flex items-center gap-1 text-[12px] font-extrabold uppercase tracking-[0.12em] text-secondary hover:text-espresso"
             >
               Enter the club <ArrowUpRight className="h-3 w-3" />
             </Link>
@@ -220,13 +220,13 @@ export function ProfileView() {
               <p className="font-display text-[26px] leading-none text-espresso">
                 Level {level} · {levelTitle}
               </p>
-              <p className="mt-1 text-[10px] text-espresso/45">
+              <p className="mt-1 text-[12px] text-secondary">
                 {formatCount(xp)} XP · {follows.length} club members followed
               </p>
             </div>
             <div className="min-w-[150px]">
               <XpMeter value={progress} className="w-full" />
-              <p className="mt-1 text-right text-[8px] uppercase tracking-[0.1em] text-espresso/40">
+              <p className="mt-1 text-right text-[12px] uppercase tracking-[0.1em] text-secondary">
                 {formatCount(Math.max(0, (3000 - xp)))} XP to trendsetter
               </p>
             </div>
@@ -234,19 +234,19 @@ export function ProfileView() {
           <div className="mt-3 flex flex-wrap gap-1.5 border-t border-espresso/10 pt-3">
             <Link
               href="/social/points"
-              className="press inline-flex h-7 items-center gap-1.5 border border-espresso/15 px-2 text-[8.5px] font-extrabold uppercase tracking-[0.1em] text-espresso/60 hover:border-espresso/40 hover:text-espresso"
+              className="press inline-flex h-7 items-center gap-1.5 border border-espresso/15 px-2 text-[12px] font-extrabold uppercase tracking-[0.1em] text-secondary hover:border-espresso/40 hover:text-espresso"
             >
               VibePoints <ArrowUpRight className="h-2.5 w-2.5" />
             </Link>
             <Link
               href="/social/moments"
-              className="press inline-flex h-7 items-center gap-1.5 border border-espresso/15 px-2 text-[8.5px] font-extrabold uppercase tracking-[0.1em] text-espresso/60 hover:border-espresso/40 hover:text-espresso"
+              className="press inline-flex h-7 items-center gap-1.5 border border-espresso/15 px-2 text-[12px] font-extrabold uppercase tracking-[0.1em] text-secondary hover:border-espresso/40 hover:text-espresso"
             >
               Moments <ArrowUpRight className="h-2.5 w-2.5" />
             </Link>
             <Link
               href="/social/battles"
-              className="press inline-flex h-7 items-center gap-1.5 border border-espresso/15 px-2 text-[8.5px] font-extrabold uppercase tracking-[0.1em] text-espresso/60 hover:border-espresso/40 hover:text-espresso"
+              className="press inline-flex h-7 items-center gap-1.5 border border-espresso/15 px-2 text-[12px] font-extrabold uppercase tracking-[0.1em] text-secondary hover:border-espresso/40 hover:text-espresso"
             >
               Battles <ArrowUpRight className="h-2.5 w-2.5" />
             </Link>
@@ -263,17 +263,17 @@ export function ProfileView() {
             </span>
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block text-[8px] font-extrabold uppercase tracking-[0.16em] text-rose">
+            <span className="block text-[12px] font-extrabold uppercase tracking-[0.16em] text-rose">
               Your top VibeMatch
             </span>
             <span className="mt-0.5 block truncate font-display text-[17px] leading-tight text-cream group-hover:text-rose">
               {rankedMatches()[0]?.person.name}
             </span>
-            <span className="mt-0.5 block truncate text-[9.5px] text-cream/40">
+            <span className="mt-0.5 block truncate text-[12px] text-secondary">
               {rankedMatches()[0]?.match.sharedGenres.slice(0, 2).join(" · ") || "Same frequency"}
             </span>
           </span>
-          <ArrowUpRight className="h-4 w-4 shrink-0 text-cream/30 group-hover:text-rose" />
+          <ArrowUpRight className="h-4 w-4 shrink-0 text-secondary group-hover:text-rose" />
         </Link>
       </section>
 
@@ -282,7 +282,7 @@ export function ProfileView() {
           <section className="rounded-panel border border-cream/[0.08] bg-cream/[0.02] p-4 sm:p-5">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cream/30">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-secondary">
                   Listening identity
                 </p>
                 <h2 className="mt-1.5 font-display text-[26px] font-semibold leading-none tracking-[-0.04em] text-cream">
@@ -291,7 +291,7 @@ export function ProfileView() {
               </div>
               <Link
                 href="/moodmatch"
-                className="group inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-cream/35 transition-colors hover:text-cream"
+                className="group inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-secondary transition-colors hover:text-cream"
               >
                 Refine it
                 <ArrowUpRight className="h-3 w-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -302,14 +302,14 @@ export function ProfileView() {
               {genreMix.length ? (
                 genreMix.map((entry, index) => (
                   <div key={entry.genre}>
-                    <div className="flex items-center justify-between text-[11.5px]">
+                    <div className="flex items-center justify-between text-[12px]">
                       <span className="flex items-center gap-2 text-cream/65">
-                        <span className="font-display text-[10px] tabular-nums text-cream/25">
+                        <span className="font-display text-[12px] tabular-nums text-secondary">
                           {String(index + 1).padStart(2, "0")}
                         </span>
                         {entry.genre}
                       </span>
-                      <span className="tabular-nums text-cream/30">{entry.percent}%</span>
+                      <span className="tabular-nums text-secondary">{entry.percent}%</span>
                     </div>
                     <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-cream/[0.08]">
                       <div
@@ -328,31 +328,31 @@ export function ProfileView() {
                   </div>
                 ))
               ) : (
-                <p className="text-[12px] text-cream/40">
+                <p className="text-[12px] text-secondary">
                   Like a few songs and your taste profile appears here.
                 </p>
               )}
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-cream/[0.06] pt-4 text-[10.5px] text-cream/35">
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-cream/[0.06] pt-4 text-[12px] text-secondary">
               <span className="flex items-center gap-1.5">
                 <Flame className="h-3 w-3 text-coral" />12-day listening streak
               </span>
               <span className="flex items-center gap-1.5">
                 <MapPin className="h-3 w-3" />
-                {followedArtists.length} artists in your orbit
+                {pluralize(followedArtists.length, "artist")} in your orbit
               </span>
             </div>
           </section>
 
           <section>
             <div className="mb-3 flex items-center justify-between">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cream/30">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-secondary">
                 Artists you keep returning to
               </p>
               <Link
                 href="/artists"
-                className="text-[10px] font-semibold uppercase tracking-[0.14em] text-cream/30 transition-colors hover:text-cream"
+                className="text-[12px] font-semibold uppercase tracking-[0.14em] text-secondary transition-colors hover:text-cream"
               >
                 All artists
               </Link>
@@ -364,7 +364,7 @@ export function ProfileView() {
                 )}
               </div>
             ) : (
-              <div className="rounded-panel border border-cream/[0.07] bg-cream/[0.02] p-6 text-center text-[12px] text-cream/40">
+              <div className="rounded-panel border border-cream/[0.07] bg-cream/[0.02] p-6 text-center text-[12px] text-secondary">
                 Your top artists appear once you start listening.
               </div>
             )}
@@ -372,7 +372,7 @@ export function ProfileView() {
 
           <section>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cream/30">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-secondary">
                 Your latest activity
               </p>
               {recentTracks.length ? (
@@ -390,7 +390,7 @@ export function ProfileView() {
                 <TrackList list={recentTracks.slice(0, 5)} header={false} showAlbum />
               </div>
             ) : (
-              <div className="rounded-panel border border-cream/[0.07] bg-cream/[0.02] p-6 text-center text-[12px] text-cream/40">
+              <div className="rounded-panel border border-cream/[0.07] bg-cream/[0.02] p-6 text-center text-[12px] text-secondary">
                 Press play somewhere to start your history.
               </div>
             )}
@@ -400,19 +400,19 @@ export function ProfileView() {
         <aside className="space-y-4">
           <section className="on-dark relative overflow-hidden rounded-panel border border-gold/20 bg-gradient-to-br from-[#241A10] to-[#171426] p-4">
             <div className="pointer-events-none absolute -right-6 -top-8 h-24 w-24 rounded-full bg-gold/20 blur-2xl" />
-            <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-gold">
+            <p className="flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.16em] text-gold">
               <Crown className="h-3 w-3" />
               Happychordz+
             </p>
             <h2 className="mt-2 font-display text-[22px] font-semibold leading-tight tracking-[-0.03em] text-cream">
               The quiet room upstairs.
             </h2>
-            <p className="mt-2 text-[11.5px] leading-relaxed text-cream/45">
+            <p className="mt-2 text-[12px] leading-relaxed text-secondary">
               Lossless audio, artist-only rooms and early access to drops. Invitations go out in
               waves.
             </p>
             {joined ? (
-              <div className="mt-4 flex items-center gap-2 rounded-xl border border-lime/25 bg-lime/10 px-3 py-2.5 text-[11.5px] text-leaf">
+              <div className="mt-4 flex items-center gap-2 rounded-xl border border-lime/25 bg-lime/10 px-3 py-2.5 text-[12px] text-leaf">
                 <BadgeCheck className="h-3.5 w-3.5" />
                 You&apos;re on the list.
               </div>
@@ -424,7 +424,7 @@ export function ProfileView() {
                   onChange={(event) => setEmail(event.target.value)}
                   placeholder="name@domain.com"
                   aria-label="Email for the Happychordz+ waitlist"
-                  className="h-10 w-full rounded-xl border border-cream/15 bg-ink-950/45 px-3 text-[12px] text-cream placeholder:text-cream/25 focus:border-gold/40 focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-cream/15 bg-ink-950/45 px-3 text-[12px] text-cream placeholder:text-secondary focus:border-gold/40 focus:outline-none"
                 />
                 <button
                   type="submit"
@@ -433,7 +433,7 @@ export function ProfileView() {
                   Join the waitlist
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </button>
-                <p className="text-[9px] leading-relaxed text-cream/25">
+                <p className="text-[12px] leading-relaxed text-secondary">
                   Demo form — the email is stored on this device only.
                 </p>
               </form>
@@ -442,12 +442,12 @@ export function ProfileView() {
 
           <section className="rounded-panel border border-cream/[0.07] bg-cream/[0.02] p-4">
             <div className="flex items-center justify-between">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cream/30">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-secondary">
                 Saved mixes
               </p>
               <Link
                 href="/library"
-                className="text-[9px] uppercase tracking-[0.12em] text-cream/30 hover:text-cream"
+                className="text-[12px] uppercase tracking-[0.12em] text-secondary hover:text-cream"
               >
                 Library
               </Link>
@@ -463,46 +463,46 @@ export function ProfileView() {
                     <CoverArt theme={playlist.theme} title={playlist.title} seed={playlist.id} />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[11.5px] text-cream/70 group-hover:text-cream">
+                    <p className="truncate text-[12px] text-cream/70 group-hover:text-cream">
                       {playlist.title}
                     </p>
-                    <p className="truncate text-[9.5px] text-cream/35">{playlist.tag}</p>
+                    <p className="truncate text-[12px] text-secondary">{playlist.tag}</p>
                   </div>
-                  <ArrowUpRight className="h-3 w-3 text-cream/20" />
+                  <ArrowUpRight className="h-3 w-3 text-secondary" />
                 </Link>
               ))}
               {!savedPlaylists.length ? (
-                <p className="text-[11px] text-cream/35">No saved mixes yet.</p>
+                <p className="text-[12px] text-secondary">No saved mixes yet.</p>
               ) : null}
             </div>
           </section>
 
           <section className="rounded-panel border border-cream/[0.07] bg-cream/[0.02] p-4">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cream/30">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-secondary">
               Account
             </p>
-            <dl className="mt-2 space-y-1.5 text-[11.5px]">
+            <dl className="mt-2 space-y-1.5 text-[12px]">
               <div className="flex justify-between gap-3">
-                <dt className="text-cream/35">Plan</dt>
+                <dt className="text-secondary">Plan</dt>
                 <dd className="text-cream/65">Listener</dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-cream/35">Region</dt>
+                <dt className="text-secondary">Region</dt>
                 <dd className="text-cream/65">Nigeria</dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-cream/35">Joined</dt>
+                <dt className="text-secondary">Joined</dt>
                 <dd className="text-cream/65">March 2024</dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-cream/35">Catalog</dt>
+                <dt className="text-secondary">Catalog</dt>
                 <dd className="text-cream/65">Demo</dd>
               </div>
             </dl>
           </section>
 
           <div className="flex items-center justify-between gap-2 rounded-panel border border-cream/[0.07] px-4 py-3">
-            <p className="text-[10px] leading-relaxed text-cream/30">
+            <p className="text-[12px] leading-relaxed text-secondary">
               Signed in as ada@happychordz.fm
             </p>
             <span className={cn("h-1.5 w-1.5 shrink-0 rounded-full bg-lime")} />

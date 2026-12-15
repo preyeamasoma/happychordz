@@ -95,17 +95,17 @@ export function NowPlayingOverlay({
             <button
               type="button"
               onClick={onClose}
-              className="press flex h-10 items-center gap-2 rounded-[5px] px-2 text-espresso/60 hover:text-espresso"
+              className="press flex h-10 items-center gap-2 rounded-[5px] px-2 text-secondary hover:text-espresso"
               aria-label="Close player"
             >
               <ChevronDown className="h-5 w-5" />
-              <span className="hidden text-[9px] font-extrabold uppercase tracking-[0.18em] sm:block">
+              <span className="hidden text-[12px] font-extrabold uppercase tracking-[0.18em] sm:block">
                 Close
               </span>
             </button>
             <div className="text-center">
-              <p className="eyebrow text-[8.5px] text-espresso/35">Now playing</p>
-              <p className="mt-0.5 max-w-[220px] truncate text-[11px] text-espresso/60">
+              <p className="eyebrow text-[12px] text-secondary">Now playing</p>
+              <p className="mt-0.5 max-w-[220px] truncate text-[12px] text-secondary">
                 {album?.title}
               </p>
             </div>
@@ -119,7 +119,7 @@ export function NowPlayingOverlay({
                 type="button"
                 onClick={onClose}
                 aria-label="Close"
-                className="press flex h-10 w-10 items-center justify-center rounded-[5px] text-espresso/50 hover:bg-espresso/[0.06] hover:text-espresso"
+                className="press flex h-10 w-10 items-center justify-center rounded-[5px] text-secondary hover:bg-espresso/[0.06] hover:text-espresso"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -156,22 +156,22 @@ export function NowPlayingOverlay({
                   >
                     {artist?.name}
                   </Link>
-                  <span className="text-espresso/20">·</span>
+                  <span className="text-secondary">·</span>
                   <Link
                     href={`/albums/${current.albumId}`}
                     onClick={onClose}
-                    className="text-espresso/50 transition-colors hover:text-espresso/85"
+                    className="text-secondary transition-colors hover:text-espresso/85"
                   >
                     {album?.title}
                   </Link>
-                  <span className="text-espresso/20">·</span>
-                  <span className="tabular-nums text-espresso/40">{current.year}</span>
+                  <span className="text-secondary">·</span>
+                  <span className="tabular-nums text-secondary">{current.year}</span>
                 </div>
               </div>
 
               <div className="mt-7 w-full max-w-[480px]">
                 <SeekSlider value={progress} max={duration} onSeek={seek} />
-                <div className="mt-1 flex items-center justify-between text-[10px] tabular-nums text-espresso/45">
+                <div className="mt-1 flex items-center justify-between text-[12px] tabular-nums text-secondary">
                   <span>{formatTime(progress)}</span>
                   <span>{formatTime(duration)}</span>
                 </div>
@@ -232,7 +232,7 @@ export function NowPlayingOverlay({
                         accent: "aqua",
                       });
                     }}
-                    className="press inline-flex h-9 items-center gap-2 rounded-[5px] border border-espresso/20 px-3.5 text-[10.5px] font-bold text-espresso/60 hover:border-espresso/50 hover:text-espresso"
+                    className="press inline-flex h-9 items-center gap-2 rounded-[5px] border border-espresso/20 px-3.5 text-[12px] font-bold text-secondary hover:border-espresso/50 hover:text-espresso"
                   >
                     <ListPlus className="h-3.5 w-3.5" />
                     Queue
@@ -252,12 +252,12 @@ export function NowPlayingOverlay({
                           pushToast({ title: "Could not copy link", accent: "coral" }),
                       );
                     }}
-                    className="press inline-flex h-9 items-center gap-2 rounded-[5px] border border-espresso/20 px-3.5 text-[10.5px] font-bold text-espresso/60 hover:border-espresso/50 hover:text-espresso"
+                    className="press inline-flex h-9 items-center gap-2 rounded-[5px] border border-espresso/20 px-3.5 text-[12px] font-bold text-secondary hover:border-espresso/50 hover:text-espresso"
                   >
                     <Share2 className="h-3.5 w-3.5" />
                     Share
                   </button>
-                  <span className="ml-1 hidden text-[9px] font-bold uppercase tracking-[0.14em] text-espresso/30 sm:block">
+                  <span className="ml-1 hidden text-[12px] font-bold uppercase tracking-[0.14em] text-secondary sm:block">
                     {current.genre}
                   </span>
                 </div>
@@ -266,8 +266,8 @@ export function NowPlayingOverlay({
 
             <aside className="min-w-0 rounded-[8px] border border-espresso/18 bg-paper p-4 shadow-[5px_5px_0_-1px_rgba(36,26,27,0.14)] lg:max-h-[70vh] lg:overflow-y-auto">
               <div className="mb-3 flex items-center justify-between px-1">
-                <p className="eyebrow text-[8.5px] text-espresso/40">Up next</p>
-                <span className="text-[10px] tabular-nums text-espresso/30">
+                <p className="eyebrow text-[12px] text-secondary">Up next</p>
+                <span className="text-[12px] tabular-nums text-secondary">
                   {queue.length} in queue
                 </span>
               </div>
@@ -282,7 +282,7 @@ export function NowPlayingOverlay({
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[12px] font-bold text-espresso">{current.title}</p>
-                    <p className="truncate text-[10.5px] text-espresso/50">{artist?.name}</p>
+                    <p className="truncate text-[12px] text-secondary">{artist?.name}</p>
                   </div>
                   <span className="pr-1 text-coral">
                     <Equalizer paused={!isPlaying} />
@@ -314,18 +314,18 @@ export function NowPlayingOverlay({
                         <p className="truncate text-[12px] font-bold text-espresso/85">
                           {track.title}
                         </p>
-                        <p className="truncate text-[10.5px] text-espresso/45">
+                        <p className="truncate text-[12px] text-secondary">
                           {trackArtist?.name}
                         </p>
                       </div>
-                      <span className={cn("text-[10px] tabular-nums text-espresso/30")}>
+                      <span className={cn("text-[12px] tabular-nums text-secondary")}>
                         {formatTime(track.durationSec)}
                       </span>
                     </button>
                   );
                 })}
                 {upNext.length === 0 ? (
-                  <p className="px-2 py-4 text-[11px] leading-relaxed text-espresso/40">
+                  <p className="px-2 py-4 text-[12px] leading-relaxed text-secondary">
                     Nothing queued. Add a track from any list to keep the room going.
                   </p>
                 ) : null}

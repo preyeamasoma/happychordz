@@ -35,8 +35,8 @@ export function VibeMatchView() {
       {/* Hero ------------------------------------------------------ */}
       <section className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
         <div>
-          <p className="flex items-center gap-2 text-[9px] font-extrabold uppercase tracking-[0.2em] text-espresso/40">
-            <span className="folio text-[11px] text-rose">02</span>
+          <p className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.2em] text-secondary">
+            <span className="folio text-[12px] text-rose">02</span>
             <span className="h-px w-6 bg-espresso/25" />
             VibeMatch · Compatibility, not chemistry
           </p>
@@ -52,11 +52,11 @@ export function VibeMatchView() {
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <Ticket tone="lime" className="flex items-center gap-2 px-3 py-2">
               <Sparkles className="h-3.5 w-3.5" />
-              <span className="text-[10px] font-extrabold uppercase tracking-[0.12em]">
+              <span className="text-[12px] font-extrabold uppercase tracking-[0.12em]">
                 {follows.length} members followed
               </span>
             </Ticket>
-            <span className="text-[10px] text-espresso/45">Scores update as your library grows.</span>
+            <span className="text-[12px] text-secondary">Scores update as your library grows.</span>
           </div>
         </div>
 
@@ -64,7 +64,7 @@ export function VibeMatchView() {
         <div className="club-night on-dark relative overflow-hidden border-2 border-espresso/25 p-5">
           <div className="grain pointer-events-none absolute inset-0 opacity-[0.08] mix-blend-soft-light" />
           <div className="relative">
-            <p className="flex items-center justify-between text-[8px] font-extrabold uppercase tracking-[0.2em] text-paper/50">
+            <p className="flex items-center justify-between text-[12px] font-extrabold uppercase tracking-[0.2em] text-paper/75">
               <span>Closest match tonight</span>
               <Heart className="h-3.5 w-3.5 text-rose" />
             </p>
@@ -72,8 +72,8 @@ export function VibeMatchView() {
               <CompatibilityDial score={top.match.score} size={104} label="Match" tone="light" />
               <div className="min-w-0">
                 <p className="text-[20px] font-extrabold leading-tight text-paper">{top.person.name}</p>
-                <p className="text-[10px] text-paper/50">@{top.person.handle} · {top.person.city}</p>
-                <p className="mt-2 text-[11px] leading-relaxed text-paper/65">
+                <p className="text-[12px] text-paper/75">@{top.person.handle} · {top.person.city}</p>
+                <p className="mt-2 text-[12px] leading-relaxed text-paper/75">
                   {top.match.sharedGenres.length
                     ? `You both live in ${top.match.sharedGenres.slice(0, 2).join(" and ")}.`
                     : "Different lanes, same frequency."}
@@ -82,21 +82,21 @@ export function VibeMatchView() {
             </div>
             <div className="mt-4 flex flex-wrap gap-1.5">
               {top.match.sharedGenres.map((item) => (
-                <span key={item} className="border border-paper/20 px-2 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.1em] text-paper/70">
+                <span key={item} className="border border-paper/20 px-2 py-0.5 text-[12px] font-bold uppercase tracking-[0.1em] text-paper/70">
                   {item}
                 </span>
               ))}
               {top.match.sharedArtists.slice(0, 2).map((artist) => (
-                <span key={artist.id} className="border border-lime/40 bg-lime/10 px-2 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.1em] text-lime">
+                <span key={artist.id} className="border border-lime/40 bg-lime/10 px-2 py-0.5 text-[12px] font-bold uppercase tracking-[0.1em] text-lime">
                   {artist.name}
                 </span>
               ))}
             </div>
             <div className="mt-4 flex gap-2">
-              <Link href={`/social/people/${top.person.id}`} className="press inline-flex h-9 items-center gap-1.5 border border-paper/30 bg-paper px-3 text-[11px] font-bold text-espresso hover:bg-lime">
+              <Link href={`/social/people/${top.person.id}`} className="press inline-flex h-9 items-center gap-1.5 border border-paper/30 bg-paper px-3 text-[12px] font-bold text-espresso hover:bg-lime">
                 Explore their taste <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
-              <Link href="/social/messages" className="press inline-flex h-9 items-center gap-1.5 border border-paper/30 px-3 text-[11px] font-bold text-paper/80 hover:border-paper/60">
+              <Link href="/social/messages" className="press inline-flex h-9 items-center gap-1.5 border border-paper/30 px-3 text-[12px] font-bold text-paper/80 hover:border-paper/60">
                 <MessageSquare className="h-3.5 w-3.5" /> Message
               </Link>
             </div>
@@ -107,7 +107,7 @@ export function VibeMatchView() {
       {/* Your taste ------------------------------------------------ */}
       <section className="grid gap-3 md:grid-cols-3">
         <div className="ticket border border-espresso/20 bg-paper-50 p-4">
-          <p className="text-[8px] font-extrabold uppercase tracking-[0.18em] text-espresso/40">You are listening to</p>
+          <p className="text-[12px] font-extrabold uppercase tracking-[0.18em] text-secondary">You are listening to</p>
           <p className="mt-1 text-[17px] font-extrabold text-espresso">{currentMood?.name ?? "Main character"}</p>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {moods.slice(0, 4).map((item) => (
@@ -116,10 +116,10 @@ export function VibeMatchView() {
                 type="button"
                 onClick={() => setMood(item.id)}
                 className={cn(
-                  "press border px-2 py-1 text-[9px] font-bold uppercase tracking-[0.08em]",
+                  "press border px-2 py-1 text-[12px] font-bold uppercase tracking-[0.08em]",
                   item.id === mood
                     ? "border-espresso bg-espresso text-paper"
-                    : "border-espresso/20 text-espresso/55 hover:border-espresso/50",
+                    : "border-espresso/20 text-secondary hover:border-espresso/50",
                 )}
               >
                 {item.name}
@@ -128,22 +128,22 @@ export function VibeMatchView() {
           </div>
         </div>
         <div className="ticket border border-espresso/20 bg-paper-50 p-4">
-          <p className="text-[8px] font-extrabold uppercase tracking-[0.18em] text-espresso/40">Your core genres</p>
+          <p className="text-[12px] font-extrabold uppercase tracking-[0.18em] text-secondary">Your core genres</p>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {selfTaste.genres.map((item) => (
-              <span key={item} className="border border-rose/30 bg-rose/10 px-2 py-1 text-[9px] font-bold text-rose">
+              <span key={item} className="border border-rose/30 bg-rose/10 px-2 py-1 text-[12px] font-bold text-rose">
                 {item}
               </span>
             ))}
           </div>
         </div>
         <div className="ticket border border-espresso/20 bg-paper-50 p-4">
-          <p className="text-[8px] font-extrabold uppercase tracking-[0.18em] text-espresso/40">Artists you follow</p>
+          <p className="text-[12px] font-extrabold uppercase tracking-[0.18em] text-secondary">Artists you follow</p>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {selfTaste.artistIds.map((id) => {
               const artist = getArtist(id);
               return artist ? (
-                <Link key={id} href={`/artists/${id}`} className="border border-espresso/20 px-2 py-1 text-[9px] font-bold text-espresso/65 hover:border-espresso/50 hover:text-espresso">
+                <Link key={id} href={`/artists/${id}`} className="border border-espresso/20 px-2 py-1 text-[12px] font-bold text-espresso/65 hover:border-espresso/50 hover:text-espresso">
                   {artist.name}
                 </Link>
               ) : null;
@@ -160,7 +160,7 @@ export function VibeMatchView() {
           title="People worth meeting"
           description="Every score is computed from real catalogue overlap, not a quiz."
           action={
-            <span className="text-[9px] font-extrabold uppercase tracking-[0.14em] text-espresso/35">
+            <span className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-secondary">
               {filtered.length} of {people.length} members
             </span>
           }
@@ -198,25 +198,25 @@ export function VibeMatchView() {
                       <Link href={`/social/people/${person.id}`} className="text-[16px] font-extrabold leading-tight text-espresso hover:text-rose">
                         {person.name}
                       </Link>
-                      <span className="text-[10px] text-espresso/40">@{person.handle}</span>
-                      <span className="flex items-center gap-1 text-[9px] uppercase tracking-[0.08em] text-espresso/35">
+                      <span className="text-[12px] text-secondary">@{person.handle}</span>
+                      <span className="flex items-center gap-1 text-[12px] uppercase tracking-[0.08em] text-secondary">
                         <MapPin className="h-2.5 w-2.5" /> {person.city}
                       </span>
                     </div>
-                    <p className="mt-1 line-clamp-1 text-[11px] text-espresso/50">{person.bio}</p>
+                    <p className="mt-1 line-clamp-1 text-[12px] text-secondary">{person.bio}</p>
                     <div className="mt-2 flex flex-wrap items-center gap-1.5">
                       {match.sharedGenres.map((item) => (
-                        <span key={item} className="border border-rose/25 bg-rose/[0.06] px-1.5 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.08em] text-rose">
+                        <span key={item} className="border border-rose/25 bg-rose/[0.06] px-1.5 py-0.5 text-[12px] font-bold uppercase tracking-[0.08em] text-rose">
                           {item}
                         </span>
                       ))}
                       {sharedArtists.slice(0, 3).map((artist) => (
-                        <span key={artist!.id} className="border border-espresso/15 px-1.5 py-0.5 text-[8.5px] font-bold text-espresso/55">
+                        <span key={artist!.id} className="border border-espresso/15 px-1.5 py-0.5 text-[12px] font-bold text-secondary">
                           {artist!.name}
                         </span>
                       ))}
                       {match.moodMatch ? (
-                        <span className="border border-leaf/30 bg-leaf/10 px-1.5 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.08em] text-leaf">
+                        <span className="border border-leaf/30 bg-leaf/10 px-1.5 py-0.5 text-[12px] font-bold uppercase tracking-[0.08em] text-leaf">
                           same mood
                         </span>
                       ) : null}
@@ -230,7 +230,7 @@ export function VibeMatchView() {
                         type="button"
                         onClick={() => togglePersonFollow(person.id)}
                         className={cn(
-                          "press inline-flex h-8 items-center gap-1 border px-2.5 text-[10px] font-bold",
+                          "press inline-flex h-8 items-center gap-1 border px-2.5 text-[12px] font-bold",
                           following
                             ? "border-espresso bg-espresso text-paper"
                             : "border-espresso/25 text-espresso hover:border-espresso/60",
@@ -243,7 +243,7 @@ export function VibeMatchView() {
                         type="button"
                         onClick={() => setOpen(expanded ? null : person.id)}
                         aria-expanded={expanded}
-                        className="press inline-flex h-8 items-center gap-1 border border-espresso/25 px-2.5 text-[10px] font-bold text-espresso hover:border-espresso/60"
+                        className="press inline-flex h-8 items-center gap-1 border border-espresso/25 px-2.5 text-[12px] font-bold text-espresso hover:border-espresso/60"
                       >
                         {expanded ? "Hide taste" : "Explore taste"}
                       </button>
@@ -254,7 +254,7 @@ export function VibeMatchView() {
                 {expanded ? (
                   <div className="grid gap-4 border-t border-dashed border-espresso/20 p-4 lg:grid-cols-[1.4fr_0.6fr]">
                     <div className="min-w-0">
-                      <p className="text-[8px] font-extrabold uppercase tracking-[0.16em] text-espresso/40">
+                      <p className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-secondary">
                         Shared records · {match.sharedTracks.length}
                       </p>
                       {match.sharedTracks.length ? (
@@ -262,27 +262,27 @@ export function VibeMatchView() {
                           <TrackList list={match.sharedTracks} header={false} showAlbum={false} />
                         </div>
                       ) : (
-                        <p className="mt-2 border border-dashed border-espresso/25 px-3 py-4 text-[11px] text-espresso/45">
+                        <p className="mt-2 border border-dashed border-espresso/25 px-3 py-4 text-[12px] text-secondary">
                           No direct overlap yet. That is what the follow button is for.
                         </p>
                       )}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-[8px] font-extrabold uppercase tracking-[0.16em] text-espresso/40">
+                      <p className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-secondary">
                         Their top records
                       </p>
                       <ul className="mt-2 space-y-1.5">
                         {person.trackIds.map((id) => {
                           const track = getTrack(id);
                           return track ? (
-                            <li key={id} className="flex items-center justify-between gap-2 border-b border-espresso/10 pb-1.5 text-[10.5px] text-espresso/60">
+                            <li key={id} className="flex items-center justify-between gap-2 border-b border-espresso/10 pb-1.5 text-[12px] text-secondary">
                               <span className="truncate font-bold text-espresso/75">{track.title}</span>
-                              <span className="shrink-0 text-[9px] text-espresso/35">{getArtist(track.artistId)?.name}</span>
+                              <span className="shrink-0 text-[12px] text-secondary">{getArtist(track.artistId)?.name}</span>
                             </li>
                           ) : null;
                         })}
                       </ul>
-                      <Link href={`/social/people/${person.id}`} className="mt-3 inline-flex items-center gap-1 text-[9px] font-extrabold uppercase tracking-[0.12em] text-rose hover:text-espresso">
+                      <Link href={`/social/people/${person.id}`} className="mt-3 inline-flex items-center gap-1 text-[12px] font-extrabold uppercase tracking-[0.12em] text-rose hover:text-espresso">
                         Full profile <ArrowUpRight className="h-3 w-3" />
                       </Link>
                     </div>
@@ -303,8 +303,8 @@ export function VibeMatchView() {
             { label: "Genres & mood", detail: "Same lanes and same mood finish the score." },
           ].map((item) => (
             <div key={item.label}>
-              <p className="text-[9px] font-extrabold uppercase tracking-[0.14em] text-rose">{item.label}</p>
-              <p className="mt-1 text-[10.5px] leading-relaxed text-espresso/55">{item.detail}</p>
+              <p className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-rose">{item.label}</p>
+              <p className="mt-1 text-[12px] leading-relaxed text-secondary">{item.detail}</p>
             </div>
           ))}
         </div>

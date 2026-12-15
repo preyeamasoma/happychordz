@@ -26,10 +26,10 @@ export function SurpriseMe() {
       className="group mt-4 flex w-full items-center justify-between gap-3 rounded-xl border border-lime/25 bg-lime/[0.07] px-4 py-3 text-left transition-all duration-300 hover:border-lime/45 hover:bg-lime/[0.12]"
     >
       <span>
-        <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-leaf">
+        <span className="block text-[12px] font-semibold uppercase tracking-[0.14em] text-leaf">
           Surprise me
         </span>
-        <span className="mt-0.5 block text-[11px] text-cream/40">
+        <span className="mt-0.5 block text-[12px] text-secondary">
           One random track from the catalogue
         </span>
       </span>

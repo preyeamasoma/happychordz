@@ -140,19 +140,19 @@ export function SearchPanel({ initialQuery }: { initialQuery: string }) {
             placeholder="Artists, tracks, albums, rooms…"
             aria-label="Search the catalogue"
             autoComplete="off"
-            className="h-12 min-w-0 flex-1 bg-transparent text-[16px] text-cream placeholder:text-cream/30 focus:outline-none sm:text-[18px]"
+            className="h-12 min-w-0 flex-1 bg-transparent text-[16px] text-cream placeholder:text-secondary focus:outline-none sm:text-[18px]"
           />
           {query ? (
             <button
               type="button"
               onClick={() => setQuery("")}
               aria-label="Clear search"
-              className="flex h-8 w-8 items-center justify-center rounded-full text-cream/40 transition-colors hover:bg-cream/[0.07] hover:text-cream"
+              className="flex h-8 w-8 items-center justify-center rounded-full text-secondary transition-colors hover:bg-cream/[0.07] hover:text-cream"
             >
               <X className="h-4 w-4" />
             </button>
           ) : (
-            <span className="hidden items-center gap-1 rounded-full border border-cream/10 px-2 py-1 text-[10px] text-cream/30 sm:flex">
+            <span className="hidden items-center gap-1 rounded-full border border-cream/10 px-2 py-1 text-[12px] text-secondary sm:flex">
               demos, moods, rooms
             </span>
           )}
@@ -183,15 +183,15 @@ export function SearchPanel({ initialQuery }: { initialQuery: string }) {
                 "inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-medium transition-colors",
                 kind === item.id
                   ? "border-cream/40 bg-cream text-ink-950"
-                  : "border-cream/10 bg-cream/[0.03] text-cream/55 hover:border-cream/25 hover:text-cream",
+                  : "border-cream/10 bg-cream/[0.03] text-secondary hover:border-cream/25 hover:text-cream",
               )}
             >
               {item.label}
               {deferred ? (
                 <span
                   className={cn(
-                    "tabular-nums text-[10px]",
-                    kind === item.id ? "text-ink-950/50" : "text-cream/30",
+                    "tabular-nums text-[12px]",
+                    kind === item.id ? "text-ink-950/75" : "text-secondary",
                   )}
                 >
                   {count}
@@ -205,7 +205,7 @@ export function SearchPanel({ initialQuery }: { initialQuery: string }) {
       {!deferred ? (
         <div className="space-y-10">
           <section>
-            <div className="mb-3 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-cream/30">
+            <div className="mb-3 flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.18em] text-secondary">
               <Sparkles className="h-3 w-3 text-violet" />
               Trending searches
             </div>
@@ -215,20 +215,20 @@ export function SearchPanel({ initialQuery }: { initialQuery: string }) {
                   key={term}
                   type="button"
                   onClick={() => setQuery(term)}
-                  className="group inline-flex items-center gap-2 rounded-full border border-cream/10 bg-cream/[0.025] px-3.5 py-2 text-[12.5px] text-cream/60 transition-colors hover:border-cream/25 hover:text-cream"
+                  className="group inline-flex items-center gap-2 rounded-full border border-cream/10 bg-cream/[0.025] px-3.5 py-2 text-[12.5px] text-secondary transition-colors hover:border-cream/25 hover:text-cream"
                 >
-                  <span className="font-display text-[10px] tabular-nums text-cream/25">
+                  <span className="font-display text-[12px] tabular-nums text-secondary">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   {term}
-                  <ArrowUpRight className="h-3 w-3 text-cream/25 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  <ArrowUpRight className="h-3 w-3 text-secondary transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </button>
               ))}
             </div>
           </section>
 
           <section>
-            <div className="mb-3 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-cream/30">
+            <div className="mb-3 flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.18em] text-secondary">
               <Disc3 className="h-3 w-3 text-gold" />
               Start with a feeling
             </div>
@@ -249,7 +249,7 @@ export function SearchPanel({ initialQuery }: { initialQuery: string }) {
                   <p className="relative font-display text-lg font-semibold tracking-[-0.03em] text-cream">
                     {mood.name}
                   </p>
-                  <p className="relative mt-1 line-clamp-2 text-[11.5px] leading-snug text-cream/45">
+                  <p className="relative mt-1 line-clamp-2 text-[12px] leading-snug text-secondary">
                     {mood.blurb}
                   </p>
                 </Link>
@@ -258,7 +258,7 @@ export function SearchPanel({ initialQuery }: { initialQuery: string }) {
           </section>
 
           <section>
-            <div className="mb-3 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-cream/30">
+            <div className="mb-3 flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.18em] text-secondary">
               <Headphones className="h-3 w-3 text-leaf" />
               Or skip straight to
             </div>
@@ -280,9 +280,9 @@ export function SearchPanel({ initialQuery }: { initialQuery: string }) {
                     <span className="min-w-0">
                       <span className="flex items-center gap-1.5 text-[13.5px] font-semibold text-cream">
                         {item.label}
-                        <ArrowUpRight className="h-3 w-3 text-cream/25 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                        <ArrowUpRight className="h-3 w-3 text-secondary transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                       </span>
-                      <span className="mt-0.5 block text-[11.5px] leading-snug text-cream/40">
+                      <span className="mt-0.5 block text-[12px] leading-snug text-secondary">
                         {item.copy}
                       </span>
                     </span>
@@ -294,11 +294,11 @@ export function SearchPanel({ initialQuery }: { initialQuery: string }) {
         </div>
       ) : total === 0 ? (
         <div className="rounded-hero border border-cream/10 bg-ink-950/50 px-6 py-16 text-center">
-          <p className="eyebrow text-cream/30">No matches</p>
+          <p className="eyebrow text-secondary">No matches</p>
           <h2 className="mt-3 font-display text-3xl font-semibold tracking-tightest text-cream">
             Nothing for “{query.trim()}”.
           </h2>
-          <p className="mx-auto mt-3 max-w-sm text-[13px] leading-relaxed text-cream/45">
+          <p className="mx-auto mt-3 max-w-sm text-[13px] leading-relaxed text-secondary">
             Try a broader term, check the spelling, or let the catalogue surprise you instead.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-2.5">
@@ -320,7 +320,7 @@ export function SearchPanel({ initialQuery }: { initialQuery: string }) {
         </div>
       ) : (
         <div className="space-y-12">
-          <p className="text-[11px] uppercase tracking-[0.16em] text-cream/30">
+          <p className="text-[12px] uppercase tracking-[0.16em] text-secondary">
             {total} result{total === 1 ? "" : "s"} for “{query.trim()}”
           </p>
 
@@ -400,7 +400,7 @@ function SearchHeading({
         <Icon className="h-3.5 w-3.5" />
       </span>
       <h2 className="font-display text-[19px] font-semibold tracking-[-0.03em] text-cream">{label}</h2>
-      <span className="text-[10px] tabular-nums text-cream/25">{count}</span>
+      <span className="text-[12px] tabular-nums text-secondary">{count}</span>
     </div>
   );
 }

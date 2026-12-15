@@ -75,7 +75,7 @@ export function SidebarContents({ onNavigate }: { onNavigate?: () => void }) {
         className="group block px-1"
         aria-label="Happychordz home"
       >
-        <div className="flex items-center gap-2 text-[9px] font-bold uppercase tracking-[0.26em] text-espresso/40">
+        <div className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.26em] text-secondary">
           <span className="h-px w-5 bg-espresso/30" aria-hidden="true" />
           Est. Lagos
         </div>
@@ -93,10 +93,10 @@ export function SidebarContents({ onNavigate }: { onNavigate?: () => void }) {
         {groups.map((group, groupIndex) => (
           <div key={group.label}>
             <div className="mb-2 flex items-center gap-2 px-1">
-              <span className="folio text-[9px] text-clay">
+              <span className="folio text-[12px] text-clay">
                 {String(groupIndex + 1).padStart(2, "0")}
               </span>
-              <span className="eyebrow text-[8.5px] text-espresso/35">{group.label}</span>
+              <span className="eyebrow text-[12px] text-secondary">{group.label}</span>
               <span className="h-px flex-1 bg-espresso/12" aria-hidden="true" />
             </div>
             <ul>
@@ -114,7 +114,7 @@ export function SidebarContents({ onNavigate }: { onNavigate?: () => void }) {
                         "group relative flex items-center gap-2.5 rounded-[5px] px-2 py-[9px] text-[13px] transition-all duration-200",
                         active
                           ? "bg-lime font-bold text-espresso"
-                          : "font-medium text-espresso/55 hover:bg-espresso/[0.045] hover:text-espresso",
+                          : "font-medium text-secondary hover:bg-espresso/[0.045] hover:text-espresso",
                       )}
                     >
                       <span
@@ -138,14 +138,14 @@ export function SidebarContents({ onNavigate }: { onNavigate?: () => void }) {
                             "h-[16px] w-[16px] shrink-0",
                             active
                               ? "text-espresso"
-                              : item.accent ?? "text-espresso/40 group-hover:text-espresso/75",
+                              : item.accent ?? "text-secondary group-hover:text-espresso/75",
                           )}
                           strokeWidth={active ? 2.2 : 1.7}
                         />
                       )}
                       <span className="flex-1">{item.label}</span>
                       {isRooms ? (
-                        <span className="flex items-center gap-1 rounded-[3px] border border-rose/45 px-1 py-[1px] text-[8px] font-extrabold uppercase tracking-[0.1em] text-rose">
+                        <span className="flex items-center gap-1 rounded-[3px] border border-rose/45 px-1 py-[1px] text-[12px] font-extrabold uppercase tracking-[0.1em] text-rose">
                           <span className="relative flex h-1 w-1">
                             <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-rose" />
                             <span className="relative inline-flex h-1 w-1 rounded-full bg-rose" />
@@ -172,7 +172,7 @@ export function SidebarContents({ onNavigate }: { onNavigate?: () => void }) {
             aria-hidden="true"
           />
           <div className="relative flex items-center justify-between">
-            <span className="eyebrow text-[8px] text-lime/70">Open booths</span>
+            <span className="eyebrow text-[12px] text-lime/70">Open booths</span>
             <VibeRoomsMark className="h-4 w-4 text-rose" />
           </div>
           <p className="relative mt-2 text-[13.5px] font-bold leading-snug">
@@ -180,10 +180,10 @@ export function SidebarContents({ onNavigate }: { onNavigate?: () => void }) {
             <br />
             right now.
           </p>
-          <p className="relative mt-1 text-[10.5px] text-paper/50">
+          <p className="relative mt-1 text-[12px] text-paper/75">
             6 rooms live · 4,812 listening
           </p>
-          <span className="relative mt-2.5 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.12em] text-lime">
+          <span className="relative mt-2.5 inline-flex items-center gap-1 text-[12px] font-bold uppercase tracking-[0.12em] text-lime">
             Enter rooms
             <ArrowUpRight className="h-3 w-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </span>
@@ -193,7 +193,7 @@ export function SidebarContents({ onNavigate }: { onNavigate?: () => void }) {
           <Link
             href="/playlists"
             onClick={onNavigate}
-            className="group flex items-center justify-between rounded-[4px] px-1 py-1 text-[9px] font-bold uppercase tracking-[0.18em] text-espresso/30 transition-colors hover:text-espresso/70"
+            className="group flex items-center justify-between rounded-[4px] px-1 py-1 text-[12px] font-bold uppercase tracking-[0.18em] text-secondary transition-colors hover:text-espresso/70"
           >
             Saved playlists
             <Plus className="h-3 w-3" />
@@ -208,9 +208,9 @@ export function SidebarContents({ onNavigate }: { onNavigate?: () => void }) {
                 key={id}
                 href={`/playlists/${id}`}
                 onClick={onNavigate}
-                className="flex items-center gap-2 rounded-[4px] px-1 py-1.5 text-[11.5px] text-espresso/45 transition-colors hover:bg-espresso/[0.04] hover:text-espresso"
+                className="flex items-center gap-2 rounded-[4px] px-1 py-1.5 text-[12px] text-secondary transition-colors hover:bg-espresso/[0.04] hover:text-espresso"
               >
-                <span className="folio text-[9px] text-espresso/25">
+                <span className="folio text-[12px] text-secondary">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className="truncate">{name}</span>
@@ -228,29 +228,29 @@ export function SidebarContents({ onNavigate }: { onNavigate?: () => void }) {
             className="group block rounded-[6px] border border-espresso/15 bg-paper/60 px-3 py-2.5 transition-colors hover:border-espresso/35"
           >
             <div className="flex items-center justify-between">
-              <span className="flex items-center gap-1.5 text-[8px] font-extrabold uppercase tracking-[0.16em] text-coral">
+              <span className="flex items-center gap-1.5 text-[12px] font-extrabold uppercase tracking-[0.16em] text-coral">
                 <Equalizer paused={!isPlaying} className="h-2.5" />
                 {isPlaying ? "On air" : "Paused"}
               </span>
-              <ArrowUpRight className="h-3 w-3 text-espresso/30 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <ArrowUpRight className="h-3 w-3 text-secondary transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </div>
             <p className="mt-1.5 truncate text-[12px] font-bold text-espresso">{current.title}</p>
-            <p className="truncate text-[10.5px] text-espresso/45">{artist?.name}</p>
+            <p className="truncate text-[12px] text-secondary">{artist?.name}</p>
           </Link>
         ) : null}
 
         <div className="rounded-[6px] border border-espresso/15 bg-lime/60 px-3 py-2.5">
-          <p className="flex items-center justify-between text-[8px] font-extrabold uppercase tracking-[0.18em] text-leaf">
+          <p className="flex items-center justify-between text-[12px] font-extrabold uppercase tracking-[0.18em] text-leaf">
             Plus
-            <span className="folio text-[10px]">+</span>
+            <span className="folio text-[12px]">+</span>
           </p>
-          <p className="mt-1 text-[11.5px] font-bold leading-snug text-espresso">
+          <p className="mt-1 text-[12px] font-bold leading-snug text-espresso">
             Lossless, offline and room hosting.
           </p>
           <Link
             href="/profile#membership"
             onClick={onNavigate}
-            className="press mt-2 inline-flex h-7 items-center gap-1 rounded-[4px] bg-espresso px-2.5 text-[10px] font-bold text-paper"
+            className="press mt-2 inline-flex h-7 items-center gap-1 rounded-[4px] bg-espresso px-2.5 text-[12px] font-bold text-paper"
           >
             See plans
             <ArrowUpRight className="h-2.5 w-2.5" />

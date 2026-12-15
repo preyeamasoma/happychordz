@@ -72,8 +72,8 @@ export function MomentsView() {
       {/* Masthead ------------------------------------------------- */}
       <header className="grid gap-5 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
         <div>
-          <p className="flex items-center gap-2 text-[9px] font-extrabold uppercase tracking-[0.2em] text-espresso/40">
-            <span className="folio text-[11px] text-rose">03</span>
+          <p className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.2em] text-secondary">
+            <span className="folio text-[12px] text-rose">03</span>
             <span className="h-px w-6 bg-espresso/25" />
             Music Moments · twenty-four hours a time
           </p>
@@ -108,16 +108,16 @@ export function MomentsView() {
       {composerOpen ? (
         <section className="ticket animate-ticket border-2 border-espresso/30 bg-paper-50 p-4 sm:p-5">
           <div className="flex items-center justify-between gap-3">
-            <p className="flex items-center gap-2 text-[9px] font-extrabold uppercase tracking-[0.18em] text-espresso/45">
+            <p className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.18em] text-secondary">
               <Feather className="h-3.5 w-3.5 text-rose" />
               New moment
             </p>
-            <span className="text-[8.5px] uppercase tracking-[0.12em] text-espresso/35">Expires in 24h</span>
+            <span className="text-[12px] uppercase tracking-[0.12em] text-secondary">Expires in 24h</span>
           </div>
           <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_0.9fr]">
             <div className="space-y-3">
               <label className="block">
-                <span className="text-[8px] font-extrabold uppercase tracking-[0.16em] text-espresso/40">The record</span>
+                <span className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-secondary">The record</span>
                 <select
                   value={trackId}
                   onChange={(event) => setTrackId(event.target.value)}
@@ -132,20 +132,20 @@ export function MomentsView() {
               </label>
 
               <label className="block">
-                <span className="text-[8px] font-extrabold uppercase tracking-[0.16em] text-espresso/40">Why this one</span>
+                <span className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-secondary">Why this one</span>
                 <textarea
                   value={caption}
                   onChange={(event) => setCaption(event.target.value)}
                   maxLength={140}
                   rows={3}
                   placeholder="One line. Make it count."
-                  className="mt-1 w-full resize-none border border-espresso/25 bg-paper px-2.5 py-2 text-[12px] leading-relaxed text-espresso outline-none placeholder:text-espresso/30 focus:border-espresso"
+                  className="mt-1 w-full resize-none border border-espresso/25 bg-paper px-2.5 py-2 text-[12px] leading-relaxed text-espresso outline-none placeholder:text-secondary focus:border-espresso"
                 />
-                <span className="mt-1 block text-right text-[8.5px] text-espresso/35">{caption.length}/140</span>
+                <span className="mt-1 block text-right text-[12px] text-secondary">{caption.length}/140</span>
               </label>
 
               <div>
-                <span className="text-[8px] font-extrabold uppercase tracking-[0.16em] text-espresso/40">Mood</span>
+                <span className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-secondary">Mood</span>
                 <div className="mt-1.5 flex flex-wrap gap-1">
                   {moods.map((item) => (
                     <button
@@ -153,8 +153,8 @@ export function MomentsView() {
                       type="button"
                       onClick={() => setMood(item.id)}
                       className={cn(
-                        "press border px-2 py-1 text-[9px] font-bold",
-                        item.id === mood ? "border-espresso bg-espresso text-paper" : "border-espresso/20 text-espresso/55 hover:border-espresso/50",
+                        "press border px-2 py-1 text-[12px] font-bold",
+                        item.id === mood ? "border-espresso bg-espresso text-paper" : "border-espresso/20 text-secondary hover:border-espresso/50",
                       )}
                     >
                       {item.name}
@@ -166,7 +166,7 @@ export function MomentsView() {
 
             {/* Preview */}
             <div>
-              <span className="text-[8px] font-extrabold uppercase tracking-[0.16em] text-espresso/40">Background</span>
+              <span className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-secondary">Background</span>
               <div className="mt-1.5 flex flex-wrap gap-1.5">
                 {MOMENT_BACKGROUNDS.map((item) => (
                   <button
@@ -175,8 +175,8 @@ export function MomentsView() {
                     onClick={() => setBackground(item.id)}
                     aria-pressed={background === item.id}
                     className={cn(
-                      "press flex items-center gap-1.5 border px-2 py-1 text-[9px] font-bold",
-                      background === item.id ? "border-espresso" : "border-espresso/20 text-espresso/55",
+                      "press flex items-center gap-1.5 border px-2 py-1 text-[12px] font-bold",
+                      background === item.id ? "border-espresso" : "border-espresso/20 text-secondary",
                     )}
                   >
                     <span className={cn("h-3 w-3 border border-espresso/20", item.className)} />
@@ -188,10 +188,10 @@ export function MomentsView() {
               <MomentPreview trackId={trackId} caption={caption} background={background} mood={mood} />
 
               <div className="mt-3 flex gap-2">
-                <button type="button" onClick={submit} className="press inline-flex h-9 flex-1 items-center justify-center gap-1.5 bg-rose px-3 text-[11px] font-bold text-paper hover:bg-rose/90">
+                <button type="button" onClick={submit} className="press inline-flex h-9 flex-1 items-center justify-center gap-1.5 bg-rose px-3 text-[12px] font-bold text-paper hover:bg-rose/90">
                   <Plus className="h-3.5 w-3.5" /> Post moment
                 </button>
-                <button type="button" onClick={() => setComposerOpen(false)} className="press inline-flex h-9 items-center border border-espresso/25 px-3 text-[11px] font-bold text-espresso/60">
+                <button type="button" onClick={() => setComposerOpen(false)} className="press inline-flex h-9 items-center border border-espresso/25 px-3 text-[12px] font-bold text-secondary">
                   Cancel
                 </button>
               </div>
@@ -204,10 +204,10 @@ export function MomentsView() {
       <section>
         <div className="club-rail flex gap-3 overflow-x-auto pb-1">
           <button type="button" onClick={() => setActivePerson("all")} className="flex w-16 shrink-0 flex-col items-center gap-1">
-            <span className={cn("flex h-14 w-14 items-center justify-center rounded-full border-2 text-[15px] font-extrabold", activePerson === "all" ? "border-rose bg-rose text-paper" : "border-espresso/25 bg-paper-50 text-espresso/60")}>
+            <span className={cn("flex h-14 w-14 items-center justify-center rounded-full border-2 text-[15px] font-extrabold", activePerson === "all" ? "border-rose bg-rose text-paper" : "border-espresso/25 bg-paper-50 text-secondary")}>
               All
             </span>
-            <span className="text-[8px] font-bold uppercase tracking-[0.08em] text-espresso/45">Everyone</span>
+            <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-secondary">Everyone</span>
           </button>
           {storyPeople.map((moment) => {
             const person = getPerson(moment.personId);
@@ -218,7 +218,7 @@ export function MomentsView() {
                 <span className={cn("flex h-14 w-14 items-center justify-center rounded-full border-2 p-[3px]", active ? "border-rose" : "border-espresso/20")}>
                   <Avatar name={person.name} tone={person.tone} className="h-full w-full border-0 text-[13px]" />
                 </span>
-                <span className={cn("w-full truncate text-center text-[8px] font-bold uppercase tracking-[0.06em]", active ? "text-rose" : "text-espresso/45")}>
+                <span className={cn("w-full truncate text-center text-[12px] font-bold uppercase tracking-[0.06em]", active ? "text-rose" : "text-secondary")}>
                   {person.name.split(" ")[0]}
                 </span>
               </button>
@@ -236,7 +236,7 @@ export function MomentsView() {
           description="React with a stamp, save the song, or follow the person who found it."
           action={
             activePerson !== "all" ? (
-              <button type="button" onClick={() => setActivePerson("all")} className="press inline-flex h-8 items-center gap-1.5 border border-espresso/25 px-2.5 text-[10px] font-bold text-espresso/60 hover:border-espresso/50">
+              <button type="button" onClick={() => setActivePerson("all")} className="press inline-flex h-8 items-center gap-1.5 border border-espresso/25 px-2.5 text-[12px] font-bold text-secondary hover:border-espresso/50">
                 <X className="h-3 w-3" /> Clear filter
               </button>
             ) : undefined
@@ -262,13 +262,13 @@ export function MomentsView() {
         <div className="flex items-start gap-2.5">
           <Clock3 className="mt-0.5 h-4 w-4 shrink-0 text-rose" />
           <div>
-            <p className="text-[11px] font-bold text-espresso">Everything here self-destructs in 24 hours.</p>
-            <p className="mt-0.5 text-[10px] leading-relaxed text-espresso/50">
+            <p className="text-[12px] font-bold text-espresso">Everything here self-destructs in 24 hours.</p>
+            <p className="mt-0.5 text-[12px] leading-relaxed text-secondary">
               Moments are for the club, not the archive. Save a song to your discoveries if you want to keep it.
             </p>
           </div>
         </div>
-        <Link href="/library" className="press inline-flex h-8 items-center gap-1.5 border border-espresso/25 px-2.5 text-[10px] font-bold text-espresso/60 hover:border-espresso/50">
+        <Link href="/library" className="press inline-flex h-8 items-center gap-1.5 border border-espresso/25 px-2.5 text-[12px] font-bold text-secondary hover:border-espresso/50">
           <Save className="h-3 w-3" /> Your saved songs
         </Link>
       </section>
@@ -296,7 +296,7 @@ function MomentCard({
   const bg = MOMENT_BACKGROUNDS.find((item) => item.id === moment.background) ?? MOMENT_BACKGROUNDS[0];
   const dark = moment.background === "espresso" || moment.background === "rose" || moment.background === "clay";
   const ink = dark ? "text-paper" : "text-espresso";
-  const soft = dark ? "text-paper/60" : "text-espresso/50";
+  const soft = dark ? "text-paper/75" : "text-secondary";
   const totalReactions = Object.values(moment.reactions).reduce((sum, count) => sum + count, 0) + reactions.length;
 
   return (
@@ -304,13 +304,13 @@ function MomentCard({
       <div className="flex items-center gap-2.5">
         {person ? <PersonBadge name={person.name} tone={person.tone} online={person.online} size="h-9 w-9" /> : <Avatar name="Ada" tone="#CB7087" className="h-9 w-9" />}
         <div className="min-w-0 flex-1">
-          <p className={cn("truncate text-[11.5px] font-extrabold", ink)}>
+          <p className={cn("truncate text-[12px] font-extrabold", ink)}>
             {person?.name ?? "Ada Okafor"}
-            {person ? <span className={cn("ml-1.5 text-[8.5px] font-normal", soft)}>@{person.handle}</span> : null}
+            {person ? <span className={cn("ml-1.5 text-[12px] font-normal", soft)}>@{person.handle}</span> : null}
           </p>
-          <p className={cn("text-[8px] uppercase tracking-[0.12em]", soft)}>{hoursLabel(moment.hoursAgo)} · {Math.max(1, 24 - moment.hoursAgo)}h left</p>
+          <p className={cn("text-[12px] uppercase tracking-[0.12em]", soft)}>{hoursLabel(moment.hoursAgo)} · {Math.max(1, 24 - moment.hoursAgo)}h left</p>
         </div>
-        <span className={cn("shrink-0 border px-1.5 py-0.5 text-[8px] font-extrabold uppercase tracking-[0.08em]", dark ? "border-paper/30 text-paper/70" : "border-espresso/25 text-espresso/55")}>
+        <span className={cn("shrink-0 border px-1.5 py-0.5 text-[12px] font-extrabold uppercase tracking-[0.08em]", dark ? "border-paper/30 text-paper/70" : "border-espresso/25 text-secondary")}>
           {totalReactions} reactions
         </span>
       </div>
@@ -324,8 +324,8 @@ function MomentCard({
           <CoverArt theme={album?.theme ?? fallbackTheme} title={track?.title ?? ""} seed={moment.id} />
         </div>
         <div className="min-w-0 flex-1">
-          <p className={cn("truncate text-[11px] font-extrabold", ink)}>{track?.title}</p>
-          <p className={cn("truncate text-[9px]", soft)}>{artist?.name}</p>
+          <p className={cn("truncate text-[12px] font-extrabold", ink)}>{track?.title}</p>
+          <p className={cn("truncate text-[12px]", soft)}>{artist?.name}</p>
         </div>
         {track ? <PlayToggle track={track} list={[track]} size="sm" variant={dark ? "cream" : "lime"} /> : null}
       </div>
@@ -341,12 +341,12 @@ function MomentCard({
               onClick={() => onReact(moment.id, emoji)}
               aria-pressed={active}
               className={cn(
-                "press inline-flex items-center gap-1 border px-1.5 py-0.5 text-[9.5px] font-bold",
+                "press inline-flex items-center gap-1 border px-1.5 py-0.5 text-[12px] font-bold",
                 active
                   ? "border-espresso bg-espresso text-paper"
                   : dark
                     ? "border-paper/25 text-paper/70 hover:border-paper/60"
-                    : "border-espresso/20 text-espresso/55 hover:border-espresso/50",
+                    : "border-espresso/20 text-secondary hover:border-espresso/50",
               )}
             >
               {emoji} {base + (active ? 1 : 0)}
@@ -357,12 +357,12 @@ function MomentCard({
           type="button"
           onClick={onSave}
           className={cn(
-            "press ml-auto inline-flex items-center gap-1 border px-1.5 py-0.5 text-[8.5px] font-extrabold uppercase tracking-[0.08em]",
+            "press ml-auto inline-flex items-center gap-1 border px-1.5 py-0.5 text-[12px] font-extrabold uppercase tracking-[0.08em]",
             saved
               ? "border-espresso bg-espresso text-paper"
               : dark
                 ? "border-paper/25 text-paper/70 hover:border-paper/60"
-                : "border-espresso/20 text-espresso/55 hover:border-espresso/50",
+                : "border-espresso/20 text-secondary hover:border-espresso/50",
           )}
         >
           <Save className="h-2.5 w-2.5" /> {saved ? "Saved" : "Save song"}
@@ -370,7 +370,7 @@ function MomentCard({
       </div>
 
       {person ? (
-        <Link href={`/social/people/${person.id}`} className={cn("mt-3 inline-flex items-center gap-1 text-[8px] font-extrabold uppercase tracking-[0.12em]", soft, "hover:text-rose")}>
+        <Link href={`/social/people/${person.id}`} className={cn("mt-3 inline-flex items-center gap-1 text-[12px] font-extrabold uppercase tracking-[0.12em]", soft, "hover:text-rose")}>
           Visit {person.name.split(" ")[0]} <ArrowUpRight className="h-2.5 w-2.5" />
         </Link>
       ) : null}
@@ -401,10 +401,10 @@ function MomentPreview({
           <CoverArt theme={album?.theme ?? fallbackTheme} title={track?.title ?? ""} seed={trackId} />
         </div>
         <div className="min-w-0">
-          <p className={cn("truncate text-[10px] font-extrabold", dark ? "text-paper" : "text-espresso")}>{track?.title}</p>
-          <p className={cn("truncate text-[8px]", dark ? "text-paper/60" : "text-espresso/50")}>{track ? getArtist(track.artistId)?.name : ""}</p>
+          <p className={cn("truncate text-[12px] font-extrabold", dark ? "text-paper" : "text-espresso")}>{track?.title}</p>
+          <p className={cn("truncate text-[12px]", dark ? "text-paper/75" : "text-secondary")}>{track ? getArtist(track.artistId)?.name : ""}</p>
         </div>
-        <span className={cn("ml-auto shrink-0 border px-1.5 py-0.5 text-[7.5px] font-bold uppercase", dark ? "border-paper/30 text-paper/70" : "border-espresso/25 text-espresso/55")}>
+        <span className={cn("ml-auto shrink-0 border px-1.5 py-0.5 text-[12px] font-bold uppercase", dark ? "border-paper/30 text-paper/70" : "border-espresso/25 text-secondary")}>
           {moodName}
         </span>
       </div>
@@ -418,7 +418,7 @@ function MomentPreview({
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="border border-espresso/15 bg-paper-50 px-2.5 py-2">
-      <p className="text-[7.5px] font-extrabold uppercase tracking-[0.14em] text-espresso/40">{label}</p>
+      <p className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-secondary">{label}</p>
       <p className="folio mt-1 text-[18px] leading-none text-espresso">{value}</p>
     </div>
   );

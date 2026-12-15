@@ -79,8 +79,8 @@ export function SoundClashView() {
     <div className="space-y-9">
       {/* Masthead ------------------------------------------------- */}
       <header>
-        <p className="flex items-center gap-2 text-[9px] font-extrabold uppercase tracking-[0.2em] text-espresso/40">
-          <span className="folio text-[11px] text-rose">07</span>
+        <p className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.2em] text-secondary">
+          <span className="folio text-[12px] text-rose">07</span>
           <span className="h-px w-6 bg-espresso/25" />
           SoundClash · four tracks, one argument
         </p>
@@ -111,13 +111,13 @@ export function SoundClashView() {
                 "press flex shrink-0 items-center gap-2 border px-3 py-2 text-left",
                 active
                   ? "border-espresso bg-espresso text-paper"
-                  : "border-espresso/20 bg-paper-50 text-espresso/60 hover:border-espresso/50",
+                  : "border-espresso/20 bg-paper-50 text-secondary hover:border-espresso/50",
               )}
             >
               <Trophy className={cn("h-3.5 w-3.5", active ? "text-lime" : "text-rose")} />
               <span>
-                <span className="block text-[11px] font-extrabold leading-tight">{item.title}</span>
-                <span className={cn("block text-[8px] uppercase tracking-[0.1em]", active ? "text-paper/50" : "text-espresso/40")}>
+                <span className="block text-[12px] font-extrabold leading-tight">{item.title}</span>
+                <span className={cn("block text-[12px] uppercase tracking-[0.1em]", active ? "text-paper/75" : "text-secondary")}>
                   {item.entries.length} entries · closes in {item.closesInHours}h
                 </span>
               </span>
@@ -136,12 +136,12 @@ export function SoundClashView() {
                 <Sparkles className="h-3 w-3" /> Theme live
               </Stamp>
               <Badge tone="neutral">{clash.theme}</Badge>
-              <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-paper/50">
+              <span className="text-[12px] font-bold uppercase tracking-[0.14em] text-paper/75">
                 {formatCount(totalVotes)} votes · {entries.length} mixes
               </span>
             </div>
             <h2 className="display mt-3 text-[clamp(32px,5.4vw,58px)] leading-[0.92] text-paper">{clash.title}</h2>
-            <p className="mt-2 max-w-[540px] text-[12.5px] leading-relaxed text-paper/65">{clash.prompt}</p>
+            <p className="mt-2 max-w-[540px] text-[12.5px] leading-relaxed text-paper/75">{clash.prompt}</p>
             <div className="mt-4 flex flex-wrap gap-2">
               <button
                 type="button"
@@ -160,12 +160,12 @@ export function SoundClashView() {
           {/* Leader card */}
           {winner ? (
             <div className="border border-paper/20 bg-paper/[0.04] p-3 backdrop-blur-sm">
-              <p className="flex items-center justify-between text-[8px] font-extrabold uppercase tracking-[0.16em] text-lime">
+              <p className="flex items-center justify-between text-[12px] font-extrabold uppercase tracking-[0.16em] text-lime">
                 <span className="inline-flex items-center gap-1"><Crown className="h-3 w-3" /> Currently winning</span>
-                <span className="text-paper/45">{Math.round((winner.total / totalVotes) * 100)}%</span>
+                <span className="text-paper/75">{Math.round((winner.total / totalVotes) * 100)}%</span>
               </p>
               <p className="mt-1.5 text-[16px] font-extrabold leading-tight text-paper">{winner.title}</p>
-              <p className="mt-1 line-clamp-2 text-[9.5px] leading-snug text-paper/60">{winner.blurb}</p>
+              <p className="mt-1 line-clamp-2 text-[12px] leading-snug text-paper/75">{winner.blurb}</p>
               <div className="mt-2.5 flex -space-x-1.5">
                 {winner.trackIds.slice(0, 4).map((id) => {
                   const track = getTrack(id);
@@ -177,7 +177,7 @@ export function SoundClashView() {
                   );
                 })}
               </div>
-              <p className="mt-2 text-[8.5px] uppercase tracking-[0.1em] text-paper/45">
+              <p className="mt-2 text-[12px] uppercase tracking-[0.1em] text-paper/75">
                 Curated by {getPerson(winner.curatorId)?.name ?? "Ada Okafor"} · {formatCount(winner.total)} votes
               </p>
             </div>
@@ -189,30 +189,30 @@ export function SoundClashView() {
       {composing ? (
         <section className="ticket animate-ticket border-2 border-espresso/30 bg-paper-50 p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="flex items-center gap-2 text-[9px] font-extrabold uppercase tracking-[0.16em] text-espresso/45">
+            <p className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.16em] text-secondary">
               <Disc3 className="h-3.5 w-3.5 text-rose" /> Mix builder · {clash.theme}
             </p>
-            <span className="text-[8.5px] uppercase tracking-[0.12em] text-espresso/35">{picked.length}/4 records</span>
+            <span className="text-[12px] uppercase tracking-[0.12em] text-secondary">{picked.length}/4 records</span>
           </div>
           <div className="mt-3 grid gap-3 md:grid-cols-2">
             <label className="block">
-              <span className="text-[8px] font-extrabold uppercase tracking-[0.14em] text-espresso/40">Mix title</span>
+              <span className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-secondary">Mix title</span>
               <input
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
                 maxLength={60}
                 placeholder="Taxi Home, Windows Up"
-                className="mt-1 h-10 w-full border border-espresso/25 bg-paper px-2.5 text-[12px] font-bold text-espresso outline-none placeholder:text-espresso/30 focus:border-espresso"
+                className="mt-1 h-10 w-full border border-espresso/25 bg-paper px-2.5 text-[12px] font-bold text-espresso outline-none placeholder:text-secondary focus:border-espresso"
               />
             </label>
             <label className="block">
-              <span className="text-[8px] font-extrabold uppercase tracking-[0.14em] text-espresso/40">The argument</span>
+              <span className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-secondary">The argument</span>
               <input
                 value={blurb}
                 onChange={(event) => setBlurb(event.target.value)}
                 maxLength={120}
                 placeholder="Four tracks, no skips, no daylight."
-                className="mt-1 h-10 w-full border border-espresso/25 bg-paper px-2.5 text-[12px] text-espresso outline-none placeholder:text-espresso/30 focus:border-espresso"
+                className="mt-1 h-10 w-full border border-espresso/25 bg-paper px-2.5 text-[12px] text-espresso outline-none placeholder:text-secondary focus:border-espresso"
               />
             </label>
           </div>
@@ -234,8 +234,8 @@ export function SoundClashView() {
                   <span className={cn("flex h-4 w-4 shrink-0 items-center justify-center border", on ? "border-espresso bg-espresso text-paper" : "border-espresso/30")}>
                     {on ? <Check className="h-2.5 w-2.5" /> : null}
                   </span>
-                  <span className="min-w-0 flex-1 truncate text-[10.5px] font-bold text-espresso">{track.title}</span>
-                  <span className="shrink-0 text-[9px] text-espresso/40">{getArtist(track.artistId)?.name}</span>
+                  <span className="min-w-0 flex-1 truncate text-[12px] font-bold text-espresso">{track.title}</span>
+                  <span className="shrink-0 text-[12px] text-secondary">{getArtist(track.artistId)?.name}</span>
                 </button>
               );
             })}
@@ -246,11 +246,11 @@ export function SoundClashView() {
               type="button"
               onClick={submit}
               disabled={!title.trim() || picked.length < 2}
-              className="press inline-flex h-9 items-center gap-1.5 bg-espresso px-4 text-[11px] font-bold text-paper disabled:opacity-40"
+              className="press inline-flex h-9 items-center gap-1.5 bg-espresso px-4 text-[12px] font-bold text-paper disabled:opacity-40"
             >
               <Send className="h-3.5 w-3.5" /> Enter the clash · +40
             </button>
-            <span className="text-[9.5px] text-espresso/40">Minimum two records. One entry per member, one vote per member.</span>
+            <span className="text-[12px] text-secondary">Minimum two records. One entry per member, one vote per member.</span>
           </div>
         </section>
       ) : null}
@@ -262,7 +262,7 @@ export function SoundClashView() {
           eyebrow="The entries"
           title="Four records, one point of view"
           description="Listen to a mix, then cast the only vote you get in this clash."
-          action={<span className="text-[9px] font-extrabold uppercase tracking-[0.14em] text-espresso/35">{entries.length} mixes</span>}
+          action={<span className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-secondary">{entries.length} mixes</span>}
         />
 
         <div className="mt-4 space-y-3">
@@ -295,13 +295,13 @@ export function SoundClashView() {
                 <span className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full border border-gold/60 bg-gold/10 text-gold">
                   <Crown className="h-3.5 w-3.5" />
                 </span>
-                <p className="text-[8px] font-extrabold uppercase tracking-[0.16em] text-espresso/40">{win.week} · {win.clash}</p>
+                <p className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-secondary">{win.week} · {win.clash}</p>
                 <p className="mt-1.5 pr-8 text-[15px] font-extrabold leading-tight text-espresso">{win.title}</p>
                 <TicketDivider className="my-2.5" />
                 <div className="flex items-center gap-2">
                   {person ? <PersonBadge name={person.name} tone={person.tone} size="h-6 w-6" /> : null}
-                  <span className="text-[9.5px] font-bold text-espresso/60">{person?.name ?? "Ada Okafor"}</span>
-                  <span className="ml-auto folio text-[10px] text-espresso/45">{formatCount(win.votes)} votes</span>
+                  <span className="text-[12px] font-bold text-secondary">{person?.name ?? "Ada Okafor"}</span>
+                  <span className="ml-auto folio text-[12px] text-secondary">{formatCount(win.votes)} votes</span>
                 </div>
               </article>
             );
@@ -314,13 +314,13 @@ export function SoundClashView() {
         <div className="flex items-start gap-2.5">
           <Trophy className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
           <div>
-            <p className="text-[11px] font-bold text-espresso">The rules are short on purpose.</p>
-            <p className="mt-0.5 text-[10px] leading-relaxed text-espresso/50">
+            <p className="text-[12px] font-bold text-espresso">The rules are short on purpose.</p>
+            <p className="mt-0.5 text-[12px] leading-relaxed text-secondary">
               Four tracks, one theme, one vote each. Curators earn VibePoints for entering; winners earn the Taste Maker badge.
             </p>
           </div>
         </div>
-        <Link href="/social/points" className="press inline-flex h-8 items-center gap-1.5 border border-espresso/25 px-2.5 text-[10px] font-bold text-espresso/60 hover:border-espresso/50">
+        <Link href="/social/points" className="press inline-flex h-8 items-center gap-1.5 border border-espresso/25 px-2.5 text-[12px] font-bold text-secondary hover:border-espresso/50">
           See the badges <ArrowUpRight className="h-3 w-3" />
         </Link>
       </section>
@@ -368,8 +368,8 @@ function ClashRow({
             {entry.curatorId === "you" ? <Badge tone="lime">yours</Badge> : null}
             {index === 0 ? <Badge tone="gold">leading</Badge> : null}
           </div>
-          <p className="mt-0.5 line-clamp-1 text-[10.5px] text-espresso/55">{entry.blurb}</p>
-          <p className="mt-1 flex items-center gap-1.5 text-[8.5px] uppercase tracking-[0.1em] text-espresso/35">
+          <p className="mt-0.5 line-clamp-1 text-[12px] text-secondary">{entry.blurb}</p>
+          <p className="mt-1 flex items-center gap-1.5 text-[12px] uppercase tracking-[0.1em] text-secondary">
             {curator ? <PersonBadge name={curator.name} tone={curator.tone} size="h-4 w-4" /> : null}
             {curator?.name ?? "Ada Okafor"} · {entry.trackIds.length} records
           </p>
@@ -377,7 +377,7 @@ function ClashRow({
             {entry.trackIds.map((id) => {
               const track = getTrack(id);
               return track ? (
-                <span key={id} className="border border-espresso/15 px-1.5 py-0.5 text-[8px] font-bold text-espresso/55">
+                <span key={id} className="border border-espresso/15 px-1.5 py-0.5 text-[12px] font-bold text-secondary">
                   {track.title}
                 </span>
               ) : null;
@@ -388,8 +388,8 @@ function ClashRow({
         <div className="w-full sm:w-[180px] sm:shrink-0">
           <ScoreBar value={price} tone={mine ? "leaf" : "rose"} />
           <div className="mt-1 flex items-center justify-between">
-            <span className="text-[8.5px] font-bold uppercase tracking-[0.1em] text-espresso/40">{formatCount(entry.total)} votes</span>
-            <span className="folio text-[10px] text-espresso/55">{price}%</span>
+            <span className="text-[12px] font-bold uppercase tracking-[0.1em] text-secondary">{formatCount(entry.total)} votes</span>
+            <span className="folio text-[12px] text-secondary">{price}%</span>
           </div>
           <div className="mt-1.5 flex gap-1.5">
             <PlayCollectionButton tracks={tracksFrom(entry.trackIds)} label="Play mix" variant="outline" />
@@ -398,7 +398,7 @@ function ClashRow({
               onClick={onVote}
               aria-pressed={mine}
               className={cn(
-                "press inline-flex h-7 items-center gap-1 border px-2 text-[9px] font-extrabold uppercase tracking-[0.08em]",
+                "press inline-flex h-7 items-center gap-1 border px-2 text-[12px] font-extrabold uppercase tracking-[0.08em]",
                 mine ? "border-leaf bg-leaf text-paper" : "border-espresso/25 text-espresso hover:border-espresso/60",
               )}
             >

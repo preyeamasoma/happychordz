@@ -89,7 +89,7 @@ export function PlayerBar({ onExpand }: { onExpand: () => void }) {
                   {isPlaying ? <Equalizer className="h-2.5 text-rose" /> : null}
                   {current.title}
                 </p>
-                <p className="mt-0.5 truncate text-[10.5px] text-espresso/45">{artist?.name}</p>
+                <p className="mt-0.5 truncate text-[12px] text-secondary">{artist?.name}</p>
               </div>
             </button>
             <button
@@ -105,7 +105,7 @@ export function PlayerBar({ onExpand }: { onExpand: () => void }) {
               aria-label={liked ? "Remove from liked songs" : "Save to liked songs"}
               className={cn(
                 "press flex h-9 w-9 items-center justify-center rounded-[4px]",
-                liked ? "text-rose" : "text-espresso/40",
+                liked ? "text-rose" : "text-secondary",
               )}
             >
               <Heart className="h-[17px] w-[17px]" fill={liked ? "currentColor" : "none"} />
@@ -126,7 +126,7 @@ export function PlayerBar({ onExpand }: { onExpand: () => void }) {
               type="button"
               onClick={next}
               aria-label="Next track"
-              className="press flex h-9 w-9 items-center justify-center rounded-[4px] text-espresso/55"
+              className="press flex h-9 w-9 items-center justify-center rounded-[4px] text-secondary"
             >
               <SkipForward className="h-[17px] w-[17px]" fill="currentColor" strokeWidth={0} />
             </button>
@@ -162,7 +162,7 @@ export function PlayerBar({ onExpand }: { onExpand: () => void }) {
               </Link>
               <Link
                 href={`/artists/${current.artistId}`}
-                className="mt-1 block truncate text-[10.5px] leading-tight text-espresso/45 transition-colors hover:text-espresso/80"
+                className="mt-1 block truncate text-[12px] leading-tight text-secondary transition-colors hover:text-espresso/80"
               >
                 {artist?.name}
               </Link>
@@ -174,7 +174,7 @@ export function PlayerBar({ onExpand }: { onExpand: () => void }) {
               aria-pressed={liked}
               className={cn(
                 "press ml-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px]",
-                liked ? "text-rose" : "text-espresso/30 hover:text-espresso",
+                liked ? "text-rose" : "text-secondary hover:text-espresso",
               )}
             >
               <Heart className="h-4 w-4" fill={liked ? "currentColor" : "none"} strokeWidth={1.8} />
@@ -220,11 +220,11 @@ export function PlayerBar({ onExpand }: { onExpand: () => void }) {
             </div>
 
             <div className="flex w-full max-w-[520px] items-center gap-2.5">
-              <span className="w-9 shrink-0 text-right text-[10px] tabular-nums text-espresso/40">
+              <span className="w-9 shrink-0 text-right text-[12px] tabular-nums text-secondary">
                 {formatTime(progress)}
               </span>
               <SeekSlider value={progress} max={duration} onSeek={seek} className="flex-1" />
-              <span className="w-9 shrink-0 text-[10px] tabular-nums text-espresso/40">
+              <span className="w-9 shrink-0 text-[12px] tabular-nums text-secondary">
                 {formatTime(duration)}
               </span>
             </div>
@@ -238,15 +238,15 @@ export function PlayerBar({ onExpand }: { onExpand: () => void }) {
               aria-label="Toggle queue"
               aria-pressed={queueOpen}
               className={cn(
-                "press flex h-8 items-center gap-1.5 rounded-[5px] border px-2.5 text-[10.5px] font-bold uppercase tracking-[0.06em]",
+                "press flex h-8 items-center gap-1.5 rounded-[5px] border px-2.5 text-[12px] font-bold uppercase tracking-[0.06em]",
                 queueOpen
                   ? "border-espresso bg-lime text-espresso"
-                  : "border-espresso/15 text-espresso/50 hover:border-espresso/40 hover:text-espresso",
+                  : "border-espresso/15 text-secondary hover:border-espresso/40 hover:text-espresso",
               )}
             >
               <ListMusic className="h-3.5 w-3.5" />
               <span className="hidden xl:block">Queue</span>
-              <span className="rounded-[2px] bg-espresso/10 px-1 py-0.5 text-[9px] tabular-nums text-espresso/60">
+              <span className="rounded-[2px] bg-espresso/10 px-1 py-0.5 text-[12px] tabular-nums text-secondary">
                 {queue.length}
               </span>
             </button>
@@ -256,7 +256,7 @@ export function PlayerBar({ onExpand }: { onExpand: () => void }) {
                 type="button"
                 onClick={toggleMute}
                 aria-label={muted ? "Unmute" : "Mute"}
-                className="flex h-8 w-7 items-center justify-center rounded-[4px] text-espresso/45 transition-colors hover:text-espresso"
+                className="flex h-8 w-7 items-center justify-center rounded-[4px] text-secondary transition-colors hover:text-espresso"
               >
                 {muted || volume === 0 ? (
                   <VolumeX className="h-4 w-4" />

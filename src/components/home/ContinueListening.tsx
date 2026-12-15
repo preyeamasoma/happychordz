@@ -76,7 +76,7 @@ export function ContinueListening() {
               >
                 {track.title}
               </Link>
-              <p className="mt-0.5 truncate text-[11.5px] text-cream/40">{artist?.name}</p>
+              <p className="mt-0.5 truncate text-[12px] text-secondary">{artist?.name}</p>
             </article>
           );
         })}

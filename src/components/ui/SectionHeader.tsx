@@ -32,14 +32,14 @@ export function SectionHeader({
               style={{ backgroundColor: accent }}
               aria-hidden="true"
             />
-            <span className="eyebrow text-cream/45">{eyebrow}</span>
+            <span className="eyebrow text-secondary">{eyebrow}</span>
           </div>
         ) : null}
         <h2 className="font-display text-[22px] font-semibold leading-tight tracking-[-0.035em] text-cream sm:text-[26px]">
           {title}
         </h2>
         {description ? (
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-cream/50">{description}</p>
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-secondary">{description}</p>
         ) : null}
       </div>
       <div className="flex shrink-0 items-center gap-2">
@@ -47,7 +47,7 @@ export function SectionHeader({
         {href ? (
           <Link
             href={href}
-            className="group hidden items-center gap-1.5 rounded-full border border-transparent px-2 py-1.5 text-xs font-medium text-cream/45 transition-colors hover:text-cream sm:inline-flex"
+            className="group hidden items-center gap-1.5 rounded-full border border-transparent px-2 py-1.5 text-xs font-medium text-secondary transition-colors hover:text-cream sm:inline-flex"
           >
             {actionLabel}
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

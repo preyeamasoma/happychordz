@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { hashString, initials, noiseAt, shade, withAlpha } from "@/lib/color";
+import { hashString, initials, isLight, noiseAt, shade, withAlpha } from "@/lib/color";
 import type { Theme } from "@/lib/data";
 
 type CoverArtProps = {
@@ -31,7 +31,9 @@ export function CoverArt({
   const key = `${seed}-${theme.base}-${theme.a}-${theme.b}`;
   const r = (index: number) => noiseAt(key, index);
   const uid = hashString(key).toString(36);
-  const toneLight = theme.tone !== "dark";
+  // Sleeves never declared a tone, so the palette decides: light art takes
+  // espresso initials, dark art takes paper ones.
+  const toneLight = theme.tone ? theme.tone !== "dark" : isLight(theme.base);
 
   const gradientId = `g-${uid}`;
   const glowId = `glow-${uid}`;
@@ -111,12 +113,14 @@ export function CoverArt({
           <span
             className={cn(
               "font-display font-bold leading-none tracking-tightest",
-              toneLight ? "text-cream" : "text-ink",
+              toneLight ? "text-espresso" : "text-paper",
             )}
             style={{
               fontSize: "30cqw",
-              opacity: 0.92,
-              textShadow: `0 2cqw 8cqw ${withAlpha(shadows, 0.45)}`,
+              opacity: 0.94,
+              textShadow: toneLight
+                ? "0 1.5cqw 7cqw rgba(251,249,245,0.55)"
+                : "0 1.5cqw 7cqw rgba(0,0,0,0.55)",
             }}
           >
             {initials(title || "Happychordz")}
@@ -135,23 +139,23 @@ export function CoverArt({
       <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-cream/[0.14]" />
 
       {meta && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between px-[7cqw] pb-[6cqw]">
+        <div className="cover-meta pointer-events-none absolute inset-x-0 bottom-0 hidden items-end justify-between px-[7cqw] pb-[6cqw]">
           <div className="flex flex-col gap-[1cqw]">
             <span
               className={cn(
                 "font-display uppercase leading-none tracking-[0.2em]",
-                toneLight ? "text-cream/80" : "text-ink/70",
+                toneLight ? "text-espresso/85" : "text-paper/90",
               )}
-              style={{ fontSize: "3.4cqw" }}
+              style={{ fontSize: "max(12px, 3.4cqw)" }}
             >
               {catalogue ?? "HC"}
             </span>
             <span
               className={cn(
                 "font-sans leading-none",
-                toneLight ? "text-cream/45" : "text-ink/45",
+                toneLight ? "text-espresso/70" : "text-paper/75",
               )}
-              style={{ fontSize: "2.8cqw" }}
+              style={{ fontSize: "max(12px, 2.8cqw)" }}
             >
               Happychordz · 33⅓
             </span>
@@ -296,7 +300,7 @@ function Motif({ theme, title, r, gradientId, glowId, softId, tightId }: MotifPr
             x="190"
             y="286"
             textAnchor="middle"
-            fontFamily="var(--font-grotesk), sans-serif"
+            fontFamily="var(--font-biorhyme), Georgia, serif"
             fontWeight="700"
             fontSize="250"
             letterSpacing="-18"
@@ -308,7 +312,7 @@ function Motif({ theme, title, r, gradientId, glowId, softId, tightId }: MotifPr
             x="300"
             y="350"
             textAnchor="middle"
-            fontFamily="var(--font-grotesk), sans-serif"
+            fontFamily="var(--font-biorhyme), Georgia, serif"
             fontWeight="700"
             fontSize="176"
             letterSpacing="-10"

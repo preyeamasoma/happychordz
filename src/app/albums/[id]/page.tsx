@@ -66,7 +66,7 @@ export default async function AlbumDetailPage({
     <div>
       <Link
         href="/explore?view=new"
-        className="mb-7 inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-cream/35 transition-colors hover:text-cream"
+        className="mb-7 inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.16em] text-secondary transition-colors hover:text-cream"
       >
         <ArrowLeft className="h-3 w-3" />
         All releases
@@ -95,17 +95,17 @@ export default async function AlbumDetailPage({
                 <CoverArt theme={album.theme} title={album.title} seed={album.id} />
               </div>
               <div className="absolute inset-0 ring-1 ring-inset ring-cream/10" />
-              <span className="absolute left-4 top-4 rounded-full border border-cream/20 bg-ink-950/45 px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.18em] text-cream/75 backdrop-blur-md">
+              <span className="absolute left-4 top-4 rounded-full border border-cream/20 bg-ink-950/45 px-2.5 py-1 text-[12px] font-semibold uppercase tracking-[0.18em] text-cream/75 backdrop-blur-md">
                 {album.kind}
               </span>
-              <span className="absolute bottom-4 right-4 rounded-full border border-cream/20 bg-ink-950/45 px-2 py-1 text-[8px] font-semibold uppercase tracking-[0.18em] text-cream/60 backdrop-blur-md">
+              <span className="absolute bottom-4 right-4 rounded-full border border-cream/20 bg-ink-950/45 px-2 py-1 text-[12px] font-semibold uppercase tracking-[0.18em] text-secondary backdrop-blur-md">
                 HC—{album.id.slice(0, 4).toUpperCase()}
               </span>
             </div>
           </div>
 
           <div className="min-w-0">
-            <p className="eyebrow flex items-center gap-2 text-cream/45">
+            <p className="eyebrow flex items-center gap-2 text-secondary">
               <Disc3 className="h-3.5 w-3.5" />
               {album.kind} · {album.year}
             </p>
@@ -114,7 +114,7 @@ export default async function AlbumDetailPage({
             </h1>
             <Link
               href={`/artists/${artist.id}`}
-              className="mt-3 inline-flex items-center gap-2 text-[13px] text-cream/60 transition-colors hover:text-cream"
+              className="mt-3 inline-flex items-center gap-2 text-[13px] text-secondary transition-colors hover:text-cream"
             >
               <span className="h-6 w-6 overflow-hidden rounded-full ring-1 ring-cream/20" aria-hidden="true">
                 <CoverArt theme={artist.theme} title={artist.name} seed={artist.id} portrait />
@@ -122,16 +122,16 @@ export default async function AlbumDetailPage({
               {artist.name}
               <ArrowUpRight className="h-3 w-3" />
             </Link>
-            <p className="mt-4 max-w-[540px] text-[13.5px] leading-relaxed text-cream/55">
+            <p className="mt-4 max-w-[540px] text-[13.5px] leading-relaxed text-secondary">
               {album.blurb}
             </p>
             {album.editorial ? (
-              <p className="mt-3 max-w-[540px] border-l-2 border-cream/15 pl-3 text-[12.5px] italic leading-relaxed text-cream/40">
+              <p className="mt-3 max-w-[540px] border-l-2 border-cream/15 pl-3 text-[12.5px] italic leading-relaxed text-secondary">
                 “{album.editorial}”
               </p>
             ) : null}
 
-            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-cream/40">
+            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-secondary">
               <span>{list.length} tracks</span>
               <span className="h-3 w-px bg-cream/15" />
               <span>{totalRuntime(list)}</span>
@@ -170,7 +170,7 @@ export default async function AlbumDetailPage({
           <div className="rounded-panel border border-cream/[0.07] bg-cream/[0.015] p-1.5 sm:p-2">
             <TrackList list={list} showAlbum={false} header={false} />
           </div>
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[10px] uppercase tracking-[0.16em] text-cream/25">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[12px] uppercase tracking-[0.16em] text-secondary">
             <span className="flex items-center gap-1.5">
               <Sparkles className="h-3 w-3" />
               Original generative sleeve
@@ -181,53 +181,53 @@ export default async function AlbumDetailPage({
 
         <aside className="space-y-4">
           <div className="rounded-panel border border-cream/[0.07] bg-cream/[0.02] p-4">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cream/30">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-secondary">
               About the record
             </p>
-            <p className="mt-2 text-[12.5px] leading-relaxed text-cream/55">{album.blurb}</p>
+            <p className="mt-2 text-[12.5px] leading-relaxed text-secondary">{album.blurb}</p>
             <div className="mt-4 flex flex-wrap gap-1.5">
-              <span className="rounded-full border border-cream/10 bg-cream/[0.03] px-2.5 py-1 text-[10px] text-cream/50">
+              <span className="rounded-full border border-cream/10 bg-cream/[0.03] px-2.5 py-1 text-[12px] text-secondary">
                 {album.kind}
               </span>
-              <span className="rounded-full border border-cream/10 bg-cream/[0.03] px-2.5 py-1 text-[10px] text-cream/50">
+              <span className="rounded-full border border-cream/10 bg-cream/[0.03] px-2.5 py-1 text-[12px] text-secondary">
                 {artist.genres[0]}
               </span>
-              <span className="rounded-full border border-cream/10 bg-cream/[0.03] px-2.5 py-1 text-[10px] text-cream/50">
+              <span className="rounded-full border border-cream/10 bg-cream/[0.03] px-2.5 py-1 text-[12px] text-secondary">
                 {album.year}
               </span>
             </div>
           </div>
 
           <div className="rounded-panel border border-cream/[0.07] bg-cream/[0.02] p-4">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cream/30">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-secondary">
               Credits
             </p>
-            <dl className="mt-2 space-y-1.5 text-[11.5px]">
+            <dl className="mt-2 space-y-1.5 text-[12px]">
               <div className="flex justify-between gap-3">
-                <dt className="text-cream/35">Artist</dt>
+                <dt className="text-secondary">Artist</dt>
                 <dd className="text-right text-cream/65">{artist.name}</dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-cream/35">Format</dt>
+                <dt className="text-secondary">Format</dt>
                 <dd className="text-right text-cream/65">{album.kind}</dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-cream/35">Released</dt>
+                <dt className="text-secondary">Released</dt>
                 <dd className="text-right text-cream/65">{album.year}</dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-cream/35">Audio</dt>
+                <dt className="text-secondary">Audio</dt>
                 <dd className="text-right text-cream/65">Original synth beds</dd>
               </div>
             </dl>
           </div>
 
           <div className="rounded-panel border border-aqua/20 bg-aqua/[0.06] p-4">
-            <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-aqua">
+            <p className="flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.16em] text-aqua">
               <Headphones className="h-3 w-3" />
               Listen closely
             </p>
-            <p className="mt-1.5 text-[12px] leading-relaxed text-cream/55">
+            <p className="mt-1.5 text-[12px] leading-relaxed text-secondary">
               The sleeve changes colour with the record&apos;s motif. Open the album on the now
               playing screen to see it move.
             </p>

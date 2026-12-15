@@ -75,8 +75,8 @@ export function PointsView() {
     <div className="space-y-9">
       {/* Masthead ------------------------------------------------- */}
       <header>
-        <p className="flex items-center gap-2 text-[9px] font-extrabold uppercase tracking-[0.2em] text-espresso/40">
-          <span className="folio text-[11px] text-rose">09</span>
+        <p className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.2em] text-secondary">
+          <span className="folio text-[12px] text-rose">09</span>
           <span className="h-px w-6 bg-espresso/25" />
           VibePoints · earn it properly
         </p>
@@ -103,26 +103,26 @@ export function PointsView() {
               <Stamp className="border-lime text-lime">
                 <Star className="h-3 w-3" /> Member pass
               </Stamp>
-              <span className="folio text-[10px] text-paper/45">Rank #{myRank} of {leaderboard.length}</span>
+              <span className="folio text-[12px] text-paper/75">Rank #{myRank} of {leaderboard.length}</span>
             </div>
 
             <div className="mt-4 flex flex-wrap items-end gap-4">
               <div className="flex items-baseline gap-2">
                 <span className="display text-[clamp(58px,10vw,104px)] leading-none text-paper">{level}</span>
                 <div className="pb-2">
-                  <p className="text-[8px] font-extrabold uppercase tracking-[0.16em] text-paper/45">Level</p>
+                  <p className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-paper/75">Level</p>
                   <p className="text-[14px] font-extrabold leading-tight text-lime">{levelTitle}</p>
                 </div>
               </div>
               <div className="min-w-[160px] flex-1">
                 <div className="flex items-baseline justify-between">
                   <span className="folio text-[15px] text-paper">{formatCount(xp)} XP</span>
-                  <span className="text-[8.5px] uppercase tracking-[0.1em] text-paper/45">
+                  <span className="text-[12px] uppercase tracking-[0.1em] text-paper/75">
                     {next ? `${formatCount(current.toNext)} to level ${next.level}` : "Top level"}
                   </span>
                 </div>
                 <XpMeter value={progress} tone="light" className="mt-1.5 w-full" />
-                <p className="mt-1.5 text-[8px] uppercase tracking-[0.1em] text-paper/40">
+                <p className="mt-1.5 text-[12px] uppercase tracking-[0.1em] text-paper/75">
                   {next ? `${formatCount(current.min)} → ${formatCount(next.min)} XP` : "Headliner · maximum"}
                 </p>
               </div>
@@ -136,17 +136,17 @@ export function PointsView() {
                 { label: "Events", value: String(events.length) },
               ].map((stat) => (
                 <div key={stat.label}>
-                  <p className="text-[7px] font-extrabold uppercase tracking-[0.14em] text-paper/45">{stat.label}</p>
+                  <p className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-paper/75">{stat.label}</p>
                   <p className="folio mt-0.5 text-[19px] leading-none text-paper">{stat.value}</p>
                 </div>
               ))}
             </div>
 
             <div className="mt-4 flex flex-wrap items-center gap-2">
-              <Link href="/social/moments" className="press inline-flex h-8 items-center gap-1.5 bg-lime px-2.5 text-[10px] font-bold text-espresso hover:bg-lime/90">
+              <Link href="/social/moments" className="press inline-flex h-8 items-center gap-1.5 bg-lime px-2.5 text-[12px] font-bold text-espresso hover:bg-lime/90">
                 Earn points now <ArrowUpRight className="h-3 w-3" />
               </Link>
-              <span className="text-[8.5px] uppercase tracking-[0.1em] text-paper/45">
+              <span className="text-[12px] uppercase tracking-[0.1em] text-paper/75">
                 {unread ? `${unread} unread notices` : "All caught up"}
               </span>
             </div>
@@ -155,7 +155,7 @@ export function PointsView() {
 
         {/* Level ladder */}
         <div className="border border-espresso/20 bg-paper-50">
-          <p className="border-b border-espresso/15 px-3 py-2 text-[8px] font-extrabold uppercase tracking-[0.16em] text-espresso/40">
+          <p className="border-b border-espresso/15 px-3 py-2 text-[12px] font-extrabold uppercase tracking-[0.16em] text-secondary">
             The ladder
           </p>
           <div className="max-h-[420px] overflow-y-auto">
@@ -170,14 +170,14 @@ export function PointsView() {
                     isCurrent && "bg-lime/40",
                   )}
                 >
-                  <span className={cn("flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[8px] font-extrabold", reached ? "bg-espresso text-paper" : "border border-espresso/20 text-espresso/35")}>
+                  <span className={cn("flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[12px] font-extrabold", reached ? "bg-espresso text-paper" : "border border-espresso/20 text-secondary")}>
                     {entry.level}
                   </span>
-                  <span className={cn("flex-1 text-[10px] font-bold", reached ? "text-espresso" : "text-espresso/40")}>
+                  <span className={cn("flex-1 text-[12px] font-bold", reached ? "text-espresso" : "text-secondary")}>
                     {entry.title}
                   </span>
-                  <span className="folio text-[9px] text-espresso/35">{formatCount(entry.min)}</span>
-                  {isCurrent ? <span className="text-[7px] font-extrabold uppercase tracking-[0.1em] text-leaf">you</span> : null}
+                  <span className="folio text-[12px] text-secondary">{formatCount(entry.min)}</span>
+                  {isCurrent ? <span className="text-[12px] font-extrabold uppercase tracking-[0.1em] text-leaf">you</span> : null}
                 </div>
               );
             })}
@@ -205,23 +205,23 @@ export function PointsView() {
                   badge.earned ? "border-espresso/25 bg-paper-50" : "border-dashed border-espresso/20 bg-paper-50/60",
                 )}
               >
-                <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2", badge.earned ? badgeTones[badge.tone] : "border-espresso/15 bg-espresso/[0.03] text-espresso/25")}>
+                <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2", badge.earned ? badgeTones[badge.tone] : "border-espresso/15 bg-espresso/[0.03] text-secondary")}>
                   <Icon className="h-4.5 w-4.5" />
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
-                    <p className={cn("text-[12px] font-extrabold", badge.earned ? "text-espresso" : "text-espresso/45")}>{badge.name}</p>
+                    <p className={cn("text-[12px] font-extrabold", badge.earned ? "text-espresso" : "text-secondary")}>{badge.name}</p>
                     {badge.earned ? <Award className="h-3 w-3 shrink-0 text-gold" /> : null}
                   </div>
-                  <p className="mt-0.5 text-[10px] leading-relaxed text-espresso/50">{badge.description}</p>
+                  <p className="mt-0.5 text-[12px] leading-relaxed text-secondary">{badge.description}</p>
                   {badge.progress ? (
-                    <p className={cn("mt-1 text-[8px] font-bold uppercase tracking-[0.1em]", badge.earned ? "text-leaf" : "text-espresso/35")}>
+                    <p className={cn("mt-1 text-[12px] font-bold uppercase tracking-[0.1em]", badge.earned ? "text-leaf" : "text-secondary")}>
                       {badge.progress}
                     </p>
                   ) : null}
                 </div>
                 {!badge.earned ? (
-                  <span className="absolute right-2 top-2 text-[7px] font-extrabold uppercase tracking-[0.1em] text-espresso/25">locked</span>
+                  <span className="absolute right-2 top-2 text-[12px] font-extrabold uppercase tracking-[0.1em] text-secondary">locked</span>
                 ) : null}
               </article>
             );
@@ -236,18 +236,18 @@ export function PointsView() {
           <div className="mt-3 divide-y divide-espresso/12 border border-espresso/15 bg-paper-50">
             {earnActions.map((action) => (
               <Link key={action.key} href={action.href} className="group flex items-center gap-3 px-3 py-2.5 hover:bg-cream/[0.03]">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center border border-espresso/15 bg-paper text-[9px] font-extrabold text-rose">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center border border-espresso/15 bg-paper text-[12px] font-extrabold text-rose">
                   +{action.points}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[11px] font-bold text-espresso group-hover:text-rose">{action.key}</span>
-                  <span className="block truncate text-[9px] text-espresso/45">{action.detail}</span>
+                  <span className="block text-[12px] font-bold text-espresso group-hover:text-rose">{action.key}</span>
+                  <span className="block truncate text-[12px] text-secondary">{action.detail}</span>
                 </span>
-                <ArrowUpRight className="h-3 w-3 shrink-0 text-espresso/25 group-hover:text-rose" />
+                <ArrowUpRight className="h-3 w-3 shrink-0 text-secondary group-hover:text-rose" />
               </Link>
             ))}
           </div>
-          <p className="mt-2 text-[8.5px] leading-relaxed text-espresso/40">
+          <p className="mt-2 text-[12px] leading-relaxed text-secondary">
             Points are awarded once per action, not per click. Re-voting switches your side without
             paying twice.
           </p>
@@ -259,12 +259,12 @@ export function PointsView() {
           <div className="mt-3 max-h-[322px] overflow-y-auto border border-espresso/15 bg-paper-50">
             {xpLog.map((entry) => (
               <div key={entry.key} className="flex items-center gap-2.5 border-b border-espresso/10 px-3 py-2 last:border-0">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-leaf/20 text-[8px] font-extrabold text-leaf">+</span>
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-leaf/20 text-[12px] font-extrabold text-leaf">+</span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[10.5px] font-bold text-espresso">{entry.label}</span>
-                  <span className="block text-[8px] uppercase tracking-[0.08em] text-espresso/35">{timeAgo(entry.at)}</span>
+                  <span className="block truncate text-[12px] font-bold text-espresso">{entry.label}</span>
+                  <span className="block text-[12px] uppercase tracking-[0.08em] text-secondary">{timeAgo(entry.at)}</span>
                 </span>
-                <span className="folio shrink-0 text-[11px] text-espresso/60">+{entry.points}</span>
+                <span className="folio shrink-0 text-[12px] text-secondary">+{entry.points}</span>
               </div>
             ))}
           </div>
@@ -279,7 +279,7 @@ export function PointsView() {
           title="This week's leaderboard"
           description="Participation only. Nobody can buy their way up this list."
           action={
-            <Link href="/profile" className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-espresso/45 hover:text-rose">
+            <Link href="/profile" className="inline-flex items-center gap-1 text-[12px] font-extrabold uppercase tracking-[0.12em] text-secondary hover:text-rose">
               Your profile <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           }
@@ -294,15 +294,15 @@ export function PointsView() {
               )}
             >
               <span className="folio w-5 shrink-0 text-[12px] text-rose">{String(index + 1).padStart(2, "0")}</span>
-              <Avatar name={entry.name} tone={entry.tone} className="h-8 w-8 text-[10px]" />
+              <Avatar name={entry.name} tone={entry.tone} className="h-8 w-8 text-[12px]" />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[11px] font-bold text-espresso">
+                <p className="truncate text-[12px] font-bold text-espresso">
                   {entry.name} {entry.self ? <span className="text-rose">· you</span> : null}
                 </p>
-                <p className="text-[8px] uppercase tracking-[0.1em] text-espresso/35">Level {entry.level} · {entry.title}</p>
+                <p className="text-[12px] uppercase tracking-[0.1em] text-secondary">Level {entry.level} · {entry.title}</p>
               </div>
               <div className="shrink-0 text-right">
-                <p className="folio text-[11px] text-espresso/65">{formatCount(entry.xp)}</p>
+                <p className="folio text-[12px] text-espresso/65">{formatCount(entry.xp)}</p>
                 {index === 0 ? <Trophy className="ml-auto h-3 w-3 text-gold" /> : null}
               </div>
             </div>
@@ -329,8 +329,8 @@ export function PointsView() {
                   <CoverArt theme={album?.theme ?? fallbackTheme} title={track.title} seed={track.id} />
                 </div>
                 <div className="min-w-0">
-                  <p className="truncate text-[10.5px] font-bold text-espresso">{track.title}</p>
-                  <p className="truncate text-[8.5px] text-espresso/45">
+                  <p className="truncate text-[12px] font-bold text-espresso">{track.title}</p>
+                  <p className="truncate text-[12px] text-secondary">
                     from {from?.name ?? "the club"}
                   </p>
                 </div>
@@ -338,7 +338,7 @@ export function PointsView() {
             ) : null;
           })}
           {!saves.length ? (
-            <p className="border border-dashed border-espresso/25 px-3 py-5 text-[10px] text-espresso/45 sm:col-span-2 lg:col-span-4">
+            <p className="border border-dashed border-espresso/25 px-3 py-5 text-[12px] text-secondary sm:col-span-2 lg:col-span-4">
               Nothing saved yet. Every VibeMatch profile and Moment has a save button.
             </p>
           ) : null}

@@ -94,7 +94,7 @@ export function IconButton({
         size === "lg" && "h-12 w-12",
         active
           ? "bg-lime text-espresso shadow-stamp"
-          : "text-espresso/55 hover:bg-espresso/[0.06] hover:text-espresso",
+          : "text-secondary hover:bg-espresso/[0.06] hover:text-espresso",
         className,
       )}
       {...props}
@@ -121,7 +121,7 @@ export function Chip({
         "press inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[6px] border px-3 text-[12.5px] font-semibold",
         active
           ? "border-espresso bg-lime text-espresso shadow-stamp"
-          : "border-espresso/15 bg-paper text-espresso/60 hover:border-espresso/40 hover:text-espresso",
+          : "border-espresso/15 bg-paper text-secondary hover:border-espresso/40 hover:text-espresso",
         className,
       )}
       {...props}
@@ -141,7 +141,7 @@ export function Badge({
   className?: string;
 }) {
   const tones = {
-    neutral: "border-cream/15 bg-cream/[0.05] text-cream/60",
+    neutral: "border-cream/15 bg-cream/[0.05] text-secondary",
     lime: "border-leaf/30 bg-lime text-leaf",
     coral: "border-rose/40 bg-rose/10 text-coral",
     violet: "border-clay/35 bg-clay/10 text-clay",
@@ -151,7 +151,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-[4px] border px-2 py-0.5 text-[9.5px] font-extrabold uppercase leading-none tracking-[0.14em]",
+        "inline-flex items-center gap-1.5 rounded-[4px] border px-2 py-0.5 text-[12px] font-extrabold uppercase leading-none tracking-[0.14em]",
         tones[tone],
         className,
       )}
@@ -208,7 +208,7 @@ export function Avatar({
   return (
     <span
       className={cn(
-        "inline-flex items-center justify-center rounded-full border border-espresso/25 font-sans text-[10px] font-extrabold text-espresso",
+        "inline-flex items-center justify-center rounded-full border border-espresso/25 font-sans text-[12px] font-extrabold text-espresso",
         className,
       )}
       style={{ background: `linear-gradient(140deg, ${tone}, #F4F0EB)` }}
@@ -225,7 +225,7 @@ export function Avatar({
 
 export function Kbd({ children }: { children: ReactNode }) {
   return (
-    <kbd className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-[3px] border border-espresso/20 bg-espresso/[0.04] px-1.5 font-sans text-[10px] font-bold text-espresso/50">
+    <kbd className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-[3px] border border-espresso/20 bg-espresso/[0.04] px-1.5 font-sans text-[12px] font-bold text-secondary">
       {children}
     </kbd>
   );
@@ -246,9 +246,9 @@ export function RuleLabel({
 }) {
   return (
     <div className={cn("flex items-center gap-3", className)}>
-      {index ? <span className="folio text-[11px] text-clay">{index}</span> : null}
+      {index ? <span className="folio text-[12px] text-clay">{index}</span> : null}
       <span className="h-px flex-1 bg-espresso/15" aria-hidden="true" />
-      <span className="eyebrow text-espresso/45">{children}</span>
+      <span className="eyebrow text-secondary">{children}</span>
     </div>
   );
 }

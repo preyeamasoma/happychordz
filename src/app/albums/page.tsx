@@ -14,6 +14,7 @@ import {
   genres,
   getArtist,
 } from "@/lib/data";
+import { pluralize } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Albums",
@@ -57,9 +58,9 @@ export default function AlbumsPage() {
         description="Long players, short forms and midnight mixtapes. Every sleeve is drawn from the record inside — no stock imagery, no filler."
         accent="#CB7087"
         aside={
-          <div className="flex flex-wrap items-center gap-2 rounded-full border border-espresso/10 bg-espresso/[0.03] px-4 py-2 text-[11px] text-espresso/55">
+          <div className="flex flex-wrap items-center gap-2 rounded-full border border-espresso/10 bg-espresso/[0.03] px-4 py-2 text-[12px] text-secondary">
             <Disc3 className="h-3.5 w-3.5 text-rose" />
-            {albums.length} releases · {totalTracks} tracks · {totalMinutes} min
+            {pluralize(albums.length, "release")} · {pluralize(totalTracks, "track")} · {totalMinutes} min
           </div>
         }
       />
@@ -80,7 +81,7 @@ export default function AlbumsPage() {
             <h2 className="mt-3 font-display text-[clamp(40px,5.8vw,70px)] font-bold leading-[0.9] tracking-tightest text-cream">
               {featured.title}
             </h2>
-            <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-cream/45">
+            <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-secondary">
               <Link
                 href={`/artists/${featuredArtist.id}`}
                 className="font-medium text-cream/70 underline-offset-4 transition-colors hover:text-cream hover:underline"
@@ -92,12 +93,12 @@ export default function AlbumsPage() {
                 {featured.kind} · {featured.year}
               </span>
             </div>
-            <p className="mt-4 max-w-[480px] text-[13.5px] leading-relaxed text-cream/55">
+            <p className="mt-4 max-w-[480px] text-[13.5px] leading-relaxed text-secondary">
               {featured.blurb}
             </p>
-            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-cream/40">
+            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-secondary">
               <span className="flex items-center gap-1.5">
-                <Headphones className="h-3.5 w-3.5 text-cream/30" />
+                <Headphones className="h-3.5 w-3.5 text-secondary" />
                 {featuredTracks.length} tracks
               </span>
               <span className="h-3 w-px bg-cream/15" />
@@ -115,7 +116,7 @@ export default function AlbumsPage() {
               />
               <Link
                 href={`/albums/${featured.id}`}
-                className="group inline-flex items-center gap-1.5 px-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-cream/45 transition-colors hover:text-cream"
+                className="group inline-flex items-center gap-1.5 px-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-secondary transition-colors hover:text-cream"
               >
                 Open the sleeve
                 <ArrowUpRight className="h-3 w-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -136,12 +137,12 @@ export default function AlbumsPage() {
             >
               <CoverArt theme={featured.theme} title={featured.title} seed={featured.id} />
               <div className="absolute inset-0 bg-gradient-to-t from-ink-950/55 via-transparent to-transparent" />
-              <span className="absolute left-4 top-4 rounded-full border border-cream/20 bg-ink-950/45 px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.18em] text-cream/75 backdrop-blur-md">
+              <span className="absolute left-4 top-4 rounded-full border border-cream/20 bg-ink-950/45 px-2.5 py-1 text-[12px] font-semibold uppercase tracking-[0.18em] text-cream/75 backdrop-blur-md">
                 {featured.kind}
               </span>
-              <span className="absolute inset-x-4 bottom-4 flex items-center justify-between text-[9px] font-semibold uppercase tracking-[0.16em] text-cream/75">
+              <span className="absolute inset-x-4 bottom-4 flex items-center justify-between text-[12px] font-semibold uppercase tracking-[0.16em] text-cream/75">
                 <span>HC—{featured.id.slice(0, 4).toUpperCase()}</span>
-                <span className="rounded-full border border-cream/20 bg-ink-950/45 px-2 py-1 text-[8px] text-cream/60 backdrop-blur-md">
+                <span className="rounded-full border border-cream/20 bg-ink-950/45 px-2 py-1 text-[12px] text-secondary backdrop-blur-md">
                   {featured.year}
                 </span>
               </span>
@@ -214,9 +215,9 @@ export default function AlbumsPage() {
                 <p className="font-display text-[17px] font-semibold tracking-[-0.02em] text-espresso">
                   {genre.name}
                 </p>
-                <p className="mt-1 truncate text-[12px] text-espresso/50">{genre.blurb}</p>
+                <p className="mt-1 truncate text-[12px] text-secondary">{genre.blurb}</p>
               </div>
-              <div className="flex shrink-0 items-center gap-2 text-[11px] tabular-nums text-espresso/40">
+              <div className="flex shrink-0 items-center gap-2 text-[12px] tabular-nums text-secondary">
                 {genre.count}
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </div>
@@ -227,7 +228,7 @@ export default function AlbumsPage() {
 
       <section className="flex flex-col items-start justify-between gap-4 rounded-hero border border-espresso/10 bg-espresso/[0.03] p-5 sm:flex-row sm:items-center sm:p-6">
         <div>
-          <p className="eyebrow text-espresso/40">Looking for a sequence?</p>
+          <p className="eyebrow text-secondary">Looking for a sequence?</p>
           <p className="mt-1.5 font-display text-xl font-semibold tracking-[-0.03em] text-espresso">
             MoodMatch scores the catalogue around a feeling.
           </p>

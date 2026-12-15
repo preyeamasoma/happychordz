@@ -27,7 +27,7 @@ import {
   playlists,
   type Track,
 } from "@/lib/data";
-import { cn } from "@/lib/utils";
+import { cn, pluralize } from "@/lib/utils";
 
 type Tab = "liked" | "recents" | "following" | "saved";
 
@@ -99,17 +99,17 @@ export function LibraryView() {
               <div className="relative flex h-[76px] w-[76px] items-center justify-center rounded-full border border-cream/20 bg-gradient-to-br from-violet via-pink to-gold font-display text-2xl font-bold text-ink-950 sm:h-[92px] sm:w-[92px] sm:text-3xl">
                 AO
               </div>
-              <span className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full border border-ink bg-lime text-[10px] font-bold text-ink-950">
+              <span className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full border border-ink bg-lime text-[12px] font-bold text-ink-950">
                 24
               </span>
             </div>
             <div>
-              <p className="eyebrow text-cream/40">Your collection</p>
+              <p className="eyebrow text-secondary">Your collection</p>
               <h1 className="mt-2 font-display text-[34px] font-bold leading-none tracking-tightest text-cream sm:text-[44px]">
                 Ada&apos;s library.
               </h1>
-              <p className="mt-2 max-w-[430px] text-[12.5px] leading-relaxed text-cream/45">
-                {likedTracks.length} liked songs, {followedArtists.length} artists followed, {savedPlaylists.length} playlists saved. All of it yours.
+              <p className="mt-2 max-w-[430px] text-[12.5px] leading-relaxed text-secondary">
+                {pluralize(likedTracks.length, "liked song")}, {pluralize(followedArtists.length, "artist")} followed, {pluralize(savedPlaylists.length, "playlist")} saved. All of it yours.
               </p>
             </div>
           </div>
@@ -143,7 +143,7 @@ export function LibraryView() {
                   <p className="mt-2 font-display text-xl font-semibold tabular-nums text-cream">
                     {stat.value}
                   </p>
-                  <p className="text-[9px] uppercase tracking-[0.14em] text-cream/35">{stat.label}</p>
+                  <p className="text-[12px] uppercase tracking-[0.14em] text-secondary">{stat.label}</p>
                 </button>
               );
             })}
@@ -173,15 +173,15 @@ export function LibraryView() {
                   "inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-medium transition-colors",
                   tab === item.id
                     ? "bg-cream text-ink-950"
-                    : "text-cream/50 hover:bg-cream/[0.05] hover:text-cream",
+                    : "text-secondary hover:bg-cream/[0.05] hover:text-cream",
                 )}
               >
                 <Icon className="h-3.5 w-3.5" />
                 {item.label}
                 <span
                   className={cn(
-                    "tabular-nums text-[10px]",
-                    tab === item.id ? "text-ink-950/50" : "text-cream/25",
+                    "tabular-nums text-[12px]",
+                    tab === item.id ? "text-ink-950/75" : "text-secondary",
                   )}
                 >
                   {count}
@@ -209,15 +209,15 @@ export function LibraryView() {
             </div>
             <div className="space-y-4">
               <div className="rounded-panel border border-cream/[0.07] bg-cream/[0.02] p-4">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cream/30">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-secondary">
                   Your taste, lately
                 </p>
                 <div className="mt-3 space-y-2.5">
                   {topGenres.map(([genre, count]) => (
                     <div key={genre}>
-                      <div className="flex items-center justify-between text-[11px]">
+                      <div className="flex items-center justify-between text-[12px]">
                         <span className="text-cream/65">{genre}</span>
-                        <span className="tabular-nums text-cream/30">{count}</span>
+                        <span className="tabular-nums text-secondary">{count}</span>
                       </div>
                       <div className="mt-1 h-1 overflow-hidden rounded-full bg-cream/10">
                         <div
@@ -231,7 +231,7 @@ export function LibraryView() {
               </div>
 
               <div className="rounded-panel border border-cream/[0.07] bg-cream/[0.02] p-4">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cream/30">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-secondary">
                   Most played artists
                 </p>
                 <div className="mt-3 space-y-1">
@@ -248,7 +248,7 @@ export function LibraryView() {
                         <span className="min-w-0 flex-1 truncate text-[12.5px] text-cream/75 group-hover:text-cream">
                           {artist.name}
                         </span>
-                        <ArrowUpRight className="h-3 w-3 text-cream/25" />
+                        <ArrowUpRight className="h-3 w-3 text-secondary" />
                       </Link>
                     ) : null,
                   )}
@@ -260,11 +260,11 @@ export function LibraryView() {
                 className="group flex items-center justify-between gap-3 rounded-panel border border-violet/25 bg-violet/[0.08] p-4 transition-colors hover:bg-violet/[0.14]"
               >
                 <div>
-                  <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-violet">
+                  <p className="flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-violet">
                     <Sparkles className="h-3 w-3" />
                     Need a new lane?
                   </p>
-                  <p className="mt-1 text-[11.5px] text-cream/40">Let MoodMatch read the room.</p>
+                  <p className="mt-1 text-[12px] text-secondary">Let MoodMatch read the room.</p>
                 </div>
                 <ArrowUpRight className="h-4 w-4 text-violet transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </Link>
@@ -287,13 +287,13 @@ export function LibraryView() {
               <TrackList list={recentTracks} showAlbum />
             </div>
             <div className="rounded-panel border border-cream/[0.07] bg-cream/[0.02] p-4">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cream/30">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-secondary">
                 Your week
               </p>
               <p className="mt-2 font-display text-3xl font-semibold tracking-tightest text-cream">
                 {recentTracks.length} plays
               </p>
-              <p className="mt-1 text-[11.5px] leading-relaxed text-cream/40">
+              <p className="mt-1 text-[12px] leading-relaxed text-secondary">
                 {topGenres[0]?.[0] ?? "Eclectic"} is your most-played sound right now. Keep going.
               </p>
               <div className="mt-4 grid grid-cols-2 gap-2">
@@ -302,7 +302,7 @@ export function LibraryView() {
                     <Link
                       key={artist.id}
                       href={`/artists/${artist.id}`}
-                      className="rounded-xl border border-cream/[0.07] px-2.5 py-2 text-[11px] text-cream/55 transition-colors hover:border-cream/20 hover:text-cream"
+                      className="rounded-xl border border-cream/[0.07] px-2.5 py-2 text-[12px] text-secondary transition-colors hover:border-cream/20 hover:text-cream"
                     >
                       {artist.name}
                     </Link>
@@ -362,23 +362,23 @@ export function LibraryView() {
 
       <section className="grid gap-6 rounded-hero border border-cream/[0.08] bg-ink-950/40 p-5 sm:grid-cols-3 sm:p-6">
         <div>
-          <p className="eyebrow text-cream/30">Your number</p>
+          <p className="eyebrow text-secondary">Your number</p>
           <p className="mt-2 font-display text-4xl font-semibold tabular-nums tracking-tightest text-cream">
             {formatCount(liked.length * 37 + recents.length * 11)}
           </p>
-          <p className="mt-1 text-[11px] text-cream/35">minutes listened this month</p>
+          <p className="mt-1 text-[12px] text-secondary">minutes listened this month</p>
         </div>
         <div className="sm:col-span-2 sm:border-l sm:border-cream/[0.07] sm:pl-6">
-          <p className="eyebrow text-cream/30">Top of your orbit</p>
+          <p className="eyebrow text-secondary">Top of your orbit</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {topArtists.map((artist) =>
               artist ? (
                 <Link
                   key={artist.id}
                   href={`/artists/${artist.id}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-cream/10 bg-cream/[0.03] py-1 pl-1 pr-3 text-[11.5px] text-cream/60 transition-colors hover:border-cream/25 hover:text-cream"
+                  className="inline-flex items-center gap-2 rounded-full border border-cream/10 bg-cream/[0.03] py-1 pl-1 pr-3 text-[12px] text-secondary transition-colors hover:border-cream/25 hover:text-cream"
                 >
-                  <Avatar name={artist.name} tone={artist.accent} className="h-6 w-6 text-[8px]" />
+                  <Avatar name={artist.name} tone={artist.accent} className="h-6 w-6 text-[12px]" />
                   {artist.name}
                 </Link>
               ) : null,
@@ -408,9 +408,9 @@ function EmptyState({
 }) {
   return (
     <div className="rounded-hero border border-cream/10 bg-ink-950/40 px-6 py-14 text-center">
-      <p className="eyebrow text-cream/30">Nothing here yet</p>
+      <p className="eyebrow text-secondary">Nothing here yet</p>
       <h2 className="mt-3 font-display text-2xl font-semibold tracking-tightest text-cream">{title}</h2>
-      <p className="mx-auto mt-2 max-w-sm text-[13px] leading-relaxed text-cream/45">{copy}</p>
+      <p className="mx-auto mt-2 max-w-sm text-[13px] leading-relaxed text-secondary">{copy}</p>
       <Link
         href={href}
         className="mt-6 inline-flex h-10 items-center gap-2 rounded-full bg-cream px-4 text-sm font-semibold text-ink-950 transition-colors hover:bg-lime"

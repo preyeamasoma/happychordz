@@ -43,7 +43,7 @@ export default function PlaylistsPage() {
         description="Not an algorithm guessing. A person, a feeling, and a stack of records that belong together."
         accent="#FF6B9D"
         aside={
-          <div className="flex items-center gap-2 rounded-full border border-cream/10 bg-cream/[0.03] px-4 py-2 text-[11px] text-cream/45">
+          <div className="flex items-center gap-2 rounded-full border border-cream/10 bg-cream/[0.03] px-4 py-2 text-[12px] text-secondary">
             <ListMusic className="h-3.5 w-3.5 text-pink" />
             {playlists.length} mixes · updated weekly
           </div>
@@ -66,7 +66,7 @@ export default function PlaylistsPage() {
                 <CoverArt theme={feature.theme} title={feature.title} seed={feature.id} />
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-ink-950/50 via-transparent to-transparent" />
-              <span className="absolute left-4 top-4 rounded-full border border-cream/20 bg-ink-950/45 px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.18em] text-cream/75 backdrop-blur-md">
+              <span className="absolute left-4 top-4 rounded-full border border-cream/20 bg-ink-950/45 px-2.5 py-1 text-[12px] font-semibold uppercase tracking-[0.18em] text-cream/75 backdrop-blur-md">
                 {feature.tag}
               </span>
             </div>
@@ -81,10 +81,10 @@ export default function PlaylistsPage() {
             <h2 className="mt-3 font-display text-[clamp(38px,5.6vw,66px)] font-bold leading-[0.92] tracking-tightest text-cream">
               {feature.title}
             </h2>
-            <p className="mt-4 max-w-[480px] text-[13.5px] leading-relaxed text-cream/55">
+            <p className="mt-4 max-w-[480px] text-[13.5px] leading-relaxed text-secondary">
               {feature.subtitle} Curated by {feature.curator}.
             </p>
-            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-cream/40">
+            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-secondary">
               <span>{featureTracks.length} tracks</span>
               <span className="h-3 w-px bg-cream/15" />
               <span>{totalRuntime(featureTracks)}</span>
@@ -102,7 +102,7 @@ export default function PlaylistsPage() {
               <SavePlaylistButton playlistId={feature.id} variant="cream" />
               <Link
                 href={`/playlists/${feature.id}`}
-                className="inline-flex h-11 items-center gap-1.5 px-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-cream/45 transition-colors hover:text-cream"
+                className="inline-flex h-11 items-center gap-1.5 px-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-secondary transition-colors hover:text-cream"
               >
                 Open tracklist
                 <ArrowUpRight className="h-3 w-3" />
@@ -110,17 +110,17 @@ export default function PlaylistsPage() {
             </div>
             {opener ? (
               <div className="mt-7 flex items-center gap-3 border-t border-cream/10 pt-4">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-cream/[0.06] text-cream/50">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-cream/[0.06] text-secondary">
                   <Play className="h-3 w-3 translate-x-[1px]" fill="currentColor" strokeWidth={0} />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[9px] uppercase tracking-[0.16em] text-cream/25">Starts with</p>
+                  <p className="text-[12px] uppercase tracking-[0.16em] text-secondary">Starts with</p>
                   <p className="truncate text-[12.5px] text-cream/70">
                     {opener.title}
-                    <span className="text-cream/30"> · track 01</span>
+                    <span className="text-secondary"> · track 01</span>
                   </p>
                 </div>
-                <span className="ml-auto shrink-0 text-[10px] tabular-nums text-cream/25">
+                <span className="ml-auto shrink-0 text-[12px] tabular-nums text-secondary">
                   {opener.year}
                 </span>
               </div>
@@ -200,7 +200,7 @@ export default function PlaylistsPage() {
           <h2 className="mx-auto mt-3 max-w-lg font-display text-[28px] font-semibold leading-tight tracking-tightest text-cream sm:text-[36px]">
             Want a mix built around your strange, specific taste?
           </h2>
-          <p className="mx-auto mt-3 max-w-md text-[13px] leading-relaxed text-cream/45">
+          <p className="mx-auto mt-3 max-w-md text-[13px] leading-relaxed text-secondary">
             MoodMatch scores every track against the feeling you pick, then hands you a running
             order. No black box.
           </p>

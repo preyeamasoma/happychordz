@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { CoverArt } from "@/components/art/CoverArt";
 import type { Genre, Mood } from "@/lib/data";
-import { cn } from "@/lib/utils";
+import { cn, pluralize } from "@/lib/utils";
 
 export function GenreCard({
   genre,
@@ -50,11 +50,11 @@ export function GenreCard({
           >
             {genre.name}
           </h3>
-          <p className="mt-1.5 max-w-[70%] text-[13px] leading-snug text-cream/55">
+          <p className="mt-1.5 max-w-[70%] text-[13px] leading-snug text-secondary">
             {genre.blurb}
           </p>
-          <p className="mt-3 text-[10px] font-medium uppercase tracking-[0.16em] text-cream/35">
-            {genre.count} releases
+          <p className="mt-3 text-[12px] font-medium uppercase tracking-[0.16em] text-secondary">
+            {pluralize(genre.count, "release")}
           </p>
         </div>
       </div>
@@ -91,7 +91,7 @@ export function MoodTile({ mood, className }: { mood: Mood; className?: string }
           style={{ backgroundColor: mood.accent }}
           aria-hidden="true"
         />
-        <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-cream/45">
+        <span className="text-[12px] font-medium uppercase tracking-[0.18em] text-secondary">
           {mood.energy} energy
         </span>
       </div>
@@ -99,8 +99,8 @@ export function MoodTile({ mood, className }: { mood: Mood; className?: string }
         <h3 className="font-display text-[26px] font-semibold leading-none tracking-[-0.04em] text-cream">
           {mood.name}
         </h3>
-        <p className="mt-2 max-w-[62%] text-[13px] leading-snug text-cream/55">{mood.blurb}</p>
-        <span className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-cream/70 transition-colors group-hover:text-leaf">
+        <p className="mt-2 max-w-[62%] text-[13px] leading-snug text-secondary">{mood.blurb}</p>
+        <span className="mt-4 inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-cream/70 transition-colors group-hover:text-leaf">
           Start a mix
           <ArrowUpRight className="h-3 w-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </span>

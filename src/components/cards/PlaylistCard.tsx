@@ -58,7 +58,7 @@ export function PlaylistCard({
         >
           {playlist.title}
         </Link>
-        <p className="mt-1 truncate text-[13px] text-cream/45">
+        <p className="mt-1 truncate text-[13px] text-secondary">
           {playlist.curator} · {formatCount(playlist.saves)} saves
         </p>
       </div>
@@ -87,7 +87,7 @@ export function PlaylistTile({
       </div>
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-semibold text-cream">{playlist.title}</p>
-        <p className="mt-0.5 truncate text-xs text-cream/45">
+        <p className="mt-0.5 truncate text-xs text-secondary">
           {tracks.length} tracks · {playlist.curator}
         </p>
       </div>

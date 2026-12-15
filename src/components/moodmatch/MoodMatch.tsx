@@ -128,7 +128,7 @@ export function MoodMatch({ initialMood }: { initialMood?: string }) {
         <div className="pointer-events-none absolute inset-0 grain opacity-[0.12] mix-blend-overlay" />
         <div className="relative flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="eyebrow flex items-center gap-2 text-cream/40">
+            <p className="eyebrow flex items-center gap-2 text-secondary">
               <Sparkles className="h-3 w-3 text-violet" />
               MoodMatch beta
             </p>
@@ -137,14 +137,14 @@ export function MoodMatch({ initialMood }: { initialMood?: string }) {
               <br />
               <span className="text-gradient">it should feel.</span>
             </h1>
-            <p className="mt-4 max-w-[500px] text-[13.5px] leading-relaxed text-cream/50">
+            <p className="mt-4 max-w-[500px] text-[13.5px] leading-relaxed text-secondary">
               Pick up to three moods. Set the energy. MoodMatch scores every track against your
               answers and hands you a sequencer, not a slot machine.
             </p>
           </div>
           <Link
             href="/explore"
-            className="group inline-flex shrink-0 items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-cream/40 transition-colors hover:text-cream"
+            className="group inline-flex shrink-0 items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.16em] text-secondary transition-colors hover:text-cream"
           >
             Or browse the catalogue
             <ArrowUpRight className="h-3 w-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -157,12 +157,12 @@ export function MoodMatch({ initialMood }: { initialMood?: string }) {
           <section className="rounded-panel border border-cream/[0.08] bg-cream/[0.02] p-4 sm:p-5">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cream/30">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-secondary">
                   01 — The feeling
                 </p>
-                <p className="mt-1 text-[13px] text-cream/60">Choose up to three.</p>
+                <p className="mt-1 text-[13px] text-secondary">Choose up to three.</p>
               </div>
-              <span className="text-[10px] tabular-nums text-cream/25">{selected.length}/3</span>
+              <span className="text-[12px] tabular-nums text-secondary">{selected.length}/3</span>
             </div>
 
             <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -199,7 +199,7 @@ export function MoodMatch({ initialMood }: { initialMood?: string }) {
                     <p className="relative font-display text-[14px] font-semibold leading-tight tracking-[-0.02em] text-cream">
                       {mood.name}
                     </p>
-                    <p className="relative mt-1 text-[10px] uppercase tracking-[0.12em] text-cream/30">
+                    <p className="relative mt-1 text-[12px] uppercase tracking-[0.12em] text-secondary">
                       {mood.energy} energy
                     </p>
                   </button>
@@ -209,7 +209,7 @@ export function MoodMatch({ initialMood }: { initialMood?: string }) {
           </section>
 
           <section className="rounded-panel border border-cream/[0.08] bg-cream/[0.02] p-4 sm:p-5">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cream/30">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-secondary">
               02 — The energy
             </p>
             <div className="mt-3 grid gap-2 sm:grid-cols-3">
@@ -237,7 +237,7 @@ export function MoodMatch({ initialMood }: { initialMood?: string }) {
                       <Zap className="h-3 w-3" />
                       {option.label}
                     </span>
-                    <span className="mt-1 block text-[10.5px] leading-snug text-cream/35">
+                    <span className="mt-1 block text-[12px] leading-snug text-secondary">
                       {option.copy}
                     </span>
                   </button>
@@ -256,10 +256,10 @@ export function MoodMatch({ initialMood }: { initialMood?: string }) {
                       onClick={() => setContext(item.id)}
                       aria-pressed={context === item.id}
                       className={cn(
-                        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[10.5px] transition-colors",
+                        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[12px] transition-colors",
                         context === item.id
                           ? "border-cream/40 bg-cream text-ink-950"
-                          : "border-cream/10 text-cream/45 hover:text-cream",
+                          : "border-cream/10 text-secondary hover:text-cream",
                       )}
                     >
                       <Icon className="h-3 w-3" />
@@ -273,10 +273,10 @@ export function MoodMatch({ initialMood }: { initialMood?: string }) {
                 onClick={() => setFreshEars((prev) => !prev)}
                 aria-pressed={freshEars}
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[10.5px] transition-colors",
+                  "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[12px] transition-colors",
                   freshEars
                     ? "border-aqua/35 bg-aqua/10 text-aqua"
-                    : "border-cream/10 text-cream/45 hover:text-cream",
+                    : "border-cream/10 text-secondary hover:text-cream",
                 )}
               >
                 <CircleSlash2 className="h-3 w-3" />
@@ -286,7 +286,7 @@ export function MoodMatch({ initialMood }: { initialMood?: string }) {
           </section>
 
           <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-            <p className="text-[11px] text-cream/30">
+            <p className="text-[12px] text-secondary">
               {chosen.length
                 ? `Scoring ${tracks.length} tracks against ${chosen.map((mood) => mood.name).join(", ")}.`
                 : "Pick a mood to wake the match engine."}
@@ -294,7 +294,7 @@ export function MoodMatch({ initialMood }: { initialMood?: string }) {
             <button
               type="button"
               onClick={reset}
-              className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-cream/35 transition-colors hover:text-cream"
+              className="inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-secondary transition-colors hover:text-cream"
             >
               <RotateCcw className="h-3 w-3" />
               Reset
@@ -313,14 +313,14 @@ export function MoodMatch({ initialMood }: { initialMood?: string }) {
             <div className="relative p-5 sm:p-6">
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <p className="flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-cream/35">
+                  <p className="flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.18em] text-secondary">
                     <Sparkles className="h-3 w-3" />
                     Your match
                   </p>
                   <h2 className="mt-2 font-display text-[26px] font-semibold leading-[1.02] tracking-[-0.04em] text-cream">
                     {mixTitle}
                   </h2>
-                  <p className="mt-1.5 text-[11px] text-cream/40">
+                  <p className="mt-1.5 text-[12px] text-secondary">
                     {list.length ? `${list.length} tracks · ${match}% fit` : "No tracks scored yet"}
                   </p>
                 </div>
@@ -339,7 +339,7 @@ export function MoodMatch({ initialMood }: { initialMood?: string }) {
                   <p className="font-display text-[15px] font-semibold text-cream/70">
                     The room is quiet.
                   </p>
-                  <p className="mx-auto mt-1.5 max-w-[260px] text-[11.5px] leading-relaxed text-cream/35">
+                  <p className="mx-auto mt-1.5 max-w-[260px] text-[12px] leading-relaxed text-secondary">
                     Choose a mood — or three — and this panel turns into a running order.
                   </p>
                 </div>
@@ -356,7 +356,7 @@ export function MoodMatch({ initialMood }: { initialMood?: string }) {
                       playingLabel="Pause my mix"
                       className="flex-1 sm:flex-none"
                     />
-                    <span className="flex items-center gap-1 rounded-full border border-cream/10 px-2.5 py-1.5 text-[9px] uppercase tracking-[0.14em] text-cream/35">
+                    <span className="flex items-center gap-1 rounded-full border border-cream/10 px-2.5 py-1.5 text-[12px] uppercase tracking-[0.14em] text-secondary">
                       {energy} · {context}
                     </span>
                   </div>
@@ -365,7 +365,7 @@ export function MoodMatch({ initialMood }: { initialMood?: string }) {
                     {chosen.map((mood) => (
                       <span
                         key={mood.id}
-                        className="rounded-full border px-2.5 py-1 text-[10px]"
+                        className="rounded-full border px-2.5 py-1 text-[12px]"
                         style={{
                           borderColor: `${mood.accent}44`,
                           backgroundColor: `${mood.accent}14`,
@@ -381,7 +381,7 @@ export function MoodMatch({ initialMood }: { initialMood?: string }) {
             </div>
 
             <div className="relative flex items-center justify-between border-t border-cream/[0.08] px-5 py-3">
-              <p className="text-[9px] uppercase tracking-[0.16em] text-cream/25">
+              <p className="text-[12px] uppercase tracking-[0.16em] text-secondary">
                 Re-scores instantly
               </p>
               <button
@@ -395,7 +395,7 @@ export function MoodMatch({ initialMood }: { initialMood?: string }) {
                     accent: "aqua",
                   });
                 }}
-                className="text-[9px] font-semibold uppercase tracking-[0.14em] text-cream/40 transition-colors hover:text-cream"
+                className="text-[12px] font-semibold uppercase tracking-[0.14em] text-secondary transition-colors hover:text-cream"
               >
                 Shift the room
               </button>
@@ -404,7 +404,7 @@ export function MoodMatch({ initialMood }: { initialMood?: string }) {
 
           <div className="mt-3 flex items-start gap-2 px-1">
             <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-cream/20" />
-            <p className="text-[10.5px] leading-relaxed text-cream/30">
+            <p className="text-[12px] leading-relaxed text-secondary">
               Scored from mood tags, energy and genre, with a small popularity nudge. Every
               choice is visible above — nothing hidden.
             </p>
@@ -416,16 +416,16 @@ export function MoodMatch({ initialMood }: { initialMood?: string }) {
         <section className="rounded-panel border border-cream/[0.07] bg-cream/[0.02] p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cream/30">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-secondary">
                 Why these tracks
               </p>
-              <p className="mt-1 text-[12px] text-cream/50">
+              <p className="mt-1 text-[12px] text-secondary">
                 Every result below hit at least one of your moods. The tags show the overlap.
               </p>
             </div>
             <Link
               href="/library"
-              className="group inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-cream/35 transition-colors hover:text-cream"
+              className="group inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-secondary transition-colors hover:text-cream"
             >
               Save what you like
               <ArrowUpRight className="h-3 w-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -446,14 +446,14 @@ export function MoodMatch({ initialMood }: { initialMood?: string }) {
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[12px] font-semibold text-cream">{track.title}</p>
-                    <p className="truncate text-[10.5px] text-cream/35">{artist?.name}</p>
+                    <p className="truncate text-[12px] text-secondary">{artist?.name}</p>
                   </div>
                   <div className="flex shrink-0 flex-wrap justify-end gap-1">
                     {hits.slice(0, 2).map((mood) => (
                       <span
                         key={mood.id}
-                        className="rounded-full px-1.5 py-0.5 text-[8px] font-semibold uppercase tracking-[0.08em]"
-                        style={{ backgroundColor: `${mood.accent}18`, color: mood.accent }}
+                        className="rounded-full px-1.5 py-0.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-primary"
+                        style={{ backgroundColor: `${mood.accent}22` }}
                       >
                         {mood.name.split(" ")[0]}
                       </span>

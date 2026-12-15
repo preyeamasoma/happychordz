@@ -9,7 +9,7 @@ export default function Loading() {
     >
       <div className="relative flex h-16 w-16 items-center justify-center">
         <span className="absolute inset-0 rounded-full bg-lime/15 blur-2xl" aria-hidden="true" />
-        <span className="relative flex h-11 w-11 items-center justify-center rounded-[13px] bg-lime text-ink-950 shadow-[0_8px_24px_-10px_rgba(196,243,107,0.8)]">
+        <span className="relative flex h-11 w-11 items-center justify-center rounded-[13px] bg-lime text-espresso shadow-[0_8px_24px_-10px_rgba(196,243,107,0.8)]">
           <WaveMark className="h-[18px] animate-pulse" />
         </span>
       </div>
@@ -25,7 +25,7 @@ export default function Loading() {
           />
         ))}
       </div>
-      <p className="eyebrow text-cream/35">Tuning the room</p>
+      <p className="eyebrow text-secondary">Tuning the room</p>
       <span className="sr-only">Loading Happychordz</span>
     </div>
   );

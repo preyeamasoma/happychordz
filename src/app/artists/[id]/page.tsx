@@ -27,6 +27,7 @@ import {
   relatedArtists,
   rooms,
 } from "@/lib/data";
+import { pluralize } from "@/lib/utils";
 
 export async function generateStaticParams() {
   return artists.map((artist) => ({ id: artist.id }));
@@ -66,7 +67,7 @@ export default async function ArtistDetailPage({
     <div>
       <Link
         href="/artists"
-        className="mb-7 inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-cream/35 transition-colors hover:text-cream"
+        className="mb-7 inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.16em] text-secondary transition-colors hover:text-cream"
       >
         <ArrowLeft className="h-3 w-3" />
         All artists
@@ -98,13 +99,13 @@ export default async function ArtistDetailPage({
                 <CoverArt theme={artist.theme} title={artist.name} seed={artist.id} portrait />
               </div>
             </div>
-            <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full border border-cream/20 bg-ink-950/80 px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.18em] text-cream/65 backdrop-blur-md">
+            <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full border border-cream/20 bg-ink-950/80 px-2.5 py-1 text-[12px] font-semibold uppercase tracking-[0.18em] text-cream/65 backdrop-blur-md">
               {formatCount(artist.monthlyListeners)} listeners
             </span>
           </div>
 
           <div className="min-w-0 flex-1">
-            <p className="flex items-center justify-center gap-1.5 text-[10px] uppercase tracking-[0.2em] text-cream/40 md:justify-start">
+            <p className="flex items-center justify-center gap-1.5 text-[12px] uppercase tracking-[0.2em] text-secondary md:justify-start">
               <MapPin className="h-3 w-3" />
               {artist.origin}
             </p>
@@ -114,8 +115,8 @@ export default async function ArtistDetailPage({
                 <BadgeCheck className="h-7 w-7 text-aqua sm:h-8 sm:w-8" strokeWidth={2.2} />
               ) : null}
             </h1>
-            <p className="mt-2 text-[12px] text-cream/40">@{artist.handle}</p>
-            <p className="mt-4 max-w-[520px] text-[13.5px] leading-relaxed text-cream/55">
+            <p className="mt-2 text-[12px] text-secondary">@{artist.handle}</p>
+            <p className="mt-4 max-w-[520px] text-[13.5px] leading-relaxed text-secondary">
               {artist.tagline}
             </p>
 
@@ -123,7 +124,7 @@ export default async function ArtistDetailPage({
               {artist.genres.map((genre) => (
                 <span
                   key={genre}
-                  className="rounded-full border border-cream/12 bg-cream/[0.03] px-2.5 py-1 text-[10px] text-cream/55"
+                  className="rounded-full border border-cream/12 bg-cream/[0.03] px-2.5 py-1 text-[12px] text-secondary"
                 >
                   {genre}
                 </span>
@@ -150,17 +151,17 @@ export default async function ArtistDetailPage({
               ) : null}
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] text-cream/40 md:justify-start">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[12px] text-secondary md:justify-start">
               <span className="flex items-center gap-1.5">
-                <Headphones className="h-3.5 w-3.5 text-cream/30" />
+                <Headphones className="h-3.5 w-3.5 text-secondary" />
                 {formatCount(artist.monthlyListeners)} monthly
               </span>
               <span className="h-3 w-px bg-cream/15" />
               <span>{formatCount(artist.followers)} followers</span>
               <span className="h-3 w-px bg-cream/15" />
-              <span>{allTracks.length} tracks</span>
+              <span>{pluralize(allTracks.length, "track")}</span>
               <span className="h-3 w-px bg-cream/15" />
-              <span>{releases.length} releases</span>
+              <span>{pluralize(releases.length, "release")}</span>
             </div>
           </div>
         </div>
@@ -195,42 +196,42 @@ export default async function ArtistDetailPage({
 
         <aside className="space-y-4">
           <div className="rounded-panel border border-cream/[0.07] bg-cream/[0.02] p-4">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cream/30">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-secondary">
               The story
             </p>
-            <p className="mt-2 text-[12.5px] leading-relaxed text-cream/55">{artist.bio}</p>
+            <p className="mt-2 text-[12.5px] leading-relaxed text-secondary">{artist.bio}</p>
           </div>
 
           <div className="rounded-panel border border-cream/[0.07] bg-cream/[0.02] p-4">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cream/30">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-secondary">
               At a glance
             </p>
-            <dl className="mt-2 space-y-1.5 text-[11.5px]">
+            <dl className="mt-2 space-y-1.5 text-[12px]">
               <div className="flex justify-between gap-3">
-                <dt className="text-cream/35">Based in</dt>
+                <dt className="text-secondary">Based in</dt>
                 <dd className="text-right text-cream/65">{artist.origin}</dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-cream/35">First sound</dt>
+                <dt className="text-secondary">First sound</dt>
                 <dd className="text-right text-cream/65">{artist.genres[0]}</dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-cream/35">Verified</dt>
+                <dt className="text-secondary">Verified</dt>
                 <dd className="text-right text-cream/65">{artist.verified ? "Yes" : "Independent"}</dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-cream/35">Sleeves</dt>
+                <dt className="text-secondary">Sleeves</dt>
                 <dd className="text-right text-cream/65">Generative</dd>
               </div>
             </dl>
           </div>
 
           <div className="rounded-panel border border-lime/20 bg-lime/[0.06] p-4">
-            <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-leaf">
+            <p className="flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.16em] text-leaf">
               <TrendingUp className="h-3 w-3" />
               Rising
             </p>
-            <p className="mt-1.5 text-[12px] leading-relaxed text-cream/55">
+            <p className="mt-1.5 text-[12px] leading-relaxed text-secondary">
               {artist.name.split(" ")[0]} is up{" "}
               <span className="font-semibold text-cream">
                 {(artist.monthlyListeners % 37) + 12}%
@@ -271,7 +272,7 @@ export default async function ArtistDetailPage({
       </section>
 
       <div className="mt-10 flex flex-col items-start justify-between gap-3 rounded-2xl border border-cream/[0.07] bg-cream/[0.02] px-4 py-3 sm:flex-row sm:items-center">
-        <p className="text-[11px] text-cream/35">
+        <p className="text-[12px] text-secondary">
           All artwork is generated from {artist.name.split(" ")[0]}&apos;s sound signature.
         </p>
         <ShareButton path={`/artists/${artist.id}`} label="Share profile" />

@@ -186,7 +186,7 @@ export function RoomView({ roomId }: { roomId: string }) {
     <div>
       <Link
         href="/social"
-        className="mb-5 inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-espresso/40 transition-colors hover:text-espresso"
+        className="mb-5 inline-flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.18em] text-secondary transition-colors hover:text-espresso"
       >
         <ArrowLeft className="h-3 w-3" />
         All booths
@@ -211,21 +211,21 @@ export function RoomView({ roomId }: { roomId: string }) {
                 </span>
                 {room.isLive ? "Live" : "Replay"}
               </span>
-              <span className="rounded-[3px] border border-paper/25 px-2 py-1 text-[8.5px] font-extrabold uppercase tracking-[0.16em] text-paper/60">
+              <span className="rounded-[3px] border border-paper/25 px-2 py-1 text-[12px] font-extrabold uppercase tracking-[0.16em] text-paper/75">
                 {room.genre.replace("-", " ")}
               </span>
               {room.visibility === "private" ? (
-                <span className="inline-flex items-center gap-1 rounded-[3px] border border-clay/50 px-2 py-1 text-[8.5px] font-extrabold uppercase tracking-[0.16em] text-clay">
+                <span className="inline-flex items-center gap-1 rounded-[3px] border border-clay/50 px-2 py-1 text-[12px] font-extrabold uppercase tracking-[0.16em] text-clay">
                   <Lock className="h-2.5 w-2.5" />
                   Invite only
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 rounded-[3px] border border-paper/20 px-2 py-1 text-[8.5px] font-extrabold uppercase tracking-[0.16em] text-paper/45">
+                <span className="inline-flex items-center gap-1 rounded-[3px] border border-paper/20 px-2 py-1 text-[12px] font-extrabold uppercase tracking-[0.16em] text-paper/75">
                   <Radio className="h-2.5 w-2.5" />
                   Public booth
                 </span>
               )}
-              <span className="folio text-[11px] text-paper/30">
+              <span className="folio text-[12px] text-paper/75">
                 Room {String(rooms.findIndex((r) => r.id === room.id) + 1).padStart(2, "0")} /{" "}
                 {String(rooms.length).padStart(2, "0")}
               </span>
@@ -235,13 +235,13 @@ export function RoomView({ roomId }: { roomId: string }) {
               {room.name}
             </h1>
 
-            <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-paper/45">
+            <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-paper/75">
               hosted by{" "}
               <Link
                 href={`/artists/${host.id}`}
                 className="inline-flex items-center gap-1.5 font-bold text-paper/80 underline decoration-paper/25 underline-offset-4 hover:text-lime"
               >
-                <Avatar name={host.name} tone={host.accent} className="h-5 w-5 border-paper/50 text-[8px]" />
+                <Avatar name={host.name} tone={host.accent} className="h-5 w-5 border-paper/50 text-[12px]" />
                 {host.name}
               </Link>
               <span className="h-1 w-1 rounded-full bg-paper/25" />
@@ -250,7 +250,7 @@ export function RoomView({ roomId }: { roomId: string }) {
               started {isoTime(Date.parse(room.startedAt))}
             </p>
 
-            <p className="mt-4 max-w-[520px] text-[13px] leading-relaxed text-paper/55">
+            <p className="mt-4 max-w-[520px] text-[13px] leading-relaxed text-paper/75">
               {room.description}
             </p>
 
@@ -287,7 +287,7 @@ export function RoomView({ roomId }: { roomId: string }) {
               <ShareButton
                 path={`/social/${room.id}`}
                 label="Invite"
-                className="h-10 rounded-[6px] border-paper/25 px-4 text-paper/60 hover:border-paper/55 hover:text-paper"
+                className="h-10 rounded-[6px] border-paper/25 px-4 text-paper/75 hover:border-paper/55 hover:text-paper"
               />
             </div>
 
@@ -300,9 +300,9 @@ export function RoomView({ roomId }: { roomId: string }) {
                 <p className="truncate text-[12px] font-bold text-paper">
                   {currentTrack?.title ?? "The booth is quiet"}
                 </p>
-                <p className="truncate text-[10px] text-paper/40">
+                <p className="truncate text-[12px] text-paper/75">
                   {nowArtist?.name ?? "—"} · shared clock{" "}
-                  <span className="tabular-nums text-paper/60">
+                  <span className="tabular-nums text-paper/75">
                     {formatClock(currentPositionMs)} / {formatClock(currentDuration)}
                   </span>
                 </p>
@@ -343,16 +343,16 @@ export function RoomView({ roomId }: { roomId: string }) {
                       key={person.id}
                       name={person.name}
                       tone={person.tone}
-                      className="h-7 w-7 border-2 border-espresso-950 text-[8px]"
+                      className="h-7 w-7 border-2 border-espresso-950 text-[12px]"
                     />
                   ))}
                 </div>
-                <span className="rounded-[3px] border border-paper/25 bg-black/50 px-2 py-1 text-[8px] font-extrabold uppercase tracking-[0.14em] text-paper/75">
+                <span className="rounded-[3px] border border-paper/25 bg-black/50 px-2 py-1 text-[12px] font-extrabold uppercase tracking-[0.14em] text-paper/75">
                   {formatCount(listenerCount)} in
                 </span>
               </div>
             </div>
-            <div className="mt-3 flex items-center justify-between text-[9px] uppercase tracking-[0.16em] text-paper/30">
+            <div className="mt-3 flex items-center justify-between text-[12px] uppercase tracking-[0.16em] text-paper/75">
               <span>Booth artwork · {host.origin}</span>
               <span className="folio">{formatCount(listenerCount)}</span>
             </div>
@@ -361,12 +361,12 @@ export function RoomView({ roomId }: { roomId: string }) {
 
         {/* Sync banner --------------------------------------------- */}
         <div className="relative mt-7 border-y border-paper/15 py-2.5">
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[9.5px] font-bold uppercase tracking-[0.14em] text-paper/40">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[12px] font-bold uppercase tracking-[0.14em] text-paper/75">
             <span className="inline-flex items-center gap-1.5">
               <Clock3 className="h-3 w-3 text-lime" />
               {transport.kind === "local" ? "Cross-tab booth" : "Realtime booth"}
             </span>
-            <span className="inline-flex items-center gap-1.5 text-paper/55">
+            <span className="inline-flex items-center gap-1.5 text-paper/75">
               <span
                 className={cn(
                   "h-1.5 w-1.5 rounded-full",
@@ -379,7 +379,7 @@ export function RoomView({ roomId }: { roomId: string }) {
               drift tolerance {Math.round(250)}ms · position computed from the clock
             </span>
           </div>
-          <p className="mt-1.5 text-[10px] leading-relaxed text-paper/30">{transport.note}</p>
+          <p className="mt-1.5 text-[12px] leading-relaxed text-paper/75">{transport.note}</p>
         </div>
 
         <div className="relative mt-6 grid gap-5 xl:grid-cols-[1.32fr_0.68fr] xl:items-start">
@@ -388,8 +388,8 @@ export function RoomView({ roomId }: { roomId: string }) {
             {/* Transport */}
             <section className="surface-raised rounded-[8px] p-4 sm:p-5">
               <div className="flex items-center justify-between">
-                <p className="eyebrow text-[8.5px] text-paper/40">On the platter</p>
-                <span className="inline-flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-rose">
+                <p className="eyebrow text-[12px] text-paper/75">On the platter</p>
+                <span className="inline-flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.14em] text-rose">
                   <span className="h-1 w-1 rounded-full bg-rose" />
                   {playback.isPlaying ? "Running" : "Paused"} · {isoTime(playback.updatedAt)}
                 </span>
@@ -409,21 +409,21 @@ export function RoomView({ roomId }: { roomId: string }) {
                   <p className="display truncate text-[22px] leading-tight text-paper">
                     {currentTrack?.title ?? "Nothing playing"}
                   </p>
-                  <p className="mt-0.5 truncate text-[11px] text-paper/45">
+                  <p className="mt-0.5 truncate text-[12px] text-paper/75">
                     {nowArtist?.name ?? "—"}
                     {currentTrack ? ` · ${currentTrack.genre}` : ""}
                   </p>
                   {currentTrack ? (
                     <Link
                       href={`/albums/${currentTrack.albumId}`}
-                      className="mt-1 inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-[0.14em] text-clay hover:text-paper"
+                      className="mt-1 inline-flex items-center gap-1 text-[12px] font-bold uppercase tracking-[0.14em] text-clay hover:text-paper"
                     >
                       Open the sleeve
                       <ArrowUpRight className="h-2.5 w-2.5" />
                     </Link>
                   ) : null}
                 </div>
-                <span className="hidden shrink-0 rounded-[4px] border border-paper/20 px-2 py-1 text-[8.5px] font-extrabold uppercase tracking-[0.14em] text-paper/45 sm:block">
+                <span className="hidden shrink-0 rounded-[4px] border border-paper/20 px-2 py-1 text-[12px] font-extrabold uppercase tracking-[0.14em] text-paper/75 sm:block">
                   host holds the aux
                 </span>
               </div>
@@ -435,9 +435,9 @@ export function RoomView({ roomId }: { roomId: string }) {
                   onSeek={(seconds) => seek(seconds * 1000)}
                   label="Seek the room"
                 />
-                <div className="mt-1 flex items-center justify-between text-[10px] tabular-nums text-paper/40">
+                <div className="mt-1 flex items-center justify-between text-[12px] tabular-nums text-paper/75">
                   <span>{formatClock(currentPositionMs)}</span>
-                  <span className="flex items-center gap-1.5 text-[8.5px] uppercase tracking-[0.14em]">
+                  <span className="flex items-center gap-1.5 text-[12px] uppercase tracking-[0.14em]">
                     <span
                       className="h-px w-16 bg-paper/15"
                       style={{ background: `linear-gradient(to right, #CB7087 ${progressPercent}%, rgba(244,240,235,0.18) ${progressPercent}%)` }}
@@ -454,7 +454,7 @@ export function RoomView({ roomId }: { roomId: string }) {
                     type="button"
                     onClick={() => skip(-1)}
                     aria-label="Previous track in the room"
-                    className="press flex h-9 w-9 items-center justify-center rounded-[5px] text-paper/55 hover:bg-paper/10 hover:text-paper"
+                    className="press flex h-9 w-9 items-center justify-center rounded-[5px] text-paper/75 hover:bg-paper/10 hover:text-paper"
                   >
                     <SkipBack className="h-4 w-4" fill="currentColor" strokeWidth={0} />
                   </button>
@@ -474,23 +474,23 @@ export function RoomView({ roomId }: { roomId: string }) {
                     type="button"
                     onClick={() => skip(1)}
                     aria-label="Next track in the room"
-                    className="press flex h-9 w-9 items-center justify-center rounded-[5px] text-paper/55 hover:bg-paper/10 hover:text-paper"
+                    className="press flex h-9 w-9 items-center justify-center rounded-[5px] text-paper/75 hover:bg-paper/10 hover:text-paper"
                   >
                     <SkipForward className="h-4 w-4" fill="currentColor" strokeWidth={0} />
                   </button>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="hidden text-[9px] uppercase tracking-[0.14em] text-paper/30 sm:block">
+                  <span className="hidden text-[12px] uppercase tracking-[0.14em] text-paper/75 sm:block">
                     revision {playback.revision} · {playback.updatedBy.slice(0, 8)}
                   </span>
                   <button
                     type="button"
                     onClick={following ? stopAudio : startAudio}
                     className={cn(
-                      "press inline-flex h-8 items-center gap-1.5 rounded-[5px] border px-2.5 text-[10px] font-bold uppercase tracking-[0.06em]",
+                      "press inline-flex h-8 items-center gap-1.5 rounded-[5px] border px-2.5 text-[12px] font-bold uppercase tracking-[0.06em]",
                       following
                         ? "border-rose bg-rose/15 text-rose"
-                        : "border-paper/20 text-paper/55 hover:border-paper/45 hover:text-paper",
+                        : "border-paper/20 text-paper/75 hover:border-paper/45 hover:text-paper",
                     )}
                   >
                     <Headphones className="h-3 w-3" />
@@ -504,10 +504,10 @@ export function RoomView({ roomId }: { roomId: string }) {
             <section>
               <div className="mb-2 flex items-end justify-between">
                 <div>
-                  <p className="eyebrow text-[8.5px] text-paper/35">The running order</p>
+                  <p className="eyebrow text-[12px] text-paper/75">The running order</p>
                   <h2 className="mt-1 text-[17px] font-bold text-paper">Room queue</h2>
                 </div>
-                <span className="folio text-[10px] text-paper/35">
+                <span className="folio text-[12px] text-paper/75">
                   {queueTracks.length} tracks
                 </span>
               </div>
@@ -531,8 +531,8 @@ export function RoomView({ roomId }: { roomId: string }) {
                       >
                         <span
                           className={cn(
-                            "folio w-5 shrink-0 text-center text-[9px]",
-                            isCurrent ? "text-lime" : "text-paper/30",
+                            "folio w-5 shrink-0 text-center text-[12px]",
+                            isCurrent ? "text-lime" : "text-paper/75",
                           )}
                         >
                           {isCurrent ? "▶" : String(index + 1).padStart(2, "0")}
@@ -549,18 +549,18 @@ export function RoomView({ roomId }: { roomId: string }) {
                           >
                             {track.title}
                           </span>
-                          <span className="block truncate text-[10px] text-paper/40">
+                          <span className="block truncate text-[12px] text-paper/75">
                             {artist?.name} · {track.genre}
                           </span>
                         </span>
                       </button>
                       {isCurrent ? (
-                        <span className="hidden items-center gap-1 text-[8.5px] font-bold uppercase tracking-[0.14em] text-rose sm:flex">
+                        <span className="hidden items-center gap-1 text-[12px] font-bold uppercase tracking-[0.14em] text-rose sm:flex">
                           <Equalizer paused={!playback.isPlaying} className="h-2.5" />
                           on air
                         </span>
                       ) : null}
-                      <span className="w-9 shrink-0 text-right text-[9.5px] tabular-nums text-paper/30">
+                      <span className="w-9 shrink-0 text-right text-[12px] tabular-nums text-paper/75">
                         {formatClock(track.durationSec * 1000)}
                       </span>
                     </div>
@@ -573,7 +573,7 @@ export function RoomView({ roomId }: { roomId: string }) {
             <section className="surface rounded-[8px] p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="eyebrow text-[8.5px] text-paper/35">Open the floor</p>
+                  <p className="eyebrow text-[12px] text-paper/75">Open the floor</p>
                   <h2 className="mt-1 text-[15px] font-bold text-paper">Suggest a track</h2>
                 </div>
                 <Sparkles className="h-4 w-4 text-clay" />
@@ -581,7 +581,7 @@ export function RoomView({ roomId }: { roomId: string }) {
 
               <div className="mt-3 space-y-1">
                 {suggestions.length === 0 && picks.length === 0 ? (
-                  <p className="text-[11px] text-paper/40">Nothing suggested yet.</p>
+                  <p className="text-[12px] text-paper/75">Nothing suggested yet.</p>
                 ) : null}
                 {suggestions.map((item) => {
                   const track = getTrack(item.trackId);
@@ -597,10 +597,10 @@ export function RoomView({ roomId }: { roomId: string }) {
                         <CoverArt theme={artist!.theme} title={track.title} seed={track.id} />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[11.5px] font-bold text-paper/85">
+                        <span className="block truncate text-[12px] font-bold text-paper/85">
                           {track.title}
                         </span>
-                        <span className="block truncate text-[9.5px] text-paper/35">
+                        <span className="block truncate text-[12px] text-paper/75">
                           suggested by {item.author}
                         </span>
                       </span>
@@ -608,7 +608,7 @@ export function RoomView({ roomId }: { roomId: string }) {
                         type="button"
                         onClick={() => promote(track.id)}
                         disabled={inQueue}
-                        className="press inline-flex h-7 items-center gap-1 rounded-[4px] border border-paper/20 px-2 text-[9px] font-bold uppercase tracking-[0.1em] text-paper/60 hover:border-lime hover:text-lime disabled:opacity-40"
+                        className="press inline-flex h-7 items-center gap-1 rounded-[4px] border border-paper/20 px-2 text-[12px] font-bold uppercase tracking-[0.1em] text-paper/75 hover:border-lime hover:text-lime disabled:opacity-40"
                       >
                         {inQueue ? "Queued" : "Add"}
                       </button>
@@ -618,7 +618,7 @@ export function RoomView({ roomId }: { roomId: string }) {
               </div>
 
               <div className="mt-3 border-t border-paper/10 pt-3">
-                <p className="text-[8.5px] font-extrabold uppercase tracking-[0.16em] text-paper/25">
+                <p className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-paper/75">
                   From your library
                 </p>
                 <div className="mt-2 grid gap-1 sm:grid-cols-3">
@@ -635,14 +635,14 @@ export function RoomView({ roomId }: { roomId: string }) {
                           <CoverArt theme={artist!.theme} title={track.title} seed={track.id} />
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-[10.5px] font-bold text-paper/70">
+                          <span className="block truncate text-[12px] font-bold text-paper/70">
                             {track.title}
                           </span>
-                          <span className="block truncate text-[8.5px] text-paper/30">
+                          <span className="block truncate text-[12px] text-paper/75">
                             {artist?.name}
                           </span>
                         </span>
-                        <Plus className="h-3 w-3 shrink-0 text-paper/30 group-hover:text-lime" />
+                        <Plus className="h-3 w-3 shrink-0 text-paper/75 group-hover:text-lime" />
                       </button>
                     );
                   })}
@@ -656,11 +656,11 @@ export function RoomView({ roomId }: { roomId: string }) {
             {/* Chat */}
             <section className="surface relative overflow-hidden rounded-[8px]">
               <div className="flex items-center justify-between border-b border-paper/12 px-4 py-3">
-                <p className="flex items-center gap-1.5 text-[9px] font-extrabold uppercase tracking-[0.16em] text-paper/45">
+                <p className="flex items-center gap-1.5 text-[12px] font-extrabold uppercase tracking-[0.16em] text-paper/75">
                   <MessageCircle className="h-3 w-3" />
                   Booth chat
                 </p>
-                <span className="text-[9px] tabular-nums text-paper/30">
+                <span className="text-[12px] tabular-nums text-paper/75">
                   {messages.length} messages
                 </span>
               </div>
@@ -693,28 +693,28 @@ export function RoomView({ roomId }: { roomId: string }) {
                       <Avatar
                         name={message.author}
                         tone={message.tone}
-                        className="mt-0.5 h-6 w-6 shrink-0 border-paper/40 text-[8px]"
+                        className="mt-0.5 h-6 w-6 shrink-0 border-paper/40 text-[12px]"
                       />
                       <div className={cn("min-w-0 max-w-[86%]", mine && "text-right")}>
-                        <p className="flex items-center gap-1.5 text-[9px] text-paper/30">
+                        <p className="flex items-center gap-1.5 text-[12px] text-paper/75">
                           <span
                             className={cn(
                               "font-bold",
-                              mine ? "text-lime" : "text-paper/60",
+                              mine ? "text-lime" : "text-paper/75",
                             )}
                           >
                             {message.author}
                           </span>
                           {message.role === "host" ? (
-                            <span className="rounded-[2px] bg-gold/20 px-1 py-0.5 text-[7px] font-extrabold uppercase tracking-[0.12em] text-gold">
+                            <span className="rounded-[2px] bg-gold/20 px-1 py-0.5 text-[12px] font-extrabold uppercase tracking-[0.12em] text-gold">
                               host
                             </span>
                           ) : null}
-                          <span className="tabular-nums text-paper/20">{isoTime(message.at)}</span>
+                          <span className="tabular-nums text-paper/75">{isoTime(message.at)}</span>
                         </p>
                         <p
                           className={cn(
-                            "mt-1 inline-block rounded-[5px] px-2.5 py-1.5 text-[11px] leading-relaxed",
+                            "mt-1 inline-block rounded-[5px] px-2.5 py-1.5 text-[12px] leading-relaxed",
                             mine
                               ? "bg-lime/15 text-paper/90"
                               : "bg-paper/[0.06] text-paper/70",
@@ -740,7 +740,7 @@ export function RoomView({ roomId }: { roomId: string }) {
                     {emoji}
                   </button>
                 ))}
-                <span className="ml-auto text-[8.5px] uppercase tracking-[0.14em] text-paper/25">
+                <span className="ml-auto text-[12px] uppercase tracking-[0.14em] text-paper/75">
                   {joined ? "live" : "read only"}
                 </span>
               </div>
@@ -754,7 +754,7 @@ export function RoomView({ roomId }: { roomId: string }) {
                     placeholder={joined ? "Say something to the room…" : "Join the booth to talk…"}
                     aria-label="Room message"
                     maxLength={220}
-                    className="h-8 min-w-0 flex-1 bg-transparent text-[11.5px] text-paper placeholder:text-paper/25 focus:outline-none"
+                    className="h-8 min-w-0 flex-1 bg-transparent text-[12px] text-paper placeholder:text-paper/75 focus:outline-none"
                   />
                   <button
                     type="submit"
@@ -764,7 +764,7 @@ export function RoomView({ roomId }: { roomId: string }) {
                     {joined ? <Send className="h-3 w-3" /> : <Users className="h-3 w-3" />}
                   </button>
                 </div>
-                <p className="mt-2 text-[9px] leading-relaxed text-paper/25">
+                <p className="mt-2 text-[12px] leading-relaxed text-paper/75">
                   Chat travels across tabs on this browser. Multi-device chat needs the configured
                   backend.
                 </p>
@@ -774,12 +774,12 @@ export function RoomView({ roomId }: { roomId: string }) {
             {/* Private gate / invite code */}
             {room.visibility === "private" ? (
               <section className="surface rounded-[8px] p-4">
-                <p className="flex items-center gap-1.5 text-[9px] font-extrabold uppercase tracking-[0.16em] text-clay">
+                <p className="flex items-center gap-1.5 text-[12px] font-extrabold uppercase tracking-[0.16em] text-clay">
                   <Lock className="h-3 w-3" />
                   Invite only
                 </p>
                 {unlocked ? (
-                  <p className="mt-2 text-[11px] leading-relaxed text-paper/50">
+                  <p className="mt-2 text-[12px] leading-relaxed text-paper/75">
                     Code accepted. Keep it inside the room — the host rotates it when the booth
                     closes.
                   </p>
@@ -796,18 +796,18 @@ export function RoomView({ roomId }: { roomId: string }) {
                       onChange={(event) => setInviteCode(event.target.value)}
                       placeholder="Invite code"
                       aria-label="Invite code"
-                      className="h-8 min-w-0 flex-1 rounded-[4px] border border-paper/20 bg-black/20 px-2 text-[11px] uppercase tracking-[0.12em] text-paper placeholder:normal-case placeholder:tracking-normal placeholder:text-paper/30 focus:border-lime/50 focus:outline-none"
+                      className="h-8 min-w-0 flex-1 rounded-[4px] border border-paper/20 bg-black/20 px-2 text-[12px] uppercase tracking-[0.12em] text-paper placeholder:normal-case placeholder:tracking-normal placeholder:text-paper/75 focus:border-lime/50 focus:outline-none"
                     />
                     <button
                       type="submit"
-                      className="press h-8 shrink-0 rounded-[4px] bg-paper px-3 text-[10px] font-bold uppercase tracking-[0.1em] text-espresso hover:bg-lime"
+                      className="press h-8 shrink-0 rounded-[4px] bg-paper px-3 text-[12px] font-bold uppercase tracking-[0.1em] text-espresso hover:bg-lime"
                     >
                       Enter
                     </button>
                   </form>
                 )}
-                <p className="mt-2 text-[9px] text-paper/25">
-                  Demo code: <span className="folio text-paper/45">{room.inviteCode}</span>
+                <p className="mt-2 text-[12px] text-paper/75">
+                  Demo code: <span className="folio text-paper/75">{room.inviteCode}</span>
                 </p>
               </section>
             ) : null}
@@ -815,10 +815,10 @@ export function RoomView({ roomId }: { roomId: string }) {
             {/* Participants */}
             <section className="surface rounded-[8px] p-4">
               <div className="flex items-center justify-between">
-                <p className="text-[9px] font-extrabold uppercase tracking-[0.16em] text-paper/40">
+                <p className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-paper/75">
                   In the booth
                 </p>
-                <span className="tabular-nums text-[9.5px] text-paper/30">
+                <span className="tabular-nums text-[12px] text-paper/75">
                   {formatCount(listenerCount)}
                 </span>
               </div>
@@ -831,18 +831,18 @@ export function RoomView({ roomId }: { roomId: string }) {
                       <Avatar
                         name={person.name}
                         tone={person.tone}
-                        className="h-7 w-7 shrink-0 border-paper/35 text-[8px]"
+                        className="h-7 w-7 shrink-0 border-paper/35 text-[12px]"
                       />
-                      <span className="min-w-0 flex-1 truncate text-[11px] text-paper/60">
+                      <span className="min-w-0 flex-1 truncate text-[12px] text-paper/75">
                         {person.name}
-                        {isMe ? <span className="ml-1 text-[9px] text-lime">· you</span> : null}
+                        {isMe ? <span className="ml-1 text-[12px] text-lime">· you</span> : null}
                       </span>
                       {isHost ? (
-                        <span className="rounded-[2px] bg-gold/15 px-1.5 py-0.5 text-[7px] font-extrabold uppercase tracking-[0.12em] text-gold">
+                        <span className="rounded-[2px] bg-gold/15 px-1.5 py-0.5 text-[12px] font-extrabold uppercase tracking-[0.12em] text-gold">
                           host
                         </span>
                       ) : (
-                        <span className="text-[8px] uppercase tracking-[0.1em] text-paper/20">
+                        <span className="text-[12px] uppercase tracking-[0.1em] text-paper/75">
                           listening
                         </span>
                       )}
@@ -850,15 +850,15 @@ export function RoomView({ roomId }: { roomId: string }) {
                   );
                 })}
                 <div className="flex items-center gap-2.5">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full border border-paper/15 bg-paper/[0.04] text-[9px] text-paper/40">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full border border-paper/15 bg-paper/[0.04] text-[12px] text-paper/75">
                     +{Math.max(3, Math.round(room.listeners / 120))}
                   </span>
-                  <span className="text-[10px] text-paper/30">more in the room</span>
+                  <span className="text-[12px] text-paper/75">more in the room</span>
                 </div>
               </div>
 
               <div className="mt-3 flex items-center justify-between border-t border-paper/10 pt-2.5">
-                <span className="text-[8.5px] uppercase tracking-[0.14em] text-paper/25">
+                <span className="text-[12px] uppercase tracking-[0.14em] text-paper/75">
                   Moderation
                 </span>
                 <button
@@ -870,7 +870,7 @@ export function RoomView({ roomId }: { roomId: string }) {
                       accent: "violet",
                     })
                   }
-                  className="press rounded-[3px] border border-paper/15 px-2 py-1 text-[8.5px] font-bold uppercase tracking-[0.1em] text-paper/45 hover:border-rose/60 hover:text-rose"
+                  className="press rounded-[3px] border border-paper/15 px-2 py-1 text-[12px] font-bold uppercase tracking-[0.1em] text-paper/75 hover:border-rose/60 hover:text-rose"
                 >
                   Report a message
                 </button>
@@ -879,7 +879,7 @@ export function RoomView({ roomId }: { roomId: string }) {
 
             {/* Related */}
             <section className="surface rounded-[8px] p-4">
-              <p className="text-[9px] font-extrabold uppercase tracking-[0.16em] text-paper/40">
+              <p className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-paper/75">
                 Other booths
               </p>
               <div className="mt-2 space-y-1">
@@ -896,14 +896,14 @@ export function RoomView({ roomId }: { roomId: string }) {
                         <CoverArt theme={item.theme} title={item.name} seed={item.id} />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[11px] font-bold text-paper/65 group-hover:text-paper">
+                        <span className="block truncate text-[12px] font-bold text-paper/75 group-hover:text-paper">
                           {item.name}
                         </span>
-                        <span className="block truncate text-[9px] text-paper/30">
+                        <span className="block truncate text-[12px] text-paper/75">
                           {itemTrack?.title} · {itemHost?.name}
                         </span>
                       </span>
-                      <ArrowUpRight className="h-3 w-3 shrink-0 text-paper/20" />
+                      <ArrowUpRight className="h-3 w-3 shrink-0 text-paper/75" />
                     </Link>
                   );
                 })}
@@ -911,8 +911,8 @@ export function RoomView({ roomId }: { roomId: string }) {
             </section>
 
             <div className="flex items-center justify-between px-1">
-              <Stamp className="border-paper/30 text-paper/35">Press · {room.vibe}</Stamp>
-              <span className="folio text-[9px] text-paper/20">HC—ROOMS</span>
+              <Stamp className="border-paper/30 text-paper/75">Press · {room.vibe}</Stamp>
+              <span className="folio text-[12px] text-paper/75">HC—ROOMS</span>
             </div>
           </aside>
         </div>

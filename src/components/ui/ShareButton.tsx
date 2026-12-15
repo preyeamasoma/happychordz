@@ -40,10 +40,10 @@ export function ShareButton({
         }
       }}
       className={cn(
-        "inline-flex h-9 items-center gap-1.5 rounded-full border border-cream/12 px-3 text-[10px] font-semibold uppercase tracking-[0.13em] transition-colors",
+        "inline-flex h-9 items-center gap-1.5 rounded-full border border-cream/12 px-3 text-[12px] font-semibold uppercase tracking-[0.13em] transition-colors",
         copied
           ? "border-aqua/35 bg-aqua/10 text-aqua"
-          : "text-cream/45 hover:border-cream/25 hover:text-cream",
+          : "text-secondary hover:border-cream/25 hover:text-cream",
         className,
       )}
     >

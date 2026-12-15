@@ -59,6 +59,12 @@ const config: Config = {
           500: "rgb(var(--hc-ink-500) / <alpha-value>)",
         },
         cream: "rgb(var(--hc-cream) / <alpha-value>)",
+        /* Two foreground roles for everything that used to be a faint
+         * cream/paper/espresso alpha. `primary` is the full-strength
+         * foreground, `secondary` the muted-but-legible support tone.
+         * Both invert inside `on-dark` / `room-dark`. See globals.css. */
+        primary: "rgb(var(--hc-primary) / <alpha-value>)",
+        secondary: "rgb(var(--hc-secondary) / <alpha-value>)",
         coral: "rgb(var(--hc-coral) / <alpha-value>)",
         pink: "rgb(var(--hc-pink) / <alpha-value>)",
         violet: "rgb(var(--hc-violet) / <alpha-value>)",
@@ -71,8 +77,8 @@ const config: Config = {
         display: ["var(--font-peralta)", "var(--font-biorhyme)", "Georgia", "serif"],
       },
       fontSize: {
-        "2xs": ["0.6875rem", { lineHeight: "1rem", letterSpacing: "0.05em" }],
-        folio: ["0.6875rem", { lineHeight: "1rem", letterSpacing: "0.28em" }],
+        "2xs": ["0.75rem", { lineHeight: "1rem", letterSpacing: "0.05em" }],
+        folio: ["0.75rem", { lineHeight: "1rem", letterSpacing: "0.28em" }],
       },
       borderRadius: {
         card: "12px",

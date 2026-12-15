@@ -35,6 +35,19 @@ export const withAlpha = (hex: string, alpha: number) => {
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 };
 
+/** Perceived brightness of a hex colour, 0 (black) → 1 (white). */
+export const luminance = (hex: string) => {
+  const { r, g, b } = parse(hex);
+  const channel = (value: number) => {
+    const s = value / 255;
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+};
+
+/** True when a colour is light enough to take dark type on top. */
+export const isLight = (hex: string) => luminance(hex) > 0.34;
+
 export const hashString = (input: string) => {
   let hash = 2166136261;
   for (let i = 0; i < input.length; i += 1) {

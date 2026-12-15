@@ -87,11 +87,11 @@ export function RoomLobby({ rooms }: { rooms: Room[] }) {
               {rooms.map((room) => (
                 <span
                   key={`${copy}-${room.id}`}
-                  className="flex shrink-0 items-center gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-espresso/45"
+                  className="flex shrink-0 items-center gap-2 text-[12px] font-bold uppercase tracking-[0.14em] text-secondary"
                 >
                   <span className="text-rose">Now</span>
                   {getTrack(room.nowPlayingId)?.title}
-                  <span className="text-espresso/20">—</span>
+                  <span className="text-secondary">—</span>
                   {getArtist(room.hostId)?.name}
                   <span className="h-1 w-1 rounded-full bg-espresso/20" />
                 </span>
@@ -119,9 +119,9 @@ export function RoomLobby({ rooms }: { rooms: Room[] }) {
                 </span>
                 Featured booth
               </Stamp>
-              <span className="folio text-[10px] text-paper/35">{featured.genre.replace("-", " ")}</span>
+              <span className="folio text-[12px] text-paper/75">{featured.genre.replace("-", " ")}</span>
               <span className="h-1 w-1 rounded-full bg-paper/20" />
-              <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-paper/40">
+              <span className="text-[12px] font-bold uppercase tracking-[0.14em] text-paper/75">
                 {formatCount(featured.listeners)} listening
               </span>
             </div>
@@ -129,7 +129,7 @@ export function RoomLobby({ rooms }: { rooms: Room[] }) {
             <h2 className="display mt-3 text-[clamp(32px,5vw,58px)] leading-[0.92] text-paper">
               {featured.name}
             </h2>
-            <p className="mt-2 flex items-center gap-2 text-[11.5px] text-paper/45">
+            <p className="mt-2 flex items-center gap-2 text-[12px] text-paper/75">
               hosted by
               <Link
                 href={`/artists/${featureHost?.id}`}
@@ -138,12 +138,12 @@ export function RoomLobby({ rooms }: { rooms: Room[] }) {
                 <Avatar
                   name={featureHost?.name ?? "Host"}
                   tone={featureHost?.accent ?? "#B98241"}
-                  className="h-5 w-5 border-paper/40 text-[8px]"
+                  className="h-5 w-5 border-paper/40 text-[12px]"
                 />
                 {featureHost?.name}
               </Link>
             </p>
-            <p className="mt-3 max-w-[480px] text-[12.5px] leading-relaxed text-paper/55">
+            <p className="mt-3 max-w-[480px] text-[12.5px] leading-relaxed text-paper/75">
               {featured.description}
             </p>
 
@@ -152,14 +152,14 @@ export function RoomLobby({ rooms }: { rooms: Room[] }) {
                 <Equalizer />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[11.5px] font-bold text-paper">
+                <p className="truncate text-[12px] font-bold text-paper">
                   {featureTrack?.title}
                 </p>
-                <p className="truncate text-[9.5px] text-paper/40">
+                <p className="truncate text-[12px] text-paper/75">
                   {featureArtist?.name} · on the shared clock
                 </p>
               </div>
-              <span className="shrink-0 rounded-[3px] border border-paper/20 px-1.5 py-1 text-[8px] font-extrabold uppercase tracking-[0.14em] text-paper/50">
+              <span className="shrink-0 rounded-[3px] border border-paper/20 px-1.5 py-1 text-[12px] font-extrabold uppercase tracking-[0.14em] text-paper/75">
                 live
               </span>
             </div>
@@ -202,11 +202,11 @@ export function RoomLobby({ rooms }: { rooms: Room[] }) {
                       key={name}
                       name={name}
                       tone={[featured.theme.a, featured.theme.b, "#CB7087", "#B98241"][index]}
-                      className="h-7 w-7 border-2 border-espresso-950 text-[8px]"
+                      className="h-7 w-7 border-2 border-espresso-950 text-[12px]"
                     />
                   ))}
                 </div>
-                <span className="rounded-[3px] border border-paper/25 bg-black/50 px-2 py-1 text-[8px] font-extrabold uppercase tracking-[0.14em] text-paper/70">
+                <span className="rounded-[3px] border border-paper/25 bg-black/50 px-2 py-1 text-[12px] font-extrabold uppercase tracking-[0.14em] text-paper/70">
                   {formatCount(featured.listeners)} in
                 </span>
               </div>
@@ -219,7 +219,7 @@ export function RoomLobby({ rooms }: { rooms: Room[] }) {
       <section>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="eyebrow text-[8.5px] text-espresso/35">The lobby</p>
+            <p className="eyebrow text-[12px] text-secondary">The lobby</p>
             <h2 className="mt-1 text-[24px] font-extrabold tracking-[-0.03em] text-espresso sm:text-[28px]">
               Pull up a chair
             </h2>
@@ -238,10 +238,10 @@ export function RoomLobby({ rooms }: { rooms: Room[] }) {
                 onClick={() => setVisibility(value)}
                 aria-pressed={visibility === value}
                 className={cn(
-                  "press inline-flex h-7 items-center gap-1 rounded-[4px] px-2.5 text-[10px] font-bold uppercase tracking-[0.08em]",
+                  "press inline-flex h-7 items-center gap-1 rounded-[4px] px-2.5 text-[12px] font-bold uppercase tracking-[0.08em]",
                   visibility === value
                     ? "bg-espresso text-paper"
-                    : "text-espresso/45 hover:text-espresso",
+                    : "text-secondary hover:text-espresso",
                 )}
               >
                 {value === "private" ? <Lock className="h-2.5 w-2.5" /> : null}
@@ -260,7 +260,7 @@ export function RoomLobby({ rooms }: { rooms: Room[] }) {
               {value.replace("-", " ")}
             </Chip>
           ))}
-          <span className="ml-auto text-[9px] font-bold uppercase tracking-[0.14em] text-espresso/30">
+          <span className="ml-auto text-[12px] font-bold uppercase tracking-[0.14em] text-secondary">
             {filtered.length} of {rooms.length} booths
           </span>
         </div>
@@ -278,7 +278,7 @@ export function RoomLobby({ rooms }: { rooms: Room[] }) {
         ) : (
           <div className="mt-4 rounded-[10px] border border-dashed border-espresso/25 bg-paper-50 px-6 py-14 text-center">
             <p className="text-[15px] font-bold text-espresso">No booths match that filter.</p>
-            <p className="mx-auto mt-1.5 max-w-sm text-[11.5px] leading-relaxed text-espresso/45">
+            <p className="mx-auto mt-1.5 max-w-sm text-[12px] leading-relaxed text-secondary">
               Try another genre, or open a booth and start the room yourself.
             </p>
             <button
@@ -287,7 +287,7 @@ export function RoomLobby({ rooms }: { rooms: Room[] }) {
                 setVisibility("all");
                 setGenre("all");
               }}
-              className="press mt-4 inline-flex h-9 items-center rounded-[5px] bg-espresso px-4 text-[11px] font-bold text-paper"
+              className="press mt-4 inline-flex h-9 items-center rounded-[5px] bg-espresso px-4 text-[12px] font-bold text-paper"
             >
               Reset filters
             </button>
@@ -322,7 +322,7 @@ export function RoomLobby({ rooms }: { rooms: Room[] }) {
             <div key={item.title} className="rounded-[8px] border border-espresso/15 bg-paper-50 p-4">
               <Icon className={cn("h-4 w-4", item.accent)} />
               <p className="mt-2.5 text-[12.5px] font-bold text-espresso">{item.title}</p>
-              <p className="mt-1 text-[11px] leading-relaxed text-espresso/45">{item.copy}</p>
+              <p className="mt-1 text-[12px] leading-relaxed text-secondary">{item.copy}</p>
             </div>
           );
         })}
@@ -330,7 +330,7 @@ export function RoomLobby({ rooms }: { rooms: Room[] }) {
 
       <section className="flex flex-col items-start justify-between gap-4 rounded-[10px] border-2 border-espresso/20 bg-lime px-5 py-5 sm:flex-row sm:items-center">
         <div>
-          <p className="flex items-center gap-2 text-[8.5px] font-extrabold uppercase tracking-[0.18em] text-leaf">
+          <p className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.18em] text-leaf">
             <Radio className="h-3 w-3" />
             Open a booth
           </p>
@@ -353,11 +353,11 @@ export function RoomLobby({ rooms }: { rooms: Room[] }) {
 function Stat({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
     <div className="rounded-[6px] border border-espresso/15 bg-paper-50 px-3 py-2.5">
-      <p className="text-[8px] font-extrabold uppercase tracking-[0.16em] text-espresso/35">
+      <p className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-secondary">
         {label}
       </p>
       <p className="folio mt-1 text-[22px] leading-none text-espresso">{value}</p>
-      {note ? <p className="mt-1 text-[8.5px] text-espresso/30">{note}</p> : null}
+      {note ? <p className="mt-1 text-[12px] text-secondary">{note}</p> : null}
     </div>
   );
 }

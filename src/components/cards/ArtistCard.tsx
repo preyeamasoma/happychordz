@@ -63,7 +63,7 @@ export function ArtistCard({
           ) : null}
         </div>
         {showMeta ? (
-          <p className={cn("mt-1 truncate text-xs text-cream/40", align === "center" && "mx-auto")}>
+          <p className={cn("mt-1 truncate text-xs text-secondary", align === "center" && "mx-auto")}>
             {artist.genres[0]} · {formatCount(artist.monthlyListeners)} listeners
           </p>
         ) : null}

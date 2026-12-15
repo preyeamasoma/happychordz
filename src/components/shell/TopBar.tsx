@@ -109,12 +109,12 @@ export function TopBar({
         </button>
 
         <div className="min-w-0 lg:w-[168px] lg:shrink-0">
-          <p className="hidden text-[8px] font-bold uppercase tracking-[0.26em] text-espresso/30 sm:block">
+          <p className="hidden text-[12px] font-bold uppercase tracking-[0.26em] text-secondary sm:block">
             Happychordz
           </p>
           <p className="flex items-baseline gap-2 truncate text-[14.5px] font-bold tracking-[-0.02em] text-espresso">
             {label}
-            <span className="folio hidden text-[9px] text-clay sm:inline">
+            <span className="folio hidden text-[12px] text-clay sm:inline">
               {pathname.startsWith("/social") ? "ROOMS" : "HC—01"}
             </span>
           </p>
@@ -127,8 +127,8 @@ export function TopBar({
             className="press group flex h-10 w-full min-w-0 max-w-[420px] items-center gap-2.5 rounded-[6px] border border-espresso/20 bg-paper px-3 text-left shadow-[2px_2px_0_-1px_rgba(36,26,27,0.10)] hover:border-espresso/45"
             aria-label="Search Happychordz"
           >
-            <Search className="h-4 w-4 shrink-0 text-espresso/40" />
-            <span className="min-w-0 flex-1 truncate text-[12.5px] text-espresso/40">
+            <Search className="h-4 w-4 shrink-0 text-secondary" />
+            <span className="min-w-0 flex-1 truncate text-[12.5px] text-secondary">
               Tracks, artists, rooms…
             </span>
             <span className="hidden items-center gap-0.5 sm:flex">
@@ -141,7 +141,7 @@ export function TopBar({
         <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
           <Link
             href="/social"
-            className="group hidden items-center gap-2 rounded-[5px] border border-rose/45 bg-rose/[0.07] px-2.5 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.1em] text-rose transition-colors hover:bg-rose hover:text-paper md:inline-flex"
+            className="group hidden items-center gap-2 rounded-[5px] border border-rose/45 bg-rose/[0.07] px-2.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.1em] text-rose transition-colors hover:bg-rose hover:text-paper md:inline-flex"
             aria-label={`${liveRooms} live rooms, ${formatCount(listening)} listening`}
           >
             <VibeRoomsMark className="h-3.5 w-3.5" live={false} />
@@ -152,7 +152,7 @@ export function TopBar({
 
           <Link
             href="/moodmatch"
-            className="press hidden items-center gap-1.5 rounded-[5px] border border-clay/40 px-2.5 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.1em] text-clay hover:bg-clay hover:text-paper lg:inline-flex"
+            className="press hidden items-center gap-1.5 rounded-[5px] border border-clay/40 px-2.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.1em] text-clay hover:bg-clay hover:text-paper lg:inline-flex"
           >
             <Sparkles className="h-3 w-3" />
             MoodMatch
@@ -167,7 +167,7 @@ export function TopBar({
               }}
               aria-label="Notifications"
               aria-expanded={notificationsOpen}
-              className="press relative flex h-10 w-10 items-center justify-center rounded-[5px] text-espresso/60 hover:bg-espresso/[0.06] hover:text-espresso"
+              className="press relative flex h-10 w-10 items-center justify-center rounded-[5px] text-secondary hover:bg-espresso/[0.06] hover:text-espresso"
             >
               <Bell className="h-[17px] w-[17px]" />
               {unread ? (
@@ -178,8 +178,8 @@ export function TopBar({
             {notificationsOpen ? (
               <div className="absolute right-0 top-11 w-[320px] animate-rise overflow-hidden rounded-[8px] border-2 border-espresso/20 bg-paper shadow-[6px_6px_0_-1px_rgba(36,26,27,0.18)]">
                 <div className="flex items-center justify-between border-b border-espresso/12 px-3.5 py-2.5">
-                  <p className="eyebrow text-[8.5px] text-espresso/45">Activity</p>
-                  <span className="folio text-[9px] text-espresso/30">Today</span>
+                  <p className="eyebrow text-[12px] text-secondary">Activity</p>
+                  <span className="folio text-[12px] text-secondary">Today</span>
                 </div>
                 <div className="p-1">
                   {notifications.map((item) => (
@@ -194,11 +194,11 @@ export function TopBar({
                         <span className="block truncate text-[12px] font-bold text-espresso">
                           {item.title}
                         </span>
-                        <span className="mt-0.5 block truncate text-[10.5px] text-espresso/45">
+                        <span className="mt-0.5 block truncate text-[12px] text-secondary">
                           {item.body}
                         </span>
                       </span>
-                      <span className="pt-0.5 text-[9px] text-espresso/25">{item.time}</span>
+                      <span className="pt-0.5 text-[12px] text-secondary">{item.time}</span>
                     </Link>
                   ))}
                 </div>
@@ -213,9 +213,9 @@ export function TopBar({
           >
             <span className="relative">
               <span className="absolute -inset-[3px] rounded-full border border-rose/60" aria-hidden="true" />
-              <Avatar name="Ada Okafor" tone="#CB7087" className="relative h-7 w-7 text-[8.5px]" />
+              <Avatar name="Ada Okafor" tone="#CB7087" className="relative h-7 w-7 text-[12px]" />
             </span>
-            <span className="hidden text-[11.5px] font-bold text-espresso/70 sm:block">Ada</span>
+            <span className="hidden text-[12px] font-bold text-espresso/70 sm:block">Ada</span>
           </Link>
         </div>
       </div>
@@ -267,8 +267,8 @@ export function MobileNav() {
                 </span>
                 <span
                   className={cn(
-                    "mt-1 text-[8.5px] font-extrabold uppercase leading-none tracking-[0.08em]",
-                    active ? "text-espresso" : "text-espresso/45",
+                    "mt-1 text-[12px] font-extrabold uppercase leading-none tracking-[0.08em]",
+                    active ? "text-espresso" : "text-secondary",
                   )}
                 >
                   Rooms
@@ -284,11 +284,11 @@ export function MobileNav() {
               aria-current={active ? "page" : undefined}
               className={cn(
                 "flex h-full flex-col items-center justify-center gap-1 pb-2 transition-colors",
-                active ? "text-espresso" : "text-espresso/40",
+                active ? "text-espresso" : "text-secondary",
               )}
             >
               <MobileIcon name={item.icon} active={active} />
-              <span className="text-[8.5px] font-bold uppercase tracking-[0.06em]">{item.label}</span>
+              <span className="text-[12px] font-bold uppercase tracking-[0.06em]">{item.label}</span>
               <span
                 className={cn(
                   "h-[2px] w-4 bg-rose transition-opacity",

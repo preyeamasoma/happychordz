@@ -47,8 +47,8 @@ export function ClubSection({
   return (
     <div className={cn("flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between", className)}>
       <div className="min-w-0">
-        <p className="flex items-center gap-2 text-[9px] font-extrabold uppercase tracking-[0.2em] text-espresso/40">
-          {index ? <span className="folio text-[11px] text-rose">{index}</span> : null}
+        <p className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.2em] text-secondary">
+          {index ? <span className="folio text-[12px] text-rose">{index}</span> : null}
           <span className="h-px w-6 bg-espresso/25" aria-hidden="true" />
           {eyebrow}
         </p>
@@ -56,7 +56,7 @@ export function ClubSection({
           {title}
         </h2>
         {description ? (
-          <p className="mt-1.5 max-w-[560px] text-[12px] leading-relaxed text-espresso/55">
+          <p className="mt-1.5 max-w-[560px] text-[12px] leading-relaxed text-secondary">
             {description}
           </p>
         ) : null}
@@ -93,7 +93,7 @@ export function CompatibilityDial({
           fill="none"
           stroke="currentColor"
           strokeWidth="3.5"
-          className={onDark ? "text-paper/20" : "text-espresso/15"}
+          className={onDark ? "text-paper/75" : "text-secondary"}
         />
         <circle
           cx="32"
@@ -113,8 +113,8 @@ export function CompatibilityDial({
         </span>
         <span
           className={cn(
-            "mt-0.5 text-[6.5px] font-extrabold uppercase tracking-[0.14em]",
-            onDark ? "text-paper/60" : "text-espresso/40",
+            "mt-0.5 text-[12px] font-extrabold uppercase tracking-[0.14em]",
+            onDark ? "text-paper/75" : "text-secondary",
           )}
         >
           {label}
@@ -170,9 +170,9 @@ export function ClubStat({
 }) {
   return (
     <div className={cn("border border-espresso/15 bg-paper-50 px-3 py-2.5", className)}>
-      <p className="text-[7.5px] font-extrabold uppercase tracking-[0.16em] text-espresso/40">{label}</p>
+      <p className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-secondary">{label}</p>
       <p className="folio mt-1 text-[21px] leading-none text-espresso">{value}</p>
-      {note ? <p className="mt-1 text-[8px] text-espresso/40">{note}</p> : null}
+      {note ? <p className="mt-1 text-[12px] text-secondary">{note}</p> : null}
     </div>
   );
 }
@@ -192,7 +192,7 @@ export function PersonBadge({
 }) {
   return (
     <span className={cn("relative inline-flex shrink-0", className)}>
-      <Avatar name={name} tone={tone} className={cn(size, "border-2 border-paper-50 text-[10px]")} />
+      <Avatar name={name} tone={tone} className={cn(size, "border-2 border-paper-50 text-[12px]")} />
       {online ? (
         <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-paper-50 bg-leaf" aria-label="Online" />
       ) : null}

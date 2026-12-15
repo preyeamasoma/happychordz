@@ -32,7 +32,7 @@ export function AlbumCard({
             className="transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-ink-950/60 via-transparent to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-95" />
-          <span className="absolute left-3 top-3 rounded-full border border-cream/15 bg-ink-950/45 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-cream/80 backdrop-blur-md">
+          <span className="absolute left-3 top-3 rounded-full border border-cream/15 bg-ink-950/45 px-2.5 py-1 text-[12px] font-semibold uppercase tracking-[0.16em] text-cream/80 backdrop-blur-md">
             {album.kind}
           </span>
         </Link>
@@ -52,14 +52,14 @@ export function AlbumCard({
           >
             {album.title}
           </Link>
-          <div className="mt-1 flex items-center gap-1.5 text-[13px] text-cream/45">
+          <div className="mt-1 flex items-center gap-1.5 text-[13px] text-secondary">
             <Link
               href={`/artists/${album.artistId}`}
               className="truncate transition-colors hover:text-cream/80"
             >
               {artist?.name}
             </Link>
-            <span aria-hidden="true" className="text-cream/20">
+            <span aria-hidden="true" className="text-secondary">
               ·
             </span>
             <span className="tabular-nums">{album.year}</span>

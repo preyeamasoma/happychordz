@@ -76,7 +76,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               <div className="min-w-0">
                 <p className="text-[13px] font-bold leading-snug text-cream">{toast.title}</p>
                 {toast.description ? (
-                  <p className="mt-0.5 truncate text-[11.5px] text-cream/55">{toast.description}</p>
+                  <p className="mt-0.5 truncate text-[12px] text-secondary">{toast.description}</p>
                 ) : null}
               </div>
             </div>

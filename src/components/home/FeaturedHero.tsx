@@ -12,6 +12,7 @@ import {
   getArtist,
   totalRuntime,
 } from "@/lib/data";
+import { pluralize } from "@/lib/utils";
 
 export function FeaturedHero() {
   const album = featuredAlbum;
@@ -37,11 +38,11 @@ export function FeaturedHero() {
       <div className="relative grid items-center gap-8 p-5 pb-6 sm:p-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12 lg:p-11 lg:pb-9 xl:p-12">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-gold/10 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.18em] text-gold">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-gold/10 px-2.5 py-1 text-[12px] font-bold uppercase tracking-[0.18em] text-gold">
               <span className="h-1 w-1 rounded-full bg-gold" />
               Featured drop
             </span>
-            <span className="text-[10px] uppercase tracking-[0.16em] text-cream/35">
+            <span className="text-[12px] uppercase tracking-[0.16em] text-secondary">
               Week 32 · 2026
             </span>
           </div>
@@ -53,7 +54,7 @@ export function FeaturedHero() {
             </span>
           </h2>
 
-          <p className="mt-5 max-w-[430px] text-[13.5px] leading-relaxed text-cream/55 sm:text-sm">
+          <p className="mt-5 max-w-[430px] text-[13.5px] leading-relaxed text-secondary sm:text-sm">
             The last hour of daylight, stretched into six songs.{" "}
             <Link
               href={`/artists/${artist.id}`}
@@ -67,6 +68,7 @@ export function FeaturedHero() {
 
           <div className="mt-7 flex flex-wrap items-center gap-2.5">
             <Button
+              variant="cream"
               size="lg"
               onClick={() => {
                 if (isThisCurrent) {
@@ -93,15 +95,15 @@ export function FeaturedHero() {
             </Link>
           </div>
 
-          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] text-cream/45">
+          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] text-secondary">
             <span className="flex items-center gap-1.5">
-              <Headphones className="h-3.5 w-3.5 text-cream/30" />
+              <Headphones className="h-3.5 w-3.5 text-secondary" />
               1,284 in the room
             </span>
             <span className="h-3 w-px bg-cream/15" aria-hidden="true" />
             <span>{album.kind} · 2026</span>
             <span className="h-3 w-px bg-cream/15" aria-hidden="true" />
-            <span>{tracks.length} tracks · {totalRuntime(tracks)}</span>
+            <span>{pluralize(tracks.length, "track")} · {totalRuntime(tracks)}</span>
             <span className="h-3 w-px bg-cream/15" aria-hidden="true" />
             <span>{artist.genres[0]}</span>
           </div>
@@ -150,7 +152,7 @@ export function FeaturedHero() {
                 )}
               </span>
             </button>
-            <div className="absolute left-4 top-4 rounded-full border border-cream/20 bg-ink-950/45 px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.18em] text-cream/75 backdrop-blur-md">
+            <div className="absolute left-4 top-4 rounded-full border border-cream/20 bg-ink-950/45 px-2.5 py-1 text-[12px] font-semibold uppercase tracking-[0.18em] text-cream/75 backdrop-blur-md">
               HC—0041
             </div>
           </div>
@@ -165,7 +167,7 @@ export function FeaturedHero() {
               {["#FFC857", "#FF6B9D", "#35D6C5"].map((tone, index) => (
                 <span
                   key={tone}
-                  className="flex h-6 w-6 items-center justify-center rounded-full border border-ink-950 text-[8px] font-bold text-ink-950"
+                  className="flex h-6 w-6 items-center justify-center rounded-full border border-ink-950 text-[12px] font-bold text-ink-950"
                   style={{
                     background: `linear-gradient(140deg, ${tone}, #FFF9F0)`,
                     zIndex: 3 - index,
@@ -175,19 +177,19 @@ export function FeaturedHero() {
                 </span>
               ))}
             </span>
-            <span className="text-[10px] font-medium text-cream/65">Listening together</span>
+            <span className="text-[12px] font-medium text-cream/65">Listening together</span>
           </div>
         </div>
       </div>
 
       <div className="relative flex flex-wrap items-center justify-between gap-3 border-t border-cream/[0.08] px-5 py-3.5 sm:px-8 lg:px-11">
-        <div className="flex items-center gap-2 text-[9px] font-medium uppercase tracking-[0.18em] text-cream/30">
+        <div className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.18em] text-secondary">
           <span className="h-1 w-1 rounded-full bg-lime" />
           Recorded in Lagos · mixed in London
         </div>
         <Link
           href={`/artists/${artist.id}`}
-          className="group inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-cream/50 transition-colors hover:text-gold"
+          className="group inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.16em] text-secondary transition-colors hover:text-gold"
         >
           {artist.name}
           <ArrowUpRight className="h-3 w-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

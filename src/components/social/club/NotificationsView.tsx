@@ -75,8 +75,8 @@ export function NotificationsView() {
       {/* Masthead ------------------------------------------------- */}
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="flex items-center gap-2 text-[9px] font-extrabold uppercase tracking-[0.2em] text-espresso/40">
-            <span className="folio text-[11px] text-rose">08</span>
+          <p className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.2em] text-secondary">
+            <span className="folio text-[12px] text-rose">08</span>
             <span className="h-px w-6 bg-espresso/25" />
             Notices · the club keeps you posted
           </p>
@@ -87,14 +87,14 @@ export function NotificationsView() {
           </h1>
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="flex h-9 items-center gap-1.5 border border-espresso/20 bg-paper-50 px-2.5 text-[9px] font-extrabold uppercase tracking-[0.1em] text-espresso/50">
+          <span className="flex h-9 items-center gap-1.5 border border-espresso/20 bg-paper-50 px-2.5 text-[12px] font-extrabold uppercase tracking-[0.1em] text-secondary">
             <Bell className="h-3 w-3 text-rose" /> {unread} unread
           </span>
           <button
             type="button"
             onClick={markAllRead}
             disabled={!unread}
-            className="press inline-flex h-9 items-center gap-1.5 border border-espresso bg-espresso px-2.5 text-[9px] font-extrabold uppercase tracking-[0.1em] text-paper disabled:opacity-40"
+            className="press inline-flex h-9 items-center gap-1.5 border border-espresso bg-espresso px-2.5 text-[12px] font-extrabold uppercase tracking-[0.1em] text-paper disabled:opacity-40"
           >
             <CheckCheck className="h-3 w-3" /> Mark all read
           </button>
@@ -121,14 +121,14 @@ export function NotificationsView() {
               onClick={() => setFilter(item.id)}
               aria-pressed={filter === item.id}
               className={cn(
-                "press inline-flex h-8 items-center gap-1.5 border px-2.5 text-[9.5px] font-extrabold uppercase tracking-[0.08em]",
+                "press inline-flex h-8 items-center gap-1.5 border px-2.5 text-[12px] font-extrabold uppercase tracking-[0.08em]",
                 filter === item.id
                   ? "border-espresso bg-espresso text-paper"
-                  : "border-espresso/20 bg-paper-50 text-espresso/55 hover:border-espresso/50 hover:text-espresso",
+                  : "border-espresso/20 bg-paper-50 text-secondary hover:border-espresso/50 hover:text-espresso",
               )}
             >
               {item.label}
-              <span className={cn("folio text-[9px]", filter === item.id ? "text-lime" : "text-rose/60")}>{count}</span>
+              <span className={cn("folio text-[12px]", filter === item.id ? "text-lime" : "text-secondary")}>{count}</span>
             </button>
           );
         })}
@@ -164,10 +164,10 @@ export function NotificationsView() {
           <div className="border border-dashed border-espresso/25 bg-paper-50 px-4 py-12 text-center">
             <CheckCheck className="mx-auto h-7 w-7 text-leaf" />
             <p className="mt-2 text-[13px] font-bold text-espresso">Nothing left in this filter.</p>
-            <p className="mt-1 text-[10.5px] text-espresso/45">
+            <p className="mt-1 text-[12px] text-secondary">
               The club is quiet. Go start something — a moment, a mix, an argument.
             </p>
-            <Link href="/social" className="press mt-3 inline-flex h-8 items-center gap-1.5 border border-espresso/30 px-3 text-[10px] font-bold text-espresso">
+            <Link href="/social" className="press mt-3 inline-flex h-8 items-center gap-1.5 border border-espresso/30 px-3 text-[12px] font-bold text-espresso">
               Back to the floor <ArrowUpRight className="h-3 w-3" />
             </Link>
           </div>
@@ -177,7 +177,7 @@ export function NotificationsView() {
       {/* Digest --------------------------------------------------- */}
       <section className="grid gap-3 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="border border-espresso/15 bg-paper-50 p-4">
-          <p className="flex items-center gap-2 text-[8px] font-extrabold uppercase tracking-[0.18em] text-espresso/40">
+          <p className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.18em] text-secondary">
             <Sparkles className="h-3.5 w-3.5 text-rose" /> This week at a glance
           </p>
           <div className="mt-3 grid grid-cols-2 gap-2">
@@ -190,7 +190,7 @@ export function NotificationsView() {
 
         <div className="flex flex-col justify-between gap-3 border border-espresso/20 bg-espresso p-4 text-paper">
           <div>
-            <p className="flex items-center gap-1.5 text-[8px] font-extrabold uppercase tracking-[0.16em] text-lime">
+            <p className="flex items-center gap-1.5 text-[12px] font-extrabold uppercase tracking-[0.16em] text-lime">
               <MessageSquare className="h-3 w-3" /> Stay in the room
             </p>
             <p className="mt-1.5 text-[16px] font-extrabold leading-tight">
@@ -199,7 +199,7 @@ export function NotificationsView() {
           </div>
           <Link
             href="/social/messages"
-            className="press inline-flex h-9 w-fit items-center gap-1.5 bg-paper px-3 text-[11px] font-bold text-espresso hover:bg-lime"
+            className="press inline-flex h-9 w-fit items-center gap-1.5 bg-paper px-3 text-[12px] font-bold text-espresso hover:bg-lime"
           >
             Open messages <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
@@ -210,8 +210,8 @@ export function NotificationsView() {
       <section className="flex items-start gap-2.5 border border-espresso/15 bg-paper-50 p-4">
         <AtSign className="mt-0.5 h-4 w-4 shrink-0 text-rose" />
         <div>
-          <p className="text-[11px] font-bold text-espresso">Mentions only count where the club can see them.</p>
-          <p className="mt-0.5 text-[10px] leading-relaxed text-espresso/50">
+          <p className="text-[12px] font-bold text-espresso">Mentions only count where the club can see them.</p>
+          <p className="mt-0.5 text-[12px] leading-relaxed text-secondary">
             Tag a member with their handle in a group floor or a battle argument. Private DMs keep
             their mentions private — as they should.
           </p>
@@ -239,18 +239,18 @@ function NoticeRow({
       </span>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-1.5">
-          <p className={cn("text-[11.5px] font-bold leading-snug text-espresso", unread && "font-extrabold")}>{item.title}</p>
+          <p className={cn("text-[12px] font-bold leading-snug text-espresso", unread && "font-extrabold")}>{item.title}</p>
           {unread ? <span className="h-1.5 w-1.5 rounded-full bg-rose" aria-label="Unread" /> : null}
         </div>
-        <p className="mt-0.5 text-[10px] leading-relaxed text-espresso/50">{item.body}</p>
+        <p className="mt-0.5 text-[12px] leading-relaxed text-secondary">{item.body}</p>
         <div className="mt-1 flex flex-wrap items-center gap-2">
-          <span className="text-[7.5px] font-extrabold uppercase tracking-[0.12em] text-espresso/35">
+          <span className="text-[12px] font-extrabold uppercase tracking-[0.12em] text-secondary">
             {meta.label} · {hoursLabel(item.hoursAgo)}
           </span>
           <Link
             href={item.href}
             onClick={onRead}
-            className="inline-flex items-center gap-0.5 text-[8px] font-extrabold uppercase tracking-[0.1em] text-rose hover:text-espresso"
+            className="inline-flex items-center gap-0.5 text-[12px] font-extrabold uppercase tracking-[0.1em] text-rose hover:text-espresso"
           >
             Open <ArrowUpRight className="h-2.5 w-2.5" />
           </Link>
@@ -263,7 +263,7 @@ function NoticeRow({
         aria-label={unread ? "Mark as read" : "Already read"}
         className={cn(
           "press mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center border",
-          unread ? "border-espresso/25 text-espresso/50 hover:border-espresso/60" : "border-transparent text-leaf",
+          unread ? "border-espresso/25 text-secondary hover:border-espresso/60" : "border-transparent text-leaf",
         )}
       >
         <Check className="h-3 w-3" />

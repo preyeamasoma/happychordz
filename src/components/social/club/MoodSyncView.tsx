@@ -84,8 +84,8 @@ export function MoodSyncView() {
     <div className="space-y-9">
       {/* Masthead ------------------------------------------------- */}
       <header>
-        <p className="flex items-center gap-2 text-[9px] font-extrabold uppercase tracking-[0.2em] text-espresso/40">
-          <span className="folio text-[11px] text-rose">06</span>
+        <p className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.2em] text-secondary">
+          <span className="folio text-[12px] text-rose">06</span>
           <span className="h-px w-6 bg-espresso/25" />
           MoodSync · start with a feeling
         </p>
@@ -130,8 +130,8 @@ export function MoodSyncView() {
                       {active ? <Check className="h-2.5 w-2.5" /> : null}
                     </span>
                   </span>
-                  <span className="mt-1 line-clamp-2 block text-[9.5px] leading-snug text-paper/60">{item.blurb}</span>
-                  <span className="mt-2 flex items-center gap-1 text-[7.5px] font-extrabold uppercase tracking-[0.14em] text-paper/45">
+                  <span className="mt-1 line-clamp-2 block text-[12px] leading-snug text-paper/75">{item.blurb}</span>
+                  <span className="mt-2 flex items-center gap-1 text-[12px] font-extrabold uppercase tracking-[0.14em] text-paper/75">
                     <span className="h-1 w-1 rounded-full" style={{ background: item.accent }} />
                     {item.energy} energy
                   </span>
@@ -151,22 +151,22 @@ export function MoodSyncView() {
               <CloudMoon className="h-3 w-3" /> Now syncing
             </Stamp>
             <h2 className="display mt-3 text-[clamp(30px,5vw,52px)] leading-[0.94] text-paper">{selected.name}</h2>
-            <p className="mt-2 text-[12px] leading-relaxed text-paper/65">{selected.blurb}</p>
+            <p className="mt-2 text-[12px] leading-relaxed text-paper/75">{selected.blurb}</p>
             <div className="mt-4 grid grid-cols-3 gap-2">
               <div>
-                <p className="text-[7px] font-extrabold uppercase tracking-[0.14em] text-paper/45">Records</p>
+                <p className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-paper/75">Records</p>
                 <p className="folio mt-0.5 text-[19px] leading-none text-paper">{mix.length}</p>
               </div>
               <div>
-                <p className="text-[7px] font-extrabold uppercase tracking-[0.14em] text-paper/45">Members</p>
+                <p className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-paper/75">Members</p>
                 <p className="folio mt-0.5 text-[19px] leading-none text-paper">{matchedPeople.length}</p>
               </div>
               <div>
-                <p className="text-[7px] font-extrabold uppercase tracking-[0.14em] text-paper/45">Rooms</p>
+                <p className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-paper/75">Rooms</p>
                 <p className="folio mt-0.5 text-[19px] leading-none text-paper">{matchedRooms.length}</p>
               </div>
             </div>
-            <Link href="/social/moments" className="press mt-4 inline-flex h-9 items-center gap-1.5 border border-paper/30 px-3 text-[11px] font-bold text-paper hover:bg-paper/10">
+            <Link href="/social/moments" className="press mt-4 inline-flex h-9 items-center gap-1.5 border border-paper/30 px-3 text-[12px] font-bold text-paper hover:bg-paper/10">
               Post this mood <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -178,7 +178,7 @@ export function MoodSyncView() {
             {mix.length ? (
               <TrackList list={mix.slice(0, 8)} header={false} showAlbum={false} />
             ) : (
-              <p className="px-3 py-6 text-center text-[11px] text-espresso/45">No records tagged for this mood yet.</p>
+              <p className="px-3 py-6 text-center text-[12px] text-secondary">No records tagged for this mood yet.</p>
             )}
           </div>
         </div>
@@ -191,7 +191,7 @@ export function MoodSyncView() {
           eyebrow="People on this frequency"
           title="Who else feels it"
           description="Mood match first, then actual library overlap. Follow the ones worth following."
-          action={<Link href="/social/vibematch" className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-espresso/50 hover:text-rose">Full VibeMatch <ArrowUpRight className="h-3.5 w-3.5" /></Link>}
+          action={<Link href="/social/vibematch" className="inline-flex items-center gap-1 text-[12px] font-extrabold uppercase tracking-[0.12em] text-secondary hover:text-rose">Full VibeMatch <ArrowUpRight className="h-3.5 w-3.5" /></Link>}
         />
         <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {matchedPeople.map(({ person, match }) => {
@@ -204,14 +204,14 @@ export function MoodSyncView() {
                     <Link href={`/social/people/${person.id}`} className="block truncate text-[12px] font-extrabold text-espresso hover:text-rose">
                       {person.name}
                     </Link>
-                    <p className="truncate text-[8.5px] text-espresso/45">{person.status}</p>
+                    <p className="truncate text-[12px] text-secondary">{person.status}</p>
                   </div>
                   <span className="folio text-[12px] text-rose">{match.score}%</span>
                 </div>
-                <p className="mt-2 line-clamp-2 text-[9.5px] leading-relaxed text-espresso/50">{person.bio}</p>
+                <p className="mt-2 line-clamp-2 text-[12px] leading-relaxed text-secondary">{person.bio}</p>
                 <div className="mt-2 flex flex-wrap gap-1">
                   {person.genres.slice(0, 2).map((genre) => (
-                    <span key={genre} className="border border-espresso/15 px-1.5 py-0.5 text-[7.5px] font-bold uppercase tracking-[0.06em] text-espresso/50">
+                    <span key={genre} className="border border-espresso/15 px-1.5 py-0.5 text-[12px] font-bold uppercase tracking-[0.06em] text-secondary">
                       {genre}
                     </span>
                   ))}
@@ -220,7 +220,7 @@ export function MoodSyncView() {
                   type="button"
                   onClick={() => togglePersonFollow(person.id)}
                   className={cn(
-                    "press mt-2.5 inline-flex h-7 w-full items-center justify-center gap-1 border text-[9px] font-extrabold uppercase tracking-[0.08em]",
+                    "press mt-2.5 inline-flex h-7 w-full items-center justify-center gap-1 border text-[12px] font-extrabold uppercase tracking-[0.08em]",
                     following ? "border-espresso bg-espresso text-paper" : "border-espresso/25 text-espresso hover:border-espresso/60",
                   )}
                 >
@@ -246,15 +246,15 @@ export function MoodSyncView() {
                     <CoverArt theme={cover?.theme ?? fallbackTheme} title={playlist.title} seed={playlist.id} />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[11.5px] font-extrabold text-espresso group-hover:text-rose">{playlist.title}</p>
-                    <p className="truncate text-[9px] text-espresso/45">{playlist.subtitle}</p>
+                    <p className="truncate text-[12px] font-extrabold text-espresso group-hover:text-rose">{playlist.title}</p>
+                    <p className="truncate text-[12px] text-secondary">{playlist.subtitle}</p>
                   </div>
-                  <span className="shrink-0 text-[8.5px] font-bold uppercase tracking-[0.1em] text-espresso/35">{playlist.trackIds.length} tracks</span>
+                  <span className="shrink-0 text-[12px] font-bold uppercase tracking-[0.1em] text-secondary">{playlist.trackIds.length} tracks</span>
                 </Link>
               );
             })}
             {!matchedPlaylists.length ? (
-              <p className="border border-dashed border-espresso/25 px-3 py-5 text-[11px] text-espresso/45">No playlist tagged for this mood yet.</p>
+              <p className="border border-dashed border-espresso/25 px-3 py-5 text-[12px] text-secondary">No playlist tagged for this mood yet.</p>
             ) : null}
           </div>
         </div>
@@ -270,15 +270,15 @@ export function MoodSyncView() {
                     <Radio className="h-4 w-4" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[11.5px] font-bold group-hover:text-lime">{room.name}</span>
-                    <span className="block truncate text-[9px] text-paper/50">{track?.title} · {formatCount(room.listeners)} listening</span>
+                    <span className="block truncate text-[12px] font-bold group-hover:text-lime">{room.name}</span>
+                    <span className="block truncate text-[12px] text-paper/75">{track?.title} · {formatCount(room.listeners)} listening</span>
                   </span>
-                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-paper/40 group-hover:text-lime" />
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-paper/75 group-hover:text-lime" />
                 </Link>
               );
             })}
             {!matchedRooms.length ? (
-              <Link href="/social/rooms" className="flex items-center justify-between border border-espresso/20 bg-paper-50 p-3 text-[11px] font-bold text-espresso/60 hover:border-espresso/40">
+              <Link href="/social/rooms" className="flex items-center justify-between border border-espresso/20 bg-paper-50 p-3 text-[12px] font-bold text-secondary hover:border-espresso/40">
                 Browse all booths <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             ) : null}
@@ -300,8 +300,8 @@ export function MoodSyncView() {
               <Link key={discussion.id} href={discussion.roomId ? `/social/${discussion.roomId}` : "/social/messages"} className="group flex items-center gap-3 px-3 py-3 hover:bg-cream/[0.03]">
                 <MessageCircle className="h-4 w-4 shrink-0 text-rose" />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[11.5px] font-bold text-espresso group-hover:text-rose">{discussion.title}</p>
-                  <p className="mt-0.5 flex items-center gap-1.5 text-[9px] text-espresso/45">
+                  <p className="truncate text-[12px] font-bold text-espresso group-hover:text-rose">{discussion.title}</p>
+                  <p className="mt-0.5 flex items-center gap-1.5 text-[12px] text-secondary">
                     {discussion.personIds.slice(0, 3).map((id) => {
                       const person = getPerson(id);
                       return person ? (
@@ -311,7 +311,7 @@ export function MoodSyncView() {
                     {discussion.personIds.length} members · {discussion.replies} replies
                   </p>
                 </div>
-                <span className="flex shrink-0 items-center gap-1 text-[8.5px] font-extrabold uppercase tracking-[0.1em] text-espresso/35">
+                <span className="flex shrink-0 items-center gap-1 text-[12px] font-extrabold uppercase tracking-[0.1em] text-secondary">
                   <Users className="h-3 w-3" /> Join
                 </span>
               </Link>
@@ -319,8 +319,8 @@ export function MoodSyncView() {
           ) : (
             <div className="px-4 py-6 text-center">
               <p className="text-[12px] font-bold text-espresso">Nobody has opened this one yet.</p>
-              <p className="mt-1 text-[10.5px] text-espresso/45">Start the conversation in the group chats.</p>
-              <Link href="/social/messages" className="press mt-3 inline-flex h-8 items-center gap-1.5 border border-espresso/30 px-3 text-[10px] font-bold text-espresso">
+              <p className="mt-1 text-[12px] text-secondary">Start the conversation in the group chats.</p>
+              <Link href="/social/messages" className="press mt-3 inline-flex h-8 items-center gap-1.5 border border-espresso/30 px-3 text-[12px] font-bold text-espresso">
                 Open messages <ArrowUpRight className="h-3 w-3" />
               </Link>
             </div>

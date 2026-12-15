@@ -41,7 +41,7 @@ export function LikeButton({
       className={cn(
         "press inline-flex items-center justify-center rounded-full",
         size === "sm" ? "h-8 w-8" : "h-10 w-10",
-        liked ? "text-coral" : "text-cream/35 hover:text-cream",
+        liked ? "text-coral" : "text-secondary hover:text-cream",
         className,
       )}
     >

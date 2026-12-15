@@ -129,8 +129,8 @@ export function MessagesView() {
       {/* Masthead ------------------------------------------------- */}
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="flex items-center gap-2 text-[9px] font-extrabold uppercase tracking-[0.2em] text-espresso/40">
-            <span className="folio text-[11px] text-rose">08</span>
+          <p className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.2em] text-secondary">
+            <span className="folio text-[12px] text-rose">08</span>
             <span className="h-px w-6 bg-espresso/25" />
             Messages · the club, backstage
           </p>
@@ -141,10 +141,10 @@ export function MessagesView() {
           </h1>
         </div>
         <div className="flex flex-wrap gap-1.5">
-          <span className="flex h-8 items-center gap-1.5 border border-espresso/20 bg-paper-50 px-2.5 text-[9px] font-extrabold uppercase tracking-[0.1em] text-espresso/50">
+          <span className="flex h-8 items-center gap-1.5 border border-espresso/20 bg-paper-50 px-2.5 text-[12px] font-extrabold uppercase tracking-[0.1em] text-secondary">
             <Users className="h-3 w-3 text-rose" /> {rooms.filter((room) => room.kind === "group").length} group floors
           </span>
-          <span className="flex h-8 items-center gap-1.5 border border-espresso/20 bg-paper-50 px-2.5 text-[9px] font-extrabold uppercase tracking-[0.1em] text-espresso/50">
+          <span className="flex h-8 items-center gap-1.5 border border-espresso/20 bg-paper-50 px-2.5 text-[12px] font-extrabold uppercase tracking-[0.1em] text-secondary">
             <MessageSquare className="h-3 w-3 text-rose" /> {rooms.filter((room) => room.kind === "dm").length} DMs
           </span>
         </div>
@@ -157,23 +157,23 @@ export function MessagesView() {
           <div className={cn("border-espresso/20 lg:block lg:border-r", mobileOpen && "hidden")}>
             <div className="border-b border-espresso/15 p-3">
               <div className="flex items-center gap-2 border border-espresso/20 bg-paper px-2">
-                <Search className="h-3.5 w-3.5 shrink-0 text-espresso/35" />
+                <Search className="h-3.5 w-3.5 shrink-0 text-secondary" />
                 <input
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="Search conversations"
                   aria-label="Search conversations"
-                  className="h-8 w-full bg-transparent text-[11px] text-espresso outline-none placeholder:text-espresso/30"
+                  className="h-8 w-full bg-transparent text-[12px] text-espresso outline-none placeholder:text-secondary"
                 />
               </div>
               <div className="mt-2 flex items-center justify-between">
-                <p className="text-[8px] font-extrabold uppercase tracking-[0.16em] text-espresso/40">
+                <p className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-secondary">
                   {filtered.length} conversations
                 </p>
                 <button
                   type="button"
                   onClick={() => setPicker((open) => !open)}
-                  className="press inline-flex h-6 items-center gap-1 border border-espresso/25 px-1.5 text-[8.5px] font-extrabold uppercase tracking-[0.08em] text-espresso/60 hover:border-espresso/50"
+                  className="press inline-flex h-6 items-center gap-1 border border-espresso/25 px-1.5 text-[12px] font-extrabold uppercase tracking-[0.08em] text-secondary hover:border-espresso/50"
                 >
                   <Plus className="h-2.5 w-2.5" /> New
                 </button>
@@ -182,7 +182,7 @@ export function MessagesView() {
 
             {picker ? (
               <div className="border-b border-espresso/15 bg-lime/30 p-2">
-                <p className="px-1 text-[8px] font-extrabold uppercase tracking-[0.14em] text-leaf">Start a conversation</p>
+                <p className="px-1 text-[12px] font-extrabold uppercase tracking-[0.14em] text-leaf">Start a conversation</p>
                 <div className="mt-1 max-h-[150px] overflow-y-auto">
                   {unseeded.length ? (
                     unseeded.map((person) => (
@@ -194,14 +194,14 @@ export function MessagesView() {
                       >
                         <PersonBadge name={person.name} tone={person.tone} online={person.online} size="h-6 w-6" />
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-[10.5px] font-bold text-espresso">{person.name}</span>
-                          <span className="block truncate text-[8px] text-espresso/45">{person.status}</span>
+                          <span className="block truncate text-[12px] font-bold text-espresso">{person.name}</span>
+                          <span className="block truncate text-[12px] text-secondary">{person.status}</span>
                         </span>
-                        <ArrowUpRight className="h-3 w-3 text-espresso/35" />
+                        <ArrowUpRight className="h-3 w-3 text-secondary" />
                       </button>
                     ))
                   ) : (
-                    <p className="px-1 py-2 text-[9.5px] text-espresso/45">You already have a thread with everyone.</p>
+                    <p className="px-1 py-2 text-[12px] text-secondary">You already have a thread with everyone.</p>
                   )}
                 </div>
               </div>
@@ -240,21 +240,21 @@ export function MessagesView() {
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center gap-1.5">
-                        <span className={cn("truncate text-[11px] font-extrabold", activeRow ? "text-paper" : "text-espresso")}>
+                        <span className={cn("truncate text-[12px] font-extrabold", activeRow ? "text-paper" : "text-espresso")}>
                           {room.title}
                         </span>
                         {room.kind === "group" ? (
-                          <span className={cn("shrink-0 text-[7.5px] font-extrabold uppercase tracking-[0.1em]", activeRow ? "text-lime" : "text-rose")}>
+                          <span className={cn("shrink-0 text-[12px] font-extrabold uppercase tracking-[0.1em]", activeRow ? "text-lime" : "text-rose")}>
                             group
                           </span>
                         ) : null}
                       </span>
-                      <span className={cn("mt-0.5 block truncate text-[9px]", activeRow ? "text-paper/55" : "text-espresso/45")}>
+                      <span className={cn("mt-0.5 block truncate text-[12px]", activeRow ? "text-paper/75" : "text-secondary")}>
                         {last ? `${last.personId === "you" ? "You: " : ""}${last.text}` : "No messages yet. Say something."}
                       </span>
                     </span>
                     {last ? (
-                      <span className={cn("shrink-0 text-[7.5px] uppercase tracking-[0.08em]", activeRow ? "text-paper/40" : "text-espresso/30")}>
+                      <span className={cn("shrink-0 text-[12px] uppercase tracking-[0.08em]", activeRow ? "text-paper/75" : "text-secondary")}>
                         {last.at}
                       </span>
                     ) : null}
@@ -262,7 +262,7 @@ export function MessagesView() {
                 );
               })}
               {!filtered.length ? (
-                <p className="px-3 py-6 text-center text-[10px] text-espresso/45">Nothing matches “{query}”.</p>
+                <p className="px-3 py-6 text-center text-[12px] text-secondary">Nothing matches “{query}”.</p>
               ) : null}
             </div>
           </div>
@@ -274,7 +274,7 @@ export function MessagesView() {
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Back to conversations"
-                className="press flex h-7 w-7 shrink-0 items-center justify-center border border-espresso/20 text-espresso/60 lg:hidden"
+                className="press flex h-7 w-7 shrink-0 items-center justify-center border border-espresso/20 text-secondary lg:hidden"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
               </button>
@@ -285,13 +285,13 @@ export function MessagesView() {
                 </div>
                 <div className="mt-0.5 flex flex-wrap items-center gap-1.5">
                   {activePeople.slice(0, 4).map((person) => (
-                    <span key={person.id} className="flex items-center gap-1 text-[8.5px] text-espresso/45">
+                    <span key={person.id} className="flex items-center gap-1 text-[12px] text-secondary">
                       <span className={cn("h-1.5 w-1.5 rounded-full", person.online ? "bg-leaf" : "bg-espresso/20")} />
                       {person.name.split(" ")[0]}
                     </span>
                   ))}
                   {active.kind === "dm" && activePeople[0] ? (
-                    <span className="text-[8.5px] uppercase tracking-[0.1em] text-espresso/35">
+                    <span className="text-[12px] uppercase tracking-[0.1em] text-secondary">
                       {activePeople[0].online ? activePeople[0].status : "Last seen earlier"}
                     </span>
                   ) : null}
@@ -300,7 +300,7 @@ export function MessagesView() {
               {active.kind === "dm" && activePeople[0] ? (
                 <Link
                   href={`/social/people/${activePeople[0].id}`}
-                  className="press hidden h-7 items-center gap-1 border border-espresso/25 px-2 text-[9px] font-bold text-espresso/60 hover:border-espresso/50 sm:inline-flex"
+                  className="press hidden h-7 items-center gap-1 border border-espresso/25 px-2 text-[12px] font-bold text-secondary hover:border-espresso/50 sm:inline-flex"
                 >
                   Profile <ArrowUpRight className="h-3 w-3" />
                 </Link>
@@ -319,18 +319,18 @@ export function MessagesView() {
                         person ? (
                           <PersonBadge name={person.name} tone={person.tone} size="h-6 w-6" />
                         ) : (
-                          <Avatar name="HC" tone="#92745B" className="h-6 w-6 text-[8px]" />
+                          <Avatar name="HC" tone="#92745B" className="h-6 w-6 text-[12px]" />
                         )
                       ) : null}
                       <div className={cn("max-w-[78%]", mine && "text-right")}>
                         {!mine && active.kind === "group" ? (
-                          <p className="mb-0.5 text-[8px] font-bold uppercase tracking-[0.08em] text-espresso/40">
+                          <p className="mb-0.5 text-[12px] font-bold uppercase tracking-[0.08em] text-secondary">
                             {person?.name.split(" ")[0]}
                           </p>
                         ) : null}
                         <div
                           className={cn(
-                            "inline-block border px-2.5 py-1.5 text-left text-[11px] leading-relaxed",
+                            "inline-block border px-2.5 py-1.5 text-left text-[12px] leading-relaxed",
                             mine
                               ? "border-espresso bg-espresso text-paper"
                               : "border-espresso/15 bg-paper text-espresso",
@@ -341,7 +341,7 @@ export function MessagesView() {
                             <Link
                               href={`/albums/${track.albumId}`}
                               className={cn(
-                                "mt-1.5 flex items-center gap-1.5 border px-1.5 py-1 text-[9px] font-bold",
+                                "mt-1.5 flex items-center gap-1.5 border px-1.5 py-1 text-[12px] font-bold",
                                 mine ? "border-paper/25 text-lime" : "border-espresso/20 text-rose",
                               )}
                             >
@@ -349,7 +349,7 @@ export function MessagesView() {
                             </Link>
                           ) : null}
                         </div>
-                        <p className={cn("mt-0.5 text-[7.5px] uppercase tracking-[0.08em]", mine ? "text-espresso/30" : "text-espresso/30")}>
+                        <p className={cn("mt-0.5 text-[12px] uppercase tracking-[0.08em]", mine ? "text-secondary" : "text-secondary")}>
                           {message.at}
                         </p>
                       </div>
@@ -358,9 +358,9 @@ export function MessagesView() {
                 })
               ) : (
                 <div className="flex h-full flex-col items-center justify-center py-10 text-center">
-                  <MessageSquare className="h-6 w-6 text-espresso/20" />
-                  <p className="mt-2 text-[11.5px] font-bold text-espresso/60">No messages yet.</p>
-                  <p className="mt-0.5 max-w-[260px] text-[10px] leading-relaxed text-espresso/40">
+                  <MessageSquare className="h-6 w-6 text-secondary" />
+                  <p className="mt-2 text-[12px] font-bold text-secondary">No messages yet.</p>
+                  <p className="mt-0.5 max-w-[260px] text-[12px] leading-relaxed text-secondary">
                     Open with the record you cannot stop playing. It works every time.
                   </p>
                 </div>
@@ -368,10 +368,10 @@ export function MessagesView() {
 
               {poll ? (
                 <div className="mt-3 border border-espresso/20 bg-paper p-2.5">
-                  <p className="flex items-center gap-1.5 text-[8px] font-extrabold uppercase tracking-[0.14em] text-rose">
+                  <p className="flex items-center gap-1.5 text-[12px] font-extrabold uppercase tracking-[0.14em] text-rose">
                     <Check className="h-2.5 w-2.5" /> Club poll
                   </p>
-                  <p className="mt-1 text-[11px] font-bold text-espresso">{poll.question}</p>
+                  <p className="mt-1 text-[12px] font-bold text-espresso">{poll.question}</p>
                   <div className="mt-2 space-y-1.5">
                     {poll.options.map((option) => {
                       const mine = myPollVote === option.id;
@@ -390,14 +390,14 @@ export function MessagesView() {
                         >
                           <span className={cn("absolute inset-y-0 left-0", mine ? "bg-lime" : "bg-rose/10")} style={{ width: `${percent}%` }} />
                           <span className="relative flex items-center justify-between gap-2">
-                            <span className="truncate text-[9.5px] font-bold text-espresso">{option.label}</span>
-                            <span className="shrink-0 text-[8.5px] font-bold text-espresso/50">{percent}%</span>
+                            <span className="truncate text-[12px] font-bold text-espresso">{option.label}</span>
+                            <span className="shrink-0 text-[12px] font-bold text-secondary">{percent}%</span>
                           </span>
                         </button>
                       );
                     })}
                   </div>
-                  <p className="mt-1.5 text-[7.5px] uppercase tracking-[0.1em] text-espresso/35">{pollTotal} votes · one per member</p>
+                  <p className="mt-1.5 text-[12px] uppercase tracking-[0.1em] text-secondary">{pollTotal} votes · one per member</p>
                 </div>
               ) : null}
             </div>
@@ -410,13 +410,13 @@ export function MessagesView() {
                     key={person.id}
                     type="button"
                     onClick={() => mention(person.handle)}
-                    className="press inline-flex items-center gap-1 border border-espresso/15 px-1.5 py-0.5 text-[8px] font-bold text-espresso/50 hover:border-espresso/40 hover:text-espresso"
+                    className="press inline-flex items-center gap-1 border border-espresso/15 px-1.5 py-0.5 text-[12px] font-bold text-secondary hover:border-espresso/40 hover:text-espresso"
                   >
                     <AtSign className="h-2.5 w-2.5" /> {person.handle}
                   </button>
                 ))}
                 {follows.length ? (
-                  <span className="ml-auto text-[8px] uppercase tracking-[0.1em] text-espresso/30">
+                  <span className="ml-auto text-[12px] uppercase tracking-[0.1em] text-secondary">
                     {active.messages.length} messages
                   </span>
                 ) : null}
@@ -427,7 +427,7 @@ export function MessagesView() {
                   onChange={(event) => setDraft(event.target.value)}
                   placeholder={`Message ${active.kind === "group" ? active.title : activePeople[0]?.name.split(" ")[0] ?? "the club"}…`}
                   aria-label="Message"
-                  className="h-9 w-full border border-espresso/25 bg-paper-50 px-2.5 text-[11.5px] text-espresso outline-none placeholder:text-espresso/30 focus:border-espresso"
+                  className="h-9 w-full border border-espresso/25 bg-paper-50 px-2.5 text-[12px] text-espresso outline-none placeholder:text-secondary focus:border-espresso"
                 />
                 <button
                   type="submit"
@@ -455,13 +455,13 @@ export function MessagesView() {
               className="ticket border border-espresso/20 bg-paper-50 p-3 text-left transition-colors hover:border-espresso/50"
             >
               <div className="flex items-center justify-between">
-                <Stamp className="border-espresso/25 text-espresso/50">{thread.genre}</Stamp>
-                <span className="text-[8px] uppercase tracking-[0.1em] text-espresso/35">
+                <Stamp className="border-espresso/25 text-secondary">{thread.genre}</Stamp>
+                <span className="text-[12px] uppercase tracking-[0.1em] text-secondary">
                   {thread.messages.length + (sent[thread.id]?.length ?? 0)} messages
                 </span>
               </div>
               <p className="mt-2 text-[14px] font-extrabold text-espresso">{thread.title}</p>
-              <p className="mt-0.5 line-clamp-1 text-[9.5px] text-espresso/45">
+              <p className="mt-0.5 line-clamp-1 text-[12px] text-secondary">
                 {thread.messages[thread.messages.length - 1]?.text}
               </p>
               <TicketDivider className="my-2" />
@@ -470,7 +470,7 @@ export function MessagesView() {
                   const person = getPerson(id);
                   return person ? <PersonBadge key={id} name={person.name} tone={person.tone} online={person.online} size="h-5 w-5" /> : null;
                 })}
-                <span className="ml-auto inline-flex items-center gap-1 text-[8px] font-extrabold uppercase tracking-[0.1em] text-rose">
+                <span className="ml-auto inline-flex items-center gap-1 text-[12px] font-extrabold uppercase tracking-[0.1em] text-rose">
                   Open <ArrowUpRight className="h-2.5 w-2.5" />
                 </span>
               </div>

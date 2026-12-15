@@ -45,7 +45,7 @@ export function AfricaFeature() {
           <h2 className="mt-3.5 max-w-[460px] font-display text-[34px] font-bold leading-[0.98] tracking-tightest text-cream sm:text-[46px]">
             The new Lagos sound is a group chat.
           </h2>
-          <p className="mt-4 max-w-[430px] text-[13px] leading-relaxed text-cream/50">
+          <p className="mt-4 max-w-[430px] text-[13px] leading-relaxed text-secondary">
             Alté producers, highlife horn sections and club kids are all in the same room — and
             they are sampling each other. Start here, then follow the thread.
           </p>
@@ -57,7 +57,7 @@ export function AfricaFeature() {
                 <Link
                   key={id}
                   href={`/artists/${id}`}
-                  className="rounded-full border border-cream/12 bg-cream/[0.03] px-3 py-1.5 text-[11px] text-cream/60 transition-colors hover:border-gold/40 hover:text-gold"
+                  className="rounded-full border border-cream/12 bg-cream/[0.03] px-3 py-1.5 text-[12px] text-secondary transition-colors hover:border-gold/40 hover:text-gold"
                 >
                   {artist.name}
                 </Link>
@@ -65,7 +65,7 @@ export function AfricaFeature() {
             })}
             <Link
               href="/explore?genre=afro-fusion"
-              className="rounded-full border border-transparent px-3 py-1.5 text-[11px] text-cream/35 transition-colors hover:text-cream/70"
+              className="rounded-full border border-transparent px-3 py-1.5 text-[12px] text-secondary transition-colors hover:text-cream/70"
             >
               + 142 more
             </Link>
@@ -85,7 +85,7 @@ export function AfricaFeature() {
             </Button>
             <Link
               href={`/playlists/${playlist.id}`}
-              className="group inline-flex items-center gap-1.5 px-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-cream/45 transition-colors hover:text-cream"
+              className="group inline-flex items-center gap-1.5 px-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-secondary transition-colors hover:text-cream"
             >
               Midnight in Lagos
               <ArrowUpRight className="h-3 w-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -111,7 +111,7 @@ export function AfricaFeature() {
               <div className="absolute inset-0 ring-1 ring-inset ring-cream/12" />
             </div>
           ))}
-          <div className="absolute bottom-3 right-1 z-10 rounded-full border border-cream/15 bg-ink-950/75 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-cream/60 backdrop-blur-md">
+          <div className="absolute bottom-3 right-1 z-10 rounded-full border border-cream/15 bg-ink-950/75 px-3 py-1.5 text-[12px] font-semibold uppercase tracking-[0.16em] text-secondary backdrop-blur-md">
             Lagos · Accra · Ibadan
           </div>
         </div>

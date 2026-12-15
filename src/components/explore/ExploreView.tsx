@@ -35,7 +35,7 @@ import {
   tracks,
   undergroundTracks,
 } from "@/lib/data";
-import { cn } from "@/lib/utils";
+import { cn, pluralize } from "@/lib/utils";
 
 const views = [
   { id: "edit", label: "The edit", href: "/explore" },
@@ -77,7 +77,7 @@ export function ExploreView() {
                 <p className="font-display text-xl font-semibold tabular-nums text-cream">
                   {stat.value}
                 </p>
-                <p className="mt-0.5 text-[9px] uppercase tracking-[0.16em] text-cream/35">
+                <p className="mt-0.5 text-[12px] uppercase tracking-[0.16em] text-secondary">
                   {stat.label}
                 </p>
               </div>
@@ -86,7 +86,7 @@ export function ExploreView() {
               href="/moodmatch"
               className="col-span-3 flex items-center justify-between gap-3 border-t border-cream/10 bg-violet/10 px-4 py-2.5 text-left transition-colors hover:bg-violet/20"
             >
-              <span className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-violet">
+              <span className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-violet">
                 <Sparkles className="h-3.5 w-3.5" />
                 MoodMatch
               </span>
@@ -107,7 +107,7 @@ export function ExploreView() {
                   "rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors",
                   view === item.id
                     ? "bg-cream text-ink-950"
-                    : "text-cream/50 hover:text-cream",
+                    : "text-secondary hover:text-cream",
                 )}
               >
                 {item.label}
@@ -121,7 +121,7 @@ export function ExploreView() {
               "shrink-0 rounded-full border px-3 py-1.5 text-xs transition-colors",
               !genre
                 ? "border-lime/40 bg-lime/10 text-leaf"
-                : "border-cream/10 text-cream/50 hover:border-cream/25 hover:text-cream",
+                : "border-cream/10 text-secondary hover:border-cream/25 hover:text-cream",
             )}
           >
             All scenes
@@ -134,7 +134,7 @@ export function ExploreView() {
                 "shrink-0 rounded-full border px-3 py-1.5 text-xs transition-colors",
                 genre?.slug === item.slug
                   ? "border-cream/40 bg-cream text-ink-950"
-                  : "border-cream/10 text-cream/50 hover:border-cream/25 hover:text-cream",
+                  : "border-cream/10 text-secondary hover:border-cream/25 hover:text-cream",
               )}
             >
               {item.name}
@@ -176,11 +176,11 @@ function GenreView({ slug }: { slug: string }) {
         <div className="pointer-events-none absolute inset-0 grain opacity-[0.12] mix-blend-overlay" />
         <div className="relative grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr]">
           <div>
-            <p className="eyebrow text-cream/40">Scene profile</p>
+            <p className="eyebrow text-secondary">Scene profile</p>
             <h2 className="mt-3 font-display text-[clamp(40px,6vw,72px)] font-bold leading-[0.92] tracking-tightest text-cream">
               {genre.name}
             </h2>
-            <p className="mt-4 max-w-[470px] text-sm leading-relaxed text-cream/55">
+            <p className="mt-4 max-w-[470px] text-sm leading-relaxed text-secondary">
               {genre.blurb} This shelf collects {list.length} plays across {related.length}{" "}
               releases, from the obvious entry points to the deep cuts.
             </p>
@@ -200,10 +200,10 @@ function GenreView({ slug }: { slug: string }) {
                 Scene radio
               </Link>
             </div>
-            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] text-cream/45">
+            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] text-secondary">
               <span className="flex items-center gap-1.5">
-                <Disc3 className="h-3.5 w-3.5 text-cream/30" />
-                {genre.count} releases in the wild
+                <Disc3 className="h-3.5 w-3.5 text-secondary" />
+                {pluralize(genre.count, "release")} in the wild
               </span>
               <span className="h-3 w-px bg-cream/15" />
               <span>{totalRuntime(list)} of selected listening</span>
@@ -215,7 +215,7 @@ function GenreView({ slug }: { slug: string }) {
               <div className="aspect-square">
                 <CoverArt theme={genre.theme} title={genre.name} seed={`genre-${genre.slug}`} />
               </div>
-              <span className="absolute left-4 top-4 rounded-full border border-cream/20 bg-ink-950/45 px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.2em] text-cream/75 backdrop-blur-md">
+              <span className="absolute left-4 top-4 rounded-full border border-cream/20 bg-ink-950/45 px-2.5 py-1 text-[12px] font-semibold uppercase tracking-[0.2em] text-cream/75 backdrop-blur-md">
                 HC—scene
               </span>
             </div>
@@ -253,16 +253,16 @@ function GenreView({ slug }: { slug: string }) {
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[13px] font-semibold text-cream">{track.title}</p>
-                  <p className="mt-0.5 truncate text-[11px] text-cream/40">
+                  <p className="mt-0.5 truncate text-[12px] text-secondary">
                     {artists.find((artist) => artist.id === track.artistId)?.name}
                   </p>
                 </div>
-                <ArrowUpRight className="h-3.5 w-3.5 text-cream/25 transition-colors group-hover:text-leaf" />
+                <ArrowUpRight className="h-3.5 w-3.5 text-secondary transition-colors group-hover:text-leaf" />
               </Link>
             ))}
           </div>
           <div className="mt-4 rounded-panel border border-cream/[0.07] bg-cream/[0.02] p-4">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cream/30">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-secondary">
               Put it on
             </p>
             <div className="mt-2 space-y-1">
@@ -321,11 +321,11 @@ function EditView() {
           <div className="pointer-events-none absolute -right-10 -top-16 h-64 w-64 rounded-full blur-[70px]" style={{ background: `${featureGenre.theme.a}26` }} />
           <div className="relative flex h-full min-h-[230px] flex-col justify-between gap-10">
             <div className="flex items-start justify-between">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/25 bg-gold/10 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.18em] text-gold">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/25 bg-gold/10 px-2.5 py-1 text-[12px] font-bold uppercase tracking-[0.18em] text-gold">
                 <Flame className="h-3 w-3" />
                 Scene of the week
               </span>
-              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-cream/15 text-cream/60 transition-colors group-hover:border-cream/40 group-hover:bg-cream group-hover:text-ink-950">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-cream/15 text-secondary transition-colors group-hover:border-cream/40 group-hover:bg-cream group-hover:text-ink-950">
                 <ArrowUpRight className="h-4 w-4" />
               </span>
             </div>
@@ -333,13 +333,13 @@ function EditView() {
               <h2 className="font-display text-[clamp(38px,5vw,58px)] font-bold leading-none tracking-tightest text-cream">
                 {featureGenre.name}
               </h2>
-              <p className="mt-3 max-w-[380px] text-[13px] leading-relaxed text-cream/50">
+              <p className="mt-3 max-w-[380px] text-[13px] leading-relaxed text-secondary">
                 {featureGenre.blurb} The records everyone in Lagos is sending to the group chat.
               </p>
-              <div className="mt-5 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-cream/40">
-                {formatCount(featureGenre.count)} releases
+              <div className="mt-5 flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.16em] text-secondary">
+                {pluralize(featureGenre.count, "release")}
                 <span className="h-1 w-1 rounded-full bg-cream/20" />
-                {genreArtists(featureGenre.slug).length} artists
+                {pluralize(genreArtists(featureGenre.slug).length, "artist")}
               </div>
             </div>
           </div>
@@ -347,10 +347,10 @@ function EditView() {
 
         <div className="rounded-hero border border-cream/10 bg-ink-950/60 p-5 sm:p-6">
           <div className="flex items-center justify-between">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-cream/30">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-secondary">
               On repeat this week
             </p>
-            <Headphones className="h-3.5 w-3.5 text-cream/25" />
+            <Headphones className="h-3.5 w-3.5 text-secondary" />
           </div>
           <div className="mt-3 space-y-1">
             {chart.slice(0, 5).map((track, index) => {
@@ -361,7 +361,7 @@ function EditView() {
                   href={`/albums/${track.albumId}`}
                   className="group flex items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-cream/[0.04]"
                 >
-                  <span className="w-5 shrink-0 font-display text-sm tabular-nums text-cream/25">
+                  <span className="w-5 shrink-0 font-display text-sm tabular-nums text-secondary">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <div className="h-9 w-9 shrink-0 overflow-hidden rounded-lg">
@@ -369,9 +369,9 @@ function EditView() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[12.5px] font-semibold text-cream">{track.title}</p>
-                    <p className="truncate text-[11px] text-cream/40">{artist?.name}</p>
+                    <p className="truncate text-[12px] text-secondary">{artist?.name}</p>
                   </div>
-                  <span className="text-[10px] tabular-nums text-cream/25">
+                  <span className="text-[12px] tabular-nums text-secondary">
                     {formatCount(track.plays)}
                   </span>
                 </Link>
@@ -380,7 +380,7 @@ function EditView() {
           </div>
           <Link
             href="/explore?view=charts"
-            className="mt-3 flex items-center justify-between rounded-xl border border-cream/[0.07] px-3 py-2 text-[11px] font-medium text-cream/45 transition-colors hover:border-cream/20 hover:text-cream"
+            className="mt-3 flex items-center justify-between rounded-xl border border-cream/[0.07] px-3 py-2 text-[12px] font-medium text-secondary transition-colors hover:border-cream/20 hover:text-cream"
           >
             See the full chart
             <ArrowUpRight className="h-3 w-3" />
@@ -465,7 +465,7 @@ function ChartsView() {
               <br />
               <span className="text-gradient">big room.</span>
             </h2>
-            <p className="mt-3 max-w-[430px] text-[13px] leading-relaxed text-cream/45">
+            <p className="mt-3 max-w-[430px] text-[13px] leading-relaxed text-secondary">
               A living chart of what the whole platform is playing. Updated every Monday at
               midnight, Lagos time.
             </p>
@@ -500,17 +500,17 @@ function ChartsView() {
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[12.5px] font-semibold text-cream">{track.title}</p>
-                    <p className="truncate text-[11px] text-cream/40">{artist?.name}</p>
+                    <p className="truncate text-[12px] text-secondary">{artist?.name}</p>
                   </div>
                 </div>
               );
             })}
           </div>
           <div className="mt-4 rounded-panel border border-cream/[0.07] bg-cream/[0.02] p-4">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cream/30">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-secondary">
               Chart notes
             </p>
-            <p className="mt-2 text-[12.5px] leading-relaxed text-cream/50">
+            <p className="mt-2 text-[12.5px] leading-relaxed text-secondary">
               Lagos Afterglow holds the top spot for a third week. Underground techno from Nairobi
               is the fastest-growing scene, up 38% week on week.
             </p>
